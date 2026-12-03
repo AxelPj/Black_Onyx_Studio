@@ -1,0 +1,131 @@
+/* ============ Page d'accueil Black Onyx Studio ============ */
+.bo-page {
+  background: #000;
+  color: #f4efe6;
+  font-family: 'Chakra Petch', system-ui, sans-serif;
+}
+.bo-page a:where(:not(.bo-button)) { color: inherit; } /* les boutons gardent leurs couleurs */
+.bo-page :focus-visible:not(.bo-button) { outline: 2px solid #f4efe6; outline-offset: 3px; }
+.bo-pixel { image-rendering: pixelated; image-rendering: crisp-edges; }
+.bo-container { position: relative; width: 100%; max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: 0 32px; }
+.bo-kick { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #d3a068; }
+.bo-title { margin: 0; font-size: 48px; line-height: 1.1; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.is-white { color: #fff; }
+.is-orange { color: #d3a068; }
+
+/* ---------- Boutons ---------- */
+/* Style dans components/commun/Button.css. Écart entre boutons voisins : les crochets d'angle débordent de 12 px de chaque côté. */
+
+/* ---------- 1. Intro ---------- */
+.bo-hero { position: relative; overflow: hidden; min-height: 100vh; display: flex; flex-direction: column; background: #000; color: #212123; }
+/* Le header est dans le layout (toutes les pages). L'intro remonte dessous pour que le remplissage
+   passe derrière lui ; header + intro = un écran. --site-header-h est mesuré par le header. */
+.bo-hero { margin-top: calc(-1 * var(--site-header-h, 0px)); padding-top: var(--site-header-h, 0px); }
+.bo-hero__fill { position: absolute; inset: 0; z-index: 0; background: #d3a068; pointer-events: none; }
+.bo-hero__main {
+  position: relative; z-index: 1; flex: 1; width: 100%; max-width: 1240px; margin: 0 auto; box-sizing: border-box;
+  padding: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+}
+/* Cale invisible de la hauteur des boutons, au-dessus du titre : le titre (et non le bloc titre + boutons)
+   se retrouve au milieu de l'espace sous le header */
+.bo-hero__main::before { content: ''; flex: none; height: 52px; }
+.bo-hero__gif { width: 100%; max-width: 728px; aspect-ratio: 364 / 148; } /* 728 px = GIF × 2, pixels nets */
+.bo-hero__gif img, .bo-hero__gif canvas { display: block; width: 100%; height: 100%; }
+/* Gobelin + potion (136 × 126 px), dans le calque de remplissage : il monte avec l'orangé.
+   Même échelle que le GIF (× 2), centré sur le titre ; top = 30 % de la hauteur du titre (plus petit = plus haut) */
+.bo-hero__mascot {
+  position: absolute; left: calc(var(--box-x) + var(--box-w) / 2); top: calc(var(--box-y) + var(--box-h) * .3);
+  width: calc(var(--box-w) * 136 / 364); height: auto; transform: translate(-50%, -50%);
+  opacity: .6; /* voilé par l'orangé, comme s'il était juste derrière (plus bas = plus caché) */
+}
+/* Apparition des boutons à la fin du remplissage : balayage en diagonale, du coin bas gauche
+   du bouton de gauche vers le coin haut droit du bouton de droite.
+   Triangle ancré au coin bas gauche, qui grandit jusqu'à couvrir tout le bloc (bord en diagonale
+   parallèle à l'autre diagonale du bloc). Marge de 30px : les crochets et la pulsation dépassent des boutons. */
+.bo-hero__ctas {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 32px;
+  clip-path: polygon(-30px calc(100% + 30px), -30px calc(100% + 30px), -30px calc(100% + 30px));
+  transition: clip-path 500ms cubic-bezier(.65, 0, .35, 1);
+}
+.bo-hero__ctas.is-visible {
+  clip-path: polygon(-30px calc(100% + 30px), -30px calc(-100% - 90px), calc(200% + 90px) calc(100% + 30px));
+}
+
+/* ---------- 2. Studio ---------- */
+.bo-studio { position: relative; overflow: hidden; background: #000; color: #f4efe6; }
+.bo-studio__rose { position: absolute; right: -40px; top: 60px; width: 380px; opacity: .18; transform: rotate(-20deg); pointer-events: none; }
+.bo-studio__inner { padding-top: 112px; padding-bottom: 112px; display: flex; flex-direction: column; gap: 48px; }
+.bo-studio__intro { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 32px; align-items: center; max-width: 900px; }
+.bo-studio__icons { width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; color: #d3a068; }
+.bo-studio__text { margin: 0; font-size: 23px; line-height: 1.55; letter-spacing: .3px; color: #dcdfe4; }
+.bo-studio__photo {
+  position: relative; aspect-ratio: 21 / 9; border-radius: 10px; overflow: hidden;
+  border: 1px dashed #4a4650; background: #0e0a0c; display: flex; align-items: center; justify-content: center;
+}
+.bo-studio__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bo-studio__photo:has(img) { border: 0; }
+.bo-studio__placeholder { color: #8a8590; font-size: 16px; }
+.bo-studio__photo .bo-studio__cta { position: absolute; left: 32px; bottom: 32px; }
+
+/* ---------- 3. DawnFall ---------- */
+.bo-df { position: relative; overflow: hidden; background: #d3a068; color: #212123; }
+.bo-df__bg, .bo-df__bg > * { position: absolute; inset: 0; }
+.bo-df__bg video { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); } /* légèrement zoomée */
+.bo-df__tint { background: #d3a068; mix-blend-mode: color; opacity: .75; } /* était .85 : un peu plus de couleurs d'origine */
+.bo-df__wash { background: #d3a068; opacity: .20; } /* voile orangé (était .30) : plus bas = vidéo plus visible */
+.bo-df__side { background: linear-gradient(270deg, rgba(211,160,104,0) 30%, rgba(211,160,104,.75) 62%, rgba(211,160,104,.85) 100%); }
+/* Visage centré sur l'étoile de l'arceau (au milieu de la largeur) : le visage est à 327/673 de l'image,
+   soit 8 px à gauche du centre à 580 px de large (5 px à 340 px) */
+.bo-df__boss { position: absolute; left: 50%; bottom: 120px; width: 580px; transform: translateX(calc(-50% + 8px)); pointer-events: none; }
+.bo-df__inner { padding-top: 28px; padding-bottom: 360px; /* était 260 : plus d'espace entre la vidéo et la géante */ display: flex; flex-direction: column; gap: 32px; }
+.bo-df__kick { position: absolute; left: 32px; top: 48px; color: #6b3a22; }
+.bo-df__logo { margin: 0; line-height: 0; align-self: center; }
+.bo-df__logo img { display: block; width: 420px; max-width: 100%; height: auto; }
+.bo-df__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 48px 40px; align-items: center; }
+.bo-df__text { display: flex; flex-direction: column; gap: 20px; }
+.bo-df__pitch { margin: 0; font-size: 21px; line-height: 1.55; letter-spacing: .3px; color: #2a1a12; }
+.bo-df__meta { margin: 0; font-size: 14px; color: #4a2616; }
+.bo-df__ctas { display: flex; flex-wrap: wrap; gap: 16px 32px; margin-top: 8px; padding-left: 12px; } /* padding : place pour les crochets */
+/* Extrait de gameplay : s'étend vers la droite au-delà de la colonne (jusqu'à 100 px),
+   en restant au moins à 16 px du bord de l'écran pour que le cadre reste entier */
+.bo-df__grid .bo-df__video { width: auto; margin-right: calc(-1 * clamp(0px, (100vw - 1240px) / 2 + 16px, 100px)); }
+.bo-df__ring { margin-bottom: -1px; }
+
+/* Anneau */
+.bo-ring { position: relative; z-index: 2; line-height: 0; }
+.bo-ring svg { display: block; width: 100%; height: auto; }
+
+/* ---------- 4. Communauté / recrutement ---------- */
+.bo-commu { display: flow-root; background: #000; color: #f4efe6; } /* flow-root : la marge négative du contenu ne tire pas le fond vers le haut */
+/* Les deux blocs remontent dans le dôme de l'arche (RingDivider), centrés sous l'étoile du sommet.
+   Hauteur de l'arche = largeur × 175.5 / 1440 (avec FLATTEN = 0.65 dans RingDivider.jsx) ;
+   une marge en % se calcule sur la largeur : on remonte de la moitié de l'arche.
+   Si tu changes FLATTEN, remplace 175.5 par 270 × FLATTEN. z-index 3 : au-dessus de l'arche (z-index 2). */
+.bo-commu__inner {
+  position: relative; z-index: 3; margin-top: calc(-175.5 / 1440 * 50%);
+  max-width: 880px; margin-left: auto; margin-right: auto; box-sizing: border-box; padding: 0 32px 56px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 64px;
+}
+.bo-commu__col { display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; }
+.bo-commu__title { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700; }
+.bo-commu__text { margin: 0; font-size: 16px; line-height: 1.5; letter-spacing: .3px; color: #cfc8bc; }
+.bo-commu .bo-button { margin-top: 12px; }
+
+/* ---------- Tablette / téléphone ---------- */
+@media (max-width: 900px) {
+  .bo-title { font-size: 36px; }
+  .bo-studio__inner { padding-top: 72px; padding-bottom: 72px; }
+  .bo-studio__intro { grid-template-columns: 1fr; }
+  .bo-studio__text { font-size: 19px; }
+  .bo-studio__photo { aspect-ratio: 4 / 3; }
+  .bo-df__kick { position: static; }
+  .bo-df__inner { padding-top: 48px; padding-bottom: 260px; }
+  .bo-df__grid { grid-template-columns: 1fr; }
+  .bo-df__grid .bo-df__video { margin-right: 0; }
+  .bo-df__boss { width: 340px; bottom: 48px; transform: translateX(calc(-50% + 5px)); }
+  .bo-studio__rose { width: 220px; top: 40px; }
+  .bo-commu__inner { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bo-hero__ctas { transition: none; }
+}

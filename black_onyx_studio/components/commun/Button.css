@@ -1,0 +1,81 @@
+/* Bouton Black Onyx — police : Chakra Petch (npm i @fontsource/chakra-petch) */
+.bo-button {
+  --c: #141012; /* couleur des crochets et de la pulsation */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  box-sizing: border-box;
+  border: 0;
+  background: none;
+  font-family: 'Chakra Petch', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 150ms, color 150ms, transform 120ms;
+}
+.bo-button--sm { min-height: 42px; padding: 0 18px; font-size: 13px; }
+
+/* Variantes */
+.bo-button--dark { --c: #141012; background: #141012; color: #f4efe6; }
+.bo-button--dark:hover { background: #2a2226; color: #fff; }
+.bo-button--gold { --c: #d3a068; background: #d3a068; color: #141012; }
+.bo-button--gold:hover { background: #e3b67e; color: #141012; }
+.bo-button--ghost-dark { --c: #141012; color: #141012; }
+.bo-button--ghost-gold { --c: #d3a068; color: #d3a068; }
+
+/* 4 coins arrondis (trait de 3 px, bouts ronds) : écartés au repos, ils se rapprochent et serrent le bouton au survol */
+.bo-button::before {
+  content: "";
+  position: absolute;
+  inset: -9px; /* écart des coins au repos (resserré, était -12px) */
+  pointer-events: none;
+  background: var(--c);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2014%2014%27%3E%3Cpath%20d%3D%27M1.5%2012.5V5.5A4%204%200%200%201%205.5%201.5H12.5%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 0 0/14px 14px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2014%2014%27%3E%3Cpath%20d%3D%27M1.5%201.5H8.5A4%204%200%200%201%2012.5%205.5V12.5%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 100% 0/14px 14px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2014%2014%27%3E%3Cpath%20d%3D%27M1.5%201.5V8.5A4%204%200%200%200%205.5%2012.5H12.5%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 0 100%/14px 14px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2014%2014%27%3E%3Cpath%20d%3D%27M12.5%201.5V8.5A4%204%200%200%201%208.5%2012.5H1.5%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 100% 100%/14px 14px no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2014%2014%27%3E%3Cpath%20d%3D%27M1.5%2012.5V5.5A4%204%200%200%201%205.5%201.5H12.5%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 0 0/14px 14px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2014%2014%27%3E%3Cpath%20d%3D%27M1.5%201.5H8.5A4%204%200%200%201%2012.5%205.5V12.5%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 100% 0/14px 14px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2014%2014%27%3E%3Cpath%20d%3D%27M1.5%201.5V8.5A4%204%200%200%200%205.5%2012.5H12.5%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 0 100%/14px 14px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2014%2014%27%3E%3Cpath%20d%3D%27M12.5%201.5V8.5A4%204%200%200%201%208.5%2012.5H1.5%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 100% 100%/14px 14px no-repeat;
+  transition: inset 180ms ease;
+}
+.bo-button:hover::before { inset: -5px; }
+.bo-button--ghost-dark::before,
+.bo-button--ghost-gold::before { inset: -4px; }
+.bo-button--ghost-dark:hover::before,
+.bo-button--ghost-gold:hover::before { inset: 0; }
+
+/* Pulsation au clic : un cadre part du bouton et s'efface en 6 paliers */
+.bo-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--c);
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+}
+.bo-button.is-pulsing::after { animation: bo-button-pulse 650ms steps(6) 1; }
+@keyframes bo-button-pulse {
+  0% { inset: 0; opacity: 1; }
+  100% { inset: -22px; opacity: 0; }
+}
+
+.bo-button:active { transform: scale(.97); }
+.bo-button:focus { outline: none; }
+.bo-button:focus-visible { outline: 2px dashed var(--c); outline-offset: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bo-button, .bo-button::before { transition: none; }
+  .bo-button.is-pulsing::after { animation: none; }
+}

@@ -1,0 +1,32 @@
+/* Cadre « tracé à la main » */
+.hdf {
+  position: relative;
+  width: 100%;
+}
+.hdf__clip {
+  /* Déborde de 5 % (= MASK_PAD dans HandDrawnFrame.jsx) : la vidéo remplit jusqu'au trait, même là où il bombe
+     vers l'extérieur ; le masque coupe tout ce qui dépasse du trait. */
+  position: absolute;
+  inset: -5%;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.hdf__media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hdf__media--pixel {
+  image-rendering: pixelated;
+}
+.hdf__stroke {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
