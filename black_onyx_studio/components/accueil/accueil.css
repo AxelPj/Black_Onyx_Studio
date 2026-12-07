@@ -183,7 +183,12 @@
   .communaute__contenu { grid-template-columns: 1fr; margin-top: 12px; } /* arche trop basse ici : le titre passe dessous au lieu de déborder */
 }
 /* Téléphone : vidéo de fond du bas de DawnFall encore moins zoomée (40 % de la hauteur au lieu de 65 %) */
-@media (max-width: 600px) { .dawnfall__fond video { height: 40%; } }
+@media (max-width: 600px) {
+  /* remontée de 12 % : le bas se fond aussi dans l'orangé */
+  .dawnfall__fond video { height: 40%; bottom: 10%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
+            mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent); }
+}
 @media (prefers-reduced-motion: reduce) {
   .intro__boutons { transition: none; }
 }
