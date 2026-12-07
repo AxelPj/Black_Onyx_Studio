@@ -122,10 +122,11 @@
 /* Bandeau illustré derrière le logo DawnFall, en haut de la section, sous les voiles orangés (teinté comme la vidéo).
    Son bas se fond dans le haut de la vidéo. */
 .dawnfall__fond .dawnfall__banniere {
-  bottom: auto; width: 100%; height: auto; aspect-ratio: 2880 / 981; object-fit: cover;
-  /* Haut net : il remplit la ronce découpée du haut de la section ; bas fondu dans la vidéo */
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  /* top : au niveau du point le plus haut de la ronce (à droite, ≈ 40 % du séparateur au-dessus du bord) : son haut n'est plus caché par la découpe */
+  top: calc(var(--sep-h) * .6 - 2px); bottom: auto; width: 100%; height: auto; aspect-ratio: 2880 / 981; object-fit: cover;
+  /* Haut à peine fondu (jonction douce sous la ronce) ; bas fondu dans la vidéo */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 4%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent, #000 4%, #000 55%, transparent 100%);
   min-height: 300px; /* mobile : sinon le bandeau est trop bas et l'orangé uni apparaît sous les ronces */
 }
 .dawnfall__teinte { background: #d3a068; mix-blend-mode: color; opacity: .75; } /* était .85 : un peu plus de couleurs d'origine */
