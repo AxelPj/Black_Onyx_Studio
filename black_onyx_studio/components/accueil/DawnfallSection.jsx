@@ -4,7 +4,7 @@ import RingDivider from './RingDivider';
 import { masqueRonces } from './SeparateurRonces';
 
 // Haut de la section découpé en ronce : elle remonte sous le bas du Studio, la bannière remplit la ronce jusqu'aux épines
-const RONCE = masqueRonces({ ligne: [[0, 14], [540, 26], [1440, 48]], graine: 11 });
+const RONCE = masqueRonces({ ligne: [[0, 14], [540, 26], [1440, 46]], graine: 11 });
 
 // Fond : boucle de 10,6 s tirée de Main_Menu_Animation_AfterEffect_v02 (2:01–2:13), fondu de 1,5 s au raccord
 const menuVideo = '/dawnfall/dawnfall-menu-boucle.mp4';

@@ -111,8 +111,8 @@
    Le bas de la vidéo se fond dans l'orangé de la section. */
 .dawnfall__fond video {
   /* top : descend la vidéo dans la section ; le haut et le bas se fondent dans l'orangé */
-  /* 90 % de large (dézoomée), centrée ; + 5,6vw en haut pour que son bas reste au même endroit qu'à 100 % */
-  top: calc(390px + var(--sep-h) + 5.6vw); left: 5%; width: 90%; bottom: auto; height: auto; aspect-ratio: 16 / 9; object-fit: cover; /* width explicite : sinon la vidéo prend sa taille native (1920 px) */
+  /* 80 % de large (dézoomée), centrée ; + 11,25vw en haut pour que son bas reste au même endroit qu'à 100 % */
+  top: calc(390px + var(--sep-h) + 11.25vw); left: 10%; width: 80%; bottom: auto; height: auto; aspect-ratio: 16 / 9; object-fit: cover; /* width explicite : sinon la vidéo prend sa taille native (1920 px) */
   /* haut et bas fondus, côtés aussi (intersection des deux dégradés) */
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 15%, #000 70%, transparent 100%), linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
   -webkit-mask-composite: source-in;
@@ -173,8 +173,8 @@
   .titre-section { font-size: 36px; }
   .dawnfall__contenu { padding-top: 48px; padding-bottom: 260px; }
   /* Téléphone / tablette : la vidéo en largeur serait trop petite, elle recouvre toute la section */
-  /* 80 % de la hauteur, collée en bas (dézoomée), haut fondu */
-  .dawnfall__fond video { top: auto; bottom: 0; left: 0; width: 100%; height: 80%; aspect-ratio: auto;
+  /* 65 % de la hauteur, collée en bas (dézoomée), haut fondu */
+  .dawnfall__fond video { top: auto; bottom: 0; left: 0; width: 100%; height: 65%; aspect-ratio: auto;
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 20%); mask-image: linear-gradient(to bottom, transparent, #000 20%); }
   .dawnfall__grille { grid-template-columns: 1fr; }
   .dawnfall__grille .dawnfall__video { margin-right: 0; }
