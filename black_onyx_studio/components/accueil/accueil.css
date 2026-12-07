@@ -134,7 +134,7 @@
 /* Proxima : 480 px = taille native (pixels nets). Son visage est à 219/480 de l'image, soit 21 px à gauche
    du centre : décalage de +21 px pour le centrer sur l'étoile de l'arche (+13 px à 288 px de large).
    bottom : l'arche fait 12,19vw de haut (175.5 / 1440) ; la géante descend de 72 px derrière son sommet (56 px en petit) */
-.dawnfall__proxima { position: absolute; left: 50%; bottom: calc(175.5 / 1440 * 100vw - 72px); width: 480px; transform: translateX(calc(-50% + 21px)); pointer-events: none; }
+.dawnfall__proxima { position: absolute; left: 50%; bottom: calc(175.5 / 1440 * 100vw - 72px); width: 700px; transform: translateX(calc(-50% + 32px)); pointer-events: none; }
 .dawnfall__contenu { padding-top: 28px; padding-bottom: 360px; /* était 260 : plus d'espace entre la vidéo et la géante */ display: flex; flex-direction: column; gap: 32px; }
 .dawnfall__logo { margin: 0; line-height: 0; align-self: center; }
 .dawnfall__logo img { display: block; width: 420px; max-width: 100%; height: auto; }
