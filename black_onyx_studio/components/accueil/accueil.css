@@ -50,20 +50,19 @@
 @keyframes intro-lumiere { from { background-position: 100% 0; } to { background-position: 0 0; } }
 @media (prefers-reduced-motion: reduce) { .intro__lumiere.est-visible { transition: none; animation: none; } }
 .intro__titre-anime img, .intro__titre-anime canvas { display: block; width: 100%; height: 100%; }
-/* Apparition des boutons à la fin du remplissage : balayage en diagonale, du coin bas gauche
-   du bouton de gauche vers le coin haut droit du bouton de droite.
-   Triangle ancré au coin bas gauche, qui grandit jusqu'à couvrir tout le bloc (bord en diagonale
-   parallèle à l'autre diagonale du bloc). Marge de 30px : les crochets et la pulsation dépassent des boutons. */
+/* Apparition des boutons comme la pousse des ronces du fond (HeroBackground : 2,4 s, front en fondu, ralentit à la fin) :
+   un masque à bord flou glisse en diagonale du bas gauche vers le haut droit. Masque 300 % : au départ le bloc est
+   dans sa partie transparente, à la fin dans sa partie opaque. Padding/marge de 30px : les crochets et la pulsation dépassent. */
 .intro__boutons {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 32px;
-  clip-path: polygon(-30px calc(100% + 30px), -30px calc(100% + 30px), -30px calc(100% + 30px));
-  transition: clip-path 500ms cubic-bezier(.65, 0, .35, 1);
+  padding: 30px; margin: -30px;
+  -webkit-mask: linear-gradient(to top right, #000 42%, transparent 58%) 100% 0 / 300% 300% no-repeat;
+          mask: linear-gradient(to top right, #000 42%, transparent 58%) 100% 0 / 300% 300% no-repeat;
+  transition: -webkit-mask-position 2.4s cubic-bezier(.33, 1, .68, 1), mask-position 2.4s cubic-bezier(.33, 1, .68, 1);
 }
 /* Coins et pulsation en orangé sur les deux boutons (lisibles sur les ronces sombres du fond) */
 .intro__boutons .bouton { --couleur: #d3a068; }
-.intro__boutons.est-visible {
-  clip-path: polygon(-30px calc(100% + 30px), -30px calc(-100% - 90px), calc(200% + 90px) calc(100% + 30px));
-}
+.intro__boutons.est-visible { -webkit-mask-position: 0 100%; mask-position: 0 100%; }
 
 /* ---------- 2. Studio ---------- */
 .studio { position: relative; overflow: hidden; background: #000; color: #f4efe6; }
@@ -73,7 +72,9 @@
 .separateur-ronces { position: absolute; left: 0; right: 0; z-index: 1; line-height: 0; pointer-events: none; }
 .separateur-ronces--haut { top: -1px; }
 .separateur-ronces--bas { bottom: -1px; transform: scaleY(-1); }
-.separateur-ronces svg { display: block; width: 100%; height: max(64px, calc(100vw * var(--hauteur-separateur, 130) / 1440)); }
+.separateur-ronces svg { display: block; width: 100%; height: max(64px, calc(100vw * var(--hauteur-separateur, 130) / 1440 * 1.12)); } /* × 1.12 : ronces un peu plus grosses (bords coupés de 6 %) */
+/* Téléphone : ronces plus grosses (dessin à 130 % de sa taille PC à 1440 px, au lieu de ~45 %) ; les côtés sont coupés */
+@media (max-width: 700px) { .separateur-ronces svg { height: calc(var(--hauteur-separateur, 130) * 1.3px); } }
 /* Photo à gauche dans le même cadre déchiré que les vidéos DawnFall (cadre-video.png en masque), texte à droite */
 .studio { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 5vw; align-items: center; padding: 12vh 6vw; box-sizing: border-box; }
 .studio__photo {
@@ -113,15 +114,17 @@
 .dawnfall__fond .dawnfall__banniere {
   bottom: auto; width: 100%; height: auto; aspect-ratio: 2880 / 981; object-fit: cover;
   /* Haut fondu aussi : sinon le bord de l'image fait une ligne sous le séparateur en ronces de la section Studio */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 55%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 6%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 6%, #000 55%, transparent 100%);
+  min-height: 300px; /* mobile : sinon le bandeau est trop bas et l'orangé uni apparaît sous les ronces */
 }
 .dawnfall__teinte { background: #d3a068; mix-blend-mode: color; opacity: .75; } /* était .85 : un peu plus de couleurs d'origine */
 .dawnfall__voile { background: #d3a068; opacity: .20; } /* voile orangé (était .30) : plus bas = vidéo plus visible */
 .dawnfall__degrade { background: linear-gradient(270deg, rgba(211,160,104,0) 30%, rgba(211,160,104,.75) 62%, rgba(211,160,104,.85) 100%); }
 /* Proxima : 480 px = taille native (pixels nets). Son visage est à 219/480 de l'image, soit 21 px à gauche
-   du centre : décalage de +21 px pour le centrer sur l'étoile de l'arche (+13 px à 288 px de large) */
-.dawnfall__proxima { position: absolute; left: 50%; bottom: 120px; width: 480px; transform: translateX(calc(-50% + 21px)); pointer-events: none; }
+   du centre : décalage de +21 px pour le centrer sur l'étoile de l'arche (+13 px à 288 px de large).
+   bottom : l'arche fait 12,19vw de haut (175.5 / 1440) ; la géante descend de 72 px derrière son sommet (56 px en petit) */
+.dawnfall__proxima { position: absolute; left: 50%; bottom: calc(175.5 / 1440 * 100vw - 72px); width: 480px; transform: translateX(calc(-50% + 21px)); pointer-events: none; }
 .dawnfall__contenu { padding-top: 28px; padding-bottom: 360px; /* était 260 : plus d'espace entre la vidéo et la géante */ display: flex; flex-direction: column; gap: 32px; }
 .dawnfall__logo { margin: 0; line-height: 0; align-self: center; }
 .dawnfall__logo img { display: block; width: 420px; max-width: 100%; height: auto; }
@@ -163,9 +166,9 @@
   .dawnfall__fond video { top: 0; bottom: 0; height: 100%; aspect-ratio: auto; -webkit-mask-image: none; mask-image: none; }
   .dawnfall__grille { grid-template-columns: 1fr; }
   .dawnfall__grille .dawnfall__video { margin-right: 0; }
-  .dawnfall__proxima { width: 288px; bottom: 48px; transform: translateX(calc(-50% + 13px)); }
+  .dawnfall__proxima { width: 288px; bottom: calc(175.5 / 1440 * 100vw - 56px); transform: translateX(calc(-50% + 13px)); }
   .studio__rose { width: 220px; top: 40px; }
-  .communaute__contenu { grid-template-columns: 1fr; }
+  .communaute__contenu { grid-template-columns: 1fr; margin-top: 12px; } /* arche trop basse ici : le titre passe dessous au lieu de déborder */
 }
 @media (prefers-reduced-motion: reduce) {
   .intro__boutons { transition: none; }
