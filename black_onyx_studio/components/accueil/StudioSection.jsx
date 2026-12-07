@@ -1,5 +1,6 @@
 import Button from '../commun/Button';
-const rose = '/accueil/rose.png';
+import SeparateurRonces from './SeparateurRonces';
+const rose = '/accueil/rose.webp';
 
 // Empreintes de pas (fournies par le studio), couleur = currentColor
 const StepsIcon = () => (
@@ -22,24 +23,27 @@ export default function StudioSection({
   cta = { label: 'Découvrir le studio', href: '/studio' },
 }) {
   return (
-    <section id="studio" className="bo-studio" aria-labelledby="studio-t">
-      <img className="bo-studio__rose" src={rose} alt="" aria-hidden="true" />
-      <div className="bo-container bo-studio__inner">
-        <h2 id="studio-t" className="bo-title"><span className="is-white">Le</span> <span className="is-orange">Studio</span></h2>
+    <section id="studio" className="studio" aria-labelledby="studio-t">
+      <img className="studio__rose" src={rose} alt="" aria-hidden="true" />
+      {/* Séparateur en ronces : l'orangé de DawnFall déborde dans le noir, en bas.
+          (Celui du haut est dans l'intro : c'est le noir du studio qui monte dans le hero, voir HeroIntro.jsx) */}
+      <div className="conteneur studio__contenu">
+        <h2 id="studio-t" className="titre-section"><span className="texte-blanc">Le</span> <span className="texte-orange">Studio</span></h2>
 
-        <div className="bo-studio__intro">
-          <div className="bo-studio__icons" aria-hidden="true">
+        <div className="studio__presentation">
+          <div className="studio__icones" aria-hidden="true">
             <StepsIcon />
           </div>
-          <p className="bo-studio__text">{text}</p>
+          <p className="studio__texte">{text}</p>
         </div>
 
-        <div className="bo-studio__photo">
-          {photo ? <img src={photo} alt={photoAlt} /> : <span className="bo-studio__placeholder">photo dde l'equipe du studio ou autre a demander a quentin</span>}
-          <Button variant="gold" className="bo-studio__cta" href={cta.href}>{cta.label}</Button>
+        <div className="studio__photo">
+          {photo ? <img src={photo} alt={photoAlt} /> : <span className="studio__photo-vide">photo dde l'equipe du studio ou autre a demander a quentin</span>}
+          <Button variant="gold" className="studio__bouton" href={cta.href}>{cta.label}</Button>
         </div>
           <p> bouton a changer de place, section a revoir la forme ne me plait pas, idée a voir comment superposer geometriquement limage avec le background pour donner un certain effet</p>
       </div>
+      <SeparateurRonces position="bas" ligne={[[0, 48], [900, 26], [1440, 14]]} graine={11} />
     </section>
   );
 }

@@ -1,8 +1,8 @@
 'use client';
 
-const logoWhite = '/logo/logo-white.png';
-const logoBlack = '/logo/logo-black.png';
-const icon = '/logo/icon.png';
+const logoWhite = '/logo/logo-white.webp';
+const logoBlack = '/logo/logo-black.webp';
+const icon = '/logo/icon.webp';
 
 /**
  * Header : logo à gauche, icône à la rose au centre, menu à droite.

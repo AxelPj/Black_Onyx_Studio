@@ -1,17 +1,22 @@
 'use client';
 
 import Button from '../commun/Button';
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { useIntroTimeline } from './useIntroTimeline';
+import HeroBackground from './HeroBackground';
+import SeparateurRonces from './SeparateurRonces';
 
 const gifTitre = '/intro/intro-titre.gif';
-const finalFrame = '/intro/intro-final.png';
-const mascot = '/intro/image.png';
+const finalFrame = '/intro/intro-final.webp';
+const ronces = '/accueil/ronces-hero.webp';
+// Ordre de pousse des ronces (chacune depuis sa racine, avec son propre départ)
+const croissance = '/accueil/ronces-hero-croissance.png';
 
 /**
  * Section 1 — Intro.
- * Page noire : le titre « Black Onyx Studio » apparaît, puis l'orangé monte
- * de bas en haut pendant que le titre se vide. Les boutons apparaissent à la fin.
+ * Page noire : le titre « Black Onyx Studio » apparaît, puis l'orangé monte de bas en haut pendant que
+ * le titre se vide. Une fois la page pleine, le fond (dégradé + ronces qui poussent) apparaît en même temps que les boutons (HeroBackground).
+ * Les boutons apparaissent à la fin.
  * Le GIF est joué dans un <canvas> sur la même horloge que le remplissage (voir useIntroTimeline).
  */
 export default function HeroIntro({
@@ -22,62 +27,37 @@ export default function HeroIntro({
   const gifBoxRef = useRef(null);
   const canvasRef = useRef(null);
   const { fill, done, staticFinal } = useIntroTimeline(gifTitre, { rootRef, gifBoxRef, canvasRef });
-  const box = useBoxInRoot(rootRef, gifBoxRef);
 
   return (
-    <div ref={rootRef} className="bo-hero">
-      {/* Le gobelin est dans le calque de remplissage : il est découpé par la même surface
-          et monte avec l'orangé. Il est placé derrière le titre, à la position mesurée du GIF. */}
-      <div className="bo-hero__fill" aria-hidden="true" style={{ clipPath: fill.clipPath }}>
-        {box && (
-          <img
-            className="bo-pixel bo-hero__mascot"
-            src={mascot}
-            alt=""
-            style={{ '--box-x': `${box.left}px`, '--box-y': `${box.top}px`, '--box-w': `${box.width}px`, '--box-h': `${box.height}px` }}
-          />
-        )}
+    <div ref={rootRef} className="intro">
+      <div className="intro__remplissage" aria-hidden="true" style={{ clipPath: fill.clipPath }}>
+        <HeroBackground play={done} done={staticFinal} ronces={ronces} croissance={croissance} />
       </div>
 
-      <section className="bo-hero__main" aria-label="Introduction">
-        <div ref={gifBoxRef} className="bo-hero__gif">
+      {/* Séparateur vers la section Studio : le noir du studio monte dans le hero, bordé de ronces,
+          au ras du bord à gauche et en diagonale jusqu'à 200 px de haut à droite (sous les boutons au centre). */}
+      <SeparateurRonces position="bas" couleur="#000" ligne={[[0, 4], [900, 24], [1440, 200]]} hauteur={240} graine={3} />
+
+      <section className="intro__contenu" aria-label="Introduction">
+        <div ref={gifBoxRef} className="intro__titre-anime">
           {staticFinal ? (
-            <img className="bo-pixel" src={finalFrame} alt="Black Onyx Studio" />
+            <img className="pixel-net" src={finalFrame} alt="Black Onyx Studio" />
           ) : (
             <canvas
               ref={canvasRef}
-              className="bo-pixel"
+              className="pixel-net"
               role="img"
               aria-label="Black Onyx Studio : le titre se vide et la page se remplit d’orangé"
             />
           )}
+          {/* Effet de lumière sur le titre (bandes crème / lavande), avec le fond et les boutons */}
+          <div className={`intro__lumiere ${done ? 'est-visible' : ''}`} aria-hidden="true" />
         </div>
-        <div className={`bo-hero__ctas ${done ? 'is-visible' : ''}`}>
+        <div className={`intro__boutons ${done ? 'est-visible' : ''}`}>
           <Button variant="dark" href={primary.href}>{primary.label}</Button>
-          <Button variant="ghost-dark" href={secondary.href}>{secondary.label}</Button>
+          <Button variant="gold" href={secondary.href}>{secondary.label}</Button>
         </div>
       </section>
     </div>
   );
-}
-
-/** Position du bloc titre (GIF) dans la section, mise à jour quand la taille change. */
-function useBoxInRoot(rootRef, boxRef) {
-  const [box, setBox] = useState(null);
-  useEffect(() => {
-    const root = rootRef.current;
-    const el = boxRef.current;
-    if (!root || !el) return undefined;
-    const measure = () => {
-      const r = root.getBoundingClientRect();
-      const b = el.getBoundingClientRect();
-      setBox({ left: b.left - r.left, top: b.top - r.top, width: b.width, height: b.height });
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(root);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [rootRef, boxRef]);
-  return box;
 }

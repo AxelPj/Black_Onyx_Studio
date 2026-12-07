@@ -9,7 +9,7 @@ import CommunauteSection from './CommunauteSection';
 /** Page d'accueil complète (le footer est ajouté par app/layout.tsx, sur toutes les pages). */
 export default function Accueil() {
   return (
-    <main className="bo-page">
+    <main className="page-accueil">
       <HeroIntro />
       <StudioSection />
       <DawnfallSection />

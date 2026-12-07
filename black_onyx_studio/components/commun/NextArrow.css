@@ -1,0 +1,84 @@
+/* Bouton « vidéo suivante » — même famille que les boutons contour du site (sans fond) */
+.fleche-suivante {
+  --fleche-couleur: #141012;
+  --fleche-couleur-pointe: #141012;
+  --fleche-taille: 56px;
+  position: absolute;
+  right: 5%;
+  bottom: calc(var(--fleche-taille) * -1.3);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: calc(var(--fleche-taille) * 1.08);
+  height: var(--fleche-taille);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fleche-couleur-pointe);
+  cursor: pointer;
+  transition: background 150ms, transform 120ms;
+}
+.fleche-suivante:active { transform: scale(.94); }
+
+/* La flèche, fixe : seuls les effets du bouton (coins, pulsation, enfoncement) bougent */
+.fleche-suivante svg { width: 76%; height: 70%; overflow: visible; }
+
+/* 4 coins arrondis (comme les boutons contour) : écartés au repos, ils se rapprochent au survol */
+.fleche-suivante::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+  background: var(--fleche-couleur);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2014%2014%27%3E%3Cpath%20d%3D%27M1.5%2012.5V5.5A4%204%200%200%201%205.5%201.5H12.5%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 0 0/14px 14px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2014%2014%27%3E%3Cpath%20d%3D%27M1.5%201.5H8.5A4%204%200%200%201%2012.5%205.5V12.5%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 100% 0/14px 14px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2014%2014%27%3E%3Cpath%20d%3D%27M1.5%201.5V8.5A4%204%200%200%200%205.5%2012.5H12.5%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 0 100%/14px 14px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2014%2014%27%3E%3Cpath%20d%3D%27M12.5%201.5V8.5A4%204%200%200%201%208.5%2012.5H1.5%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 100% 100%/14px 14px no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2014%2014%27%3E%3Cpath%20d%3D%27M1.5%2012.5V5.5A4%204%200%200%201%205.5%201.5H12.5%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 0 0/14px 14px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2014%2014%27%3E%3Cpath%20d%3D%27M1.5%201.5H8.5A4%204%200%200%201%2012.5%205.5V12.5%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 100% 0/14px 14px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2014%2014%27%3E%3Cpath%20d%3D%27M1.5%201.5V8.5A4%204%200%200%200%205.5%2012.5H12.5%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 0 100%/14px 14px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2014%2014%27%3E%3Cpath%20d%3D%27M12.5%201.5V8.5A4%204%200%200%201%208.5%2012.5H1.5%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 100% 100%/14px 14px no-repeat;
+  transition: inset 180ms ease;
+}
+.fleche-suivante:hover::before { inset: 0; }
+
+/* Variante avec fond (prop bg) : bouton plein, les coins restent autour du fond (comme les boutons pleins du site) */
+.fleche-suivante--pleine { background: var(--fleche-fond); border-radius: 4px; }
+.fleche-suivante--pleine:hover { background: color-mix(in srgb, var(--fleche-fond), #fff 10%); }
+.fleche-suivante--pleine::before { inset: -9px; }
+.fleche-suivante--pleine:hover::before { inset: -5px; }
+
+/* Pulsation au clic : un cadre part du bouton et s'efface par paliers */
+.fleche-suivante::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--fleche-couleur);
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+}
+.fleche-suivante.est-en-pulsation::after { animation: fleche-pulsation 650ms steps(6) 1; }
+@keyframes fleche-pulsation {
+  0% { inset: 0; opacity: 1; }
+  100% { inset: -22px; opacity: 0; }
+}
+
+.fleche-suivante:focus { outline: none; }
+.fleche-suivante:focus-visible { outline: 2px dashed var(--fleche-couleur); outline-offset: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fleche-suivante, .fleche-suivante::before { transition: none; }
+  .fleche-suivante.est-en-pulsation::after { animation: none; }
+}
+
+/* Posé dans <HandDrawnFrame> : centré sur le milieu de la diagonale du bas
+   (moitié sur la vidéo, moitié dans le coin coupé). Largeur du bouton = taille × 1,08. */
+.cadre-dessine .fleche-suivante {
+  right: auto;
+  bottom: auto;
+  left: calc(var(--cadre-ancre-x) * 100% - var(--fleche-taille) * 0.54);
+  top: calc(var(--cadre-ancre-y) * 100% - var(--fleche-taille) * 0.5);
+}

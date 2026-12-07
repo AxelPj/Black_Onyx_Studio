@@ -1,9 +1,9 @@
 import { cacheLife } from 'next/cache';
 import './StudioFooter.css';
 
-const logo = '/logo/logo-white.png';
-const icon = '/logo/icon.png';
-const potion = '/intro/potion.png';
+const logo = '/logo/logo-white.webp';
+const icon = '/logo/icon.webp';
+const potion = '/intro/potion.webp';
 
 // Icônes Iconoir (https://iconoir.com, licence MIT), style trait.
 const ICONS = {
@@ -67,41 +67,41 @@ export default function StudioFooter({
   homeHref = '/',
 }) {
   return (
-    <div className="sf-wrap">
-      <footer className="sf">
-        <img className="sf-potion" src={potion} alt="" aria-hidden="true" />
-        <div className="sf-inner">
-          <a className="sf-brand" href={homeHref} aria-label="Black Onyx Studio — accueil">
-            <img className="sf-icon" src={icon} alt="" aria-hidden="true" />
-            <img className="sf-logo" src={logo} alt="Black Onyx Studio" />
+    <div className="pied-de-page">
+      <footer className="pied-de-page__bloc">
+        <img className="pied-de-page__potion" src={potion} alt="" aria-hidden="true" />
+        <div className="pied-de-page__contenu">
+          <a className="pied-de-page__marque" href={homeHref} aria-label="Black Onyx Studio — accueil">
+            <img className="pied-de-page__icone" src={icon} alt="" aria-hidden="true" />
+            <img className="pied-de-page__logo" src={logo} alt="Black Onyx Studio" />
           </a>
 
-          <nav className="sf-links" aria-label="Pied de page">
+          <nav className="pied-de-page__liens" aria-label="Pied de page">
             {links.map((l) => (
-              <a key={l.href} className="sf-link" href={l.href}>{l.label}</a>
+              <a key={l.href} className="pied-de-page__lien" href={l.href}>{l.label}</a>
             ))}
           </nav>
 
-          <ul className="sf-socials" aria-label="Réseaux sociaux">
+          <ul className="pied-de-page__reseaux" aria-label="Réseaux sociaux">
             {socials.map((s) => (
               <li key={s.network}>
-                <a className="sf-social" href={s.href} aria-label={s.label} target="_blank" rel="noopener noreferrer">
+                <a className="pied-de-page__reseau" href={s.href} aria-label={s.label} target="_blank" rel="noopener noreferrer">
                   {ICONS[s.network]}
                 </a>
               </li>
             ))}
           </ul>
 
-          <div className="sf-bottom">
+          <div className="pied-de-page__bas">
             <span>© <CurrentYear /> Black Onyx Studio. Tous droits réservés.</span>
-            <nav className="sf-legal" aria-label="Informations légales">
+            <nav className="pied-de-page__mentions" aria-label="Informations légales">
               {legal.map((l) => (
-                <a key={l.href} className="sf-link sf-link--small" href={l.href}>{l.label}</a>
+                <a key={l.href} className="pied-de-page__lien pied-de-page__lien--petit" href={l.href}>{l.label}</a>
               ))}
             </nav>
-            <span className="sf-credit">
+            <span className="pied-de-page__credit">
               Distillée par{' '}
-              <a className="sf-link sf-link--small" href="https://ourobos.fr" target="_blank" rel="noopener noreferrer">
+              <a className="pied-de-page__lien pied-de-page__lien--petit" href="https://ourobos.fr" target="_blank" rel="noopener noreferrer">
                 Ourobos
               </a>
             </span>

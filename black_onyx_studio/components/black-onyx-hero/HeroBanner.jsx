@@ -7,7 +7,7 @@ import './hero-banner.css';
 
 const gifTitle = '/intro/intro-titre.gif';
 const gifPresents = '/intro/intro-presents.gif';
-const finalFrame = '/intro/intro-final.png';
+const finalFrame = '/intro/intro-final.webp';
 
 /**
  * Banner de la page d'accueil Black Onyx Studio.

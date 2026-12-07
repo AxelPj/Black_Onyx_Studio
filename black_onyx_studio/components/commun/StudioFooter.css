@@ -1,8 +1,8 @@
-.sf-wrap {
+.pied-de-page {
   padding: 0 24px 24px;
 }
 
-.sf {
+.pied-de-page__bloc {
   position: relative;
   overflow: hidden;
   width: 100%;
@@ -16,7 +16,7 @@
 }
 
 /* Potion du gobelin en fond, en bas à droite */
-.sf-potion {
+.pied-de-page__potion {
   position: absolute;
   right: -36px;
   bottom: -48px;
@@ -28,7 +28,7 @@
   pointer-events: none;
 }
 
-.sf-inner {
+.pied-de-page__contenu {
   position: relative;
   box-sizing: border-box;
   padding: 52px 40px 28px;
@@ -39,7 +39,7 @@
   text-align: center;
 }
 
-.sf-brand {
+.pied-de-page__marque {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -47,26 +47,26 @@
   text-decoration: none;
 }
 
-.sf-icon {
+.pied-de-page__icone {
   display: block;
   width: 72px;
   height: 72px;
 }
 
-.sf-logo {
+.pied-de-page__logo {
   display: block;
   height: 64px;
   width: auto;
 }
 
-.sf-links {
+.pied-de-page__liens {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 4px 32px;
 }
 
-.sf-link {
+.pied-de-page__lien {
   color: #cfc8bc;
   text-decoration: none;
   font-size: 15px;
@@ -74,16 +74,16 @@
   transition: color 150ms;
 }
 
-.sf-link:hover,
-.sf-link:focus-visible {
+.pied-de-page__lien:hover,
+.pied-de-page__lien:focus-visible {
   color: #d3a068;
 }
 
-.sf-link--small {
+.pied-de-page__lien--petit {
   font-size: 13px;
 }
 
-.sf-socials {
+.pied-de-page__reseaux {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -91,7 +91,7 @@
   gap: 10px;
 }
 
-.sf-social {
+.pied-de-page__reseau {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -103,13 +103,13 @@
   transition: border-color 150ms, color 150ms;
 }
 
-.sf-social:hover,
-.sf-social:focus-visible {
+.pied-de-page__reseau:hover,
+.pied-de-page__reseau:focus-visible {
   border-color: #d3a068;
   color: #d3a068;
 }
 
-.sf-bottom {
+.pied-de-page__bas {
   width: 100%;
   display: flex;
   flex-wrap: wrap;
@@ -122,28 +122,28 @@
   color: #8a8590;
 }
 
-.sf-legal {
+.pied-de-page__mentions {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 24px;
 }
 
-.sf-credit {
+.pied-de-page__credit {
   margin-left: auto; /* toujours collé à droite */
 }
 
-.sf :focus-visible {
+.pied-de-page__bloc :focus-visible {
   outline: 2px solid #f4efe6;
   outline-offset: 2px;
 }
 
 /* Téléphone : logo plus petit, ligne légale centrée */
 @media (max-width: 640px) {
-  .sf-inner { padding: 40px 20px 24px; }
-  .sf-icon { width: 52px; height: 52px; }
-  .sf-logo { height: 44px; }
-  .sf-links { gap: 0 20px; }
-  .sf-bottom { justify-content: center; text-align: center; }
-  .sf-credit { margin-left: 0; }
-  .sf-potion { width: 180px; right: -40px; bottom: -40px; }
+  .pied-de-page__contenu { padding: 40px 20px 24px; }
+  .pied-de-page__icone { width: 52px; height: 52px; }
+  .pied-de-page__logo { height: 44px; }
+  .pied-de-page__liens { gap: 0 20px; }
+  .pied-de-page__bas { justify-content: center; text-align: center; }
+  .pied-de-page__credit { margin-left: 0; }
+  .pied-de-page__potion { width: 180px; right: -40px; bottom: -40px; }
 }

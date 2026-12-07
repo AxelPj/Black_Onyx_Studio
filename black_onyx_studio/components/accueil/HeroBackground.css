@@ -1,0 +1,39 @@
+.bo-hbg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: #d3a068; }
+
+/* Le « vrai » fond : dégradé solaire (apparaît en fondu) */
+.bo-hbg__real {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 10% 6%, rgba(250,180,115,.5), transparent 42%),
+    linear-gradient(135deg, #e8a462 0%, #d3a068 38%, #a9663a 72%, #6e3820 100%);
+}
+
+/* Ronces : moitié diagonale droite. Image détourée du premier fond du hero (ronces-hero.webp, 2394 × 992),
+   ancrée en bas à droite ; 53,4 % = sa hauteur dans le fond d'origine. */
+.bo-hbg__ronces {
+  position: absolute; inset: 0;
+  -webkit-mask-image: linear-gradient(to bottom right, transparent 26%, #000 36%);
+          mask-image: linear-gradient(to bottom right, transparent 26%, #000 36%);
+}
+.bo-hbg__ronces img, .bo-hbg__ronces canvas {
+  position: absolute; right: 0; bottom: 0; height: 53.4%; width: auto; max-width: none; aspect-ratio: 2394 / 992;
+}
+
+
+/* ---------- Animation ----------
+   Avant : orangé uni (couleur de fin du remplissage).
+   Dès que play passe à true (en même temps que les boutons du hero) :
+   0 → 2.4 s : le dégradé apparaît petit à petit
+   0 → 2.4 s : les ronces poussent, chacune depuis sa racine (canvas, voir HeroBackground.jsx ;
+               ordre de pousse = ronces-hero-croissance.png). Sans carte de pousse : fondu simple. */
+.bo-hbg:not(.is-playing):not(.is-done) .bo-hbg__real,
+.bo-hbg:not(.is-playing):not(.is-done) .bo-hbg__ronces { opacity: 0; }
+
+.bo-hbg.is-playing .bo-hbg__real     { animation: bo-hbg-fade 2.4s ease-in-out both; }
+.bo-hbg.is-playing:not(.pousse) .bo-hbg__ronces { animation: bo-hbg-fade 2.4s ease-in-out both; }
+
+@keyframes bo-hbg-fade       { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bo-hbg * { animation: none !important; opacity: 1 !important; }
+}

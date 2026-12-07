@@ -1,0 +1,73 @@
+/* ---------- Page 404 ---------- */
+.erreur-404 {
+  position: relative;
+  overflow: hidden;
+  flex: 1; /* remplit la hauteur entre le header et le footer (body en colonne) */
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* remonte sous le header, comme l'intro, pour que l'image passe derrière lui */
+  margin-top: calc(-1 * var(--hauteur-entete, 0px));
+  padding: calc(var(--hauteur-entete, 0px) + 48px) 32px 64px;
+  box-sizing: border-box;
+  margin-bottom: 24px;
+  font-family: 'Chakra Petch', system-ui, sans-serif;
+  color: #f4efe6;
+  text-align: center;
+}
+
+.erreur-404__fond {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+/* Voile sombre : le texte reste lisible sur l'illustration */
+.erreur-404__voile {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, .55) 0%, rgba(0, 0, 0, .8) 100%);
+}
+
+.erreur-404__contenu {
+  position: relative;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.erreur-404__code {
+  margin: 0;
+  font-size: 120px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: #d3a068;
+}
+
+.erreur-404__titre {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.erreur-404__texte {
+  margin: 0 0 16px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #dcdfe4;
+}
+
+@media (max-width: 720px) {
+  .erreur-404__code { font-size: 84px; }
+  .erreur-404__titre { font-size: 24px; }
+}

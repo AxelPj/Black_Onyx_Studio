@@ -5,8 +5,8 @@ import { usePathname } from 'next/navigation';
 import '@fontsource/pixelify-sans/600.css';
 import './header.css';
 
-const LOGO_WHITE = '/logo/logo-white.png';
-const ICON = '/logo/icon.png';
+const LOGO_WHITE = '/logo/logo-white.webp';
+const ICON = '/logo/icon.webp';
 
 // Taille du texte du menu : la plus grande qui tient sur une ligne, entre ces deux valeurs.
 // En dessous du minimum, le menu passe en bouton « Menu ».
@@ -22,17 +22,17 @@ const DEFAULT_LINKS = [
 
 // Pulsation au clic (même effet que les boutons de la page, aux couleurs du header)
 function pulse(e) {
-  const el = e.currentTarget.querySelector('.rch-label');
+  const el = e.currentTarget.querySelector('.entete__libelle');
   if (!el) return;
-  el.classList.remove('is-pulsing');
+  el.classList.remove('est-en-pulsation');
   void el.offsetWidth; // relance l'animation à chaque clic
-  el.classList.add('is-pulsing');
+  el.classList.add('est-en-pulsation');
 }
-const endPulse = (e) => e.target.classList.remove('is-pulsing');
+const endPulse = (e) => e.target.classList.remove('est-en-pulsation');
 
 function PixelCursor() {
   return (
-    <svg className="rch-cursor" width="12" height="14" viewBox="0 0 6 7" shapeRendering="crispEdges" aria-hidden="true">
+    <svg className="entete__curseur" width="12" height="14" viewBox="0 0 6 7" shapeRendering="crispEdges" aria-hidden="true">
       <path d="M0 0h2v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-2z" fill="currentColor" />
     </svg>
   );
@@ -96,12 +96,12 @@ export default function RpgCursorHeader({
     return () => observer.disconnect();
   }, [links]);
 
-  // Publie la hauteur du header (--site-header-h) : une section peut ainsi remonter sous le header
+  // Publie la hauteur du header (--hauteur-entete) : une section peut ainsi remonter sous le header
   // pour que son fond passe derrière (ex. le remplissage orangé de l'intro, voir accueil.css).
   useLayoutEffect(() => {
     const el = rootRef.current;
     if (!el) return undefined;
-    const set = () => document.documentElement.style.setProperty('--site-header-h', `${el.offsetHeight}px`);
+    const set = () => document.documentElement.style.setProperty('--hauteur-entete', `${el.offsetHeight}px`);
     set();
     const observer = new ResizeObserver(set);
     observer.observe(el);
@@ -109,10 +109,10 @@ export default function RpgCursorHeader({
   }, []);
 
   const measureRow = (ref, px) => (
-    <div ref={ref} className="rch-measure" style={{ fontSize: px }} aria-hidden="true">
+    <div ref={ref} className="entete__mesure" style={{ fontSize: px }} aria-hidden="true">
       {links.map((l) => (
-        <span key={l.href} className="rch-item">
-          <span className="rch-cursor-slot" />
+        <span key={l.href} className="entete__lien">
+          <span className="entete__place-curseur" />
           {l.label}
         </span>
       ))}
@@ -120,35 +120,35 @@ export default function RpgCursorHeader({
   );
 
   return (
-    <div ref={rootRef} className={`rch ${fit.compact ? 'is-compact' : ''}`} style={{ '--rch-frame': frameColor }}>
-      <div className="rch-measure-box">
+    <div ref={rootRef} className={`entete ${fit.compact ? 'est-compact' : ''}`} style={{ '--entete-couleur-cadre': frameColor }}>
+      <div className="entete__boite-mesure">
         {measureRow(measureSmallRef, 10)}
         {measureRow(measureLargeRef, 110)}
       </div>
-      <div className="rch-frame rch-notch">
-        <div className="rch-gap rch-notch">
-          <header ref={panelRef} className="rch-panel rch-notch">
-            <a href="/" className="rch-brand" aria-label="Black Onyx Studio — accueil">
+      <div className="entete__cadre coins-pixel">
+        <div className="entete__filet coins-pixel">
+          <header ref={panelRef} className="entete__panneau coins-pixel">
+            <a href="/" className="entete__marque" aria-label="Black Onyx Studio — accueil">
               <img src={logoSrc} alt="Black Onyx Studio" />
             </a>
 
-            <img ref={emblemRef} className="rch-emblem" src={iconSrc} alt="" aria-hidden="true" />
+            <img ref={emblemRef} className="entete__embleme" src={iconSrc} alt="" aria-hidden="true" />
 
             <button
               type="button"
-              className="rch-toggle"
+              className="entete__bouton-menu"
               aria-expanded={open}
-              aria-controls="rch-nav"
+              aria-controls="entete__nav"
               onClick={(e) => { pulse(e); setOpen((o) => !o); }}
               onAnimationEnd={endPulse}
             >
               <PixelCursor />
-              <span className="rch-label">{open ? 'Fermer' : 'Menu'}</span>
+              <span className="entete__libelle">{open ? 'Fermer' : 'Menu'}</span>
             </button>
 
             <nav
-              id="rch-nav"
-              className={`rch-nav ${open ? 'is-open' : ''}`}
+              id="entete__nav"
+              className={`entete__nav ${open ? 'est-ouvert' : ''}`}
               aria-label="Navigation principale"
               style={fit.compact ? undefined : { fontSize: fit.size }}
               onMouseLeave={() => setHovered(null)}
@@ -157,7 +157,7 @@ export default function RpgCursorHeader({
                 <a
                   key={l.href}
                   href={l.href}
-                  className={`rch-item ${i === selected ? 'is-selected' : ''}`}
+                  className={`entete__lien ${i === selected ? 'est-selectionne' : ''}`}
                   aria-current={i === currentIndex ? 'page' : undefined}
                   onMouseEnter={() => setHovered(i)}
                   onFocus={() => setHovered(i)}
@@ -165,8 +165,8 @@ export default function RpgCursorHeader({
                   onClick={(e) => { pulse(e); setOpen(false); }}
                   onAnimationEnd={endPulse}
                 >
-                  <span className="rch-cursor-slot">{i === selected && <PixelCursor />}</span>
-                  <span className="rch-label">{l.label}</span>
+                  <span className="entete__place-curseur">{i === selected && <PixelCursor />}</span>
+                  <span className="entete__libelle">{l.label}</span>
                 </a>
               ))}
             </nav>

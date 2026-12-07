@@ -1,60 +1,55 @@
 import Button from '../commun/Button';
-import HandDrawnFrame from '../commun/HandDrawnFrame';
+import DawnfallVideos from './DawnfallVideos';
 import RingDivider from './RingDivider';
 
-const menuVideo = '/dawnfall/dawnfall-menu.mp4';
-const logo = '/dawnfall/dawnfall-logo.png';
-const gameplay = '/dawnfall/dawnfall-gameplay.mp4';
-const boss = '/dawnfall/dawnfall-boss.png';
+// Fond : boucle de 10,6 s tirée de Main_Menu_Animation_AfterEffect_v02 (2:01–2:13), fondu de 1,5 s au raccord
+const menuVideo = '/dawnfall/dawnfall-menu-boucle.mp4';
+// Illustration en bandeau derrière le logo (banner.png réduite à 2880 px de large)
+const banner = '/dawnfall/banner.webp';
+const logo = '/dawnfall/dawnfall-logo.webp';
+// Proxima animée (WebP animé, 480 × 270 px natifs, fond transparent ; source : 7001_Proxima.gif réduit de ×5)
+const boss = '/dawnfall/proxima.webp';
 
 /**
  * Section 3 — DawnFall.
  * Fond : vidéo du menu teintée orangé. Logo centré en haut, texte à gauche,
- * extrait de gameplay à droite (cadre tracé à la main),
+ * extraits vidéo à droite (cadre tracé à la main, flèche « vidéo suivante »),
  * la géante derrière l'anneau noir qui fait la transition vers la section suivante.
  */
 export default function DawnfallSection({
-  pitch = '[Le pitch du jeu en deux ou trois phrases]',
-  meta = '[Plateformes] · [Date de sortie]',
-  primary = { label: 'Visiter le site du jeu', href: '#' },
+  pitch = "Un JRPG sombre où la folie divine se heurte à la résilience humaine. Traversez un monde en déclin et battez-vous pour quelque chose de bien plus grand.",
+  meta = 'PC · 2031',
+  primary = { label: 'Site en creation', href: '#' },
   secondary = { label: 'Liste de souhaits', href: '#' },
 }) {
   return (
-    <div className="bo-df">
-      <div className="bo-df__bg" aria-hidden="true">
+    <div className="dawnfall">
+      <div className="dawnfall__fond" aria-hidden="true">
         <video src={menuVideo} autoPlay muted loop playsInline />
-        <div className="bo-df__tint" />
-        <div className="bo-df__wash" />
-        <div className="bo-df__side" />
+        <img className="dawnfall__banniere" src={banner} alt="" />
+        <div className="dawnfall__teinte" />
+        <div className="dawnfall__voile" />
+        <div className="dawnfall__degrade" />
       </div>
-      <img className="bo-df__boss" src={boss} alt="" aria-hidden="true" />
+      <img className="dawnfall__proxima pixel-net" src={boss} alt="" aria-hidden="true" />
 
-      <section id="dawnfall" className="bo-container bo-df__inner" aria-labelledby="df-t">
-        <p className="bo-kick bo-df__kick">Notre jeu</p>
-        <h2 id="df-t" className="bo-df__logo">
+      <section id="dawnfall" className="conteneur dawnfall__contenu" aria-labelledby="df-t">
+        <h2 id="df-t" className="dawnfall__logo">
           <img src={logo} alt="DawnFall — Flowers & Thorns" />
         </h2>
 
-        <div className="bo-df__grid">
-          <div className="bo-df__text">
-            <p className="bo-df__pitch">{pitch}</p>
-            <p className="bo-df__meta">{meta}</p>
-            <div className="bo-df__ctas">
+        <div className="dawnfall__grille">
+          <div className="dawnfall__texte">
+            <p className="dawnfall__pitch">{pitch}</p>
+            <div className="dawnfall__boutons">
               <Button variant="dark" href={primary.href}>{primary.label}</Button>
-              <Button variant="ghost-dark" href={secondary.href}>{secondary.label}</Button>
             </div>
           </div>
-          <HandDrawnFrame
-            className="bo-df__video"
-            cut={[320, 80]} /* coins haut gauche et bas droit coupés en diagonale : largeur, hauteur (pour 1000 px de large) */
-            cutBottomRight={[320, 80]}
-            src={gameplay}
-            alt="Extrait de DawnFall : le héros face à une géante couronnée dans une forêt sous la pluie"
-          />
+          <DawnfallVideos className="dawnfall__video" />
         </div>
       </section>
 
-      <RingDivider className="bo-df__ring" />
+      <RingDivider className="dawnfall__arche" />
     </div>
   );
 }

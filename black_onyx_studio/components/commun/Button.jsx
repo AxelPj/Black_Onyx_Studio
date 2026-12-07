@@ -13,25 +13,28 @@ import './Button.css';
  *   href     si présent, rend un <a> ; sinon un <button>
  *   ...rest  transmis à l'élément (onClick, type, target, aria-*, etc.)
  */
+// Nom de la variante (prop) → classe CSS
+const VARIANTES = { dark: 'sombre', gold: 'dore', 'ghost-dark': 'contour-sombre', 'ghost-gold': 'contour-dore' };
+
 export default function Button({ variant = 'dark', size = 'md', href, className = '', onClick, children, ...rest }) {
   const ref = useRef(null);
 
   const handleClick = (e) => {
     const el = ref.current;
     if (el) {
-      el.classList.remove('is-pulsing');
+      el.classList.remove('est-en-pulsation');
       void el.offsetWidth; // relance l'animation à chaque clic
-      el.classList.add('is-pulsing');
+      el.classList.add('est-en-pulsation');
     }
     onClick?.(e);
   };
 
-  const cls = `bo-button bo-button--${variant} ${size === 'sm' ? 'bo-button--sm' : ''} ${className}`.trim();
+  const cls = `bouton bouton--${VARIANTES[variant] ?? variant} ${size === 'sm' ? 'bouton--petit' : ''} ${className}`.trim();
   const props = {
     ref,
     className: cls,
     onClick: handleClick,
-    onAnimationEnd: () => ref.current?.classList.remove('is-pulsing'),
+    onAnimationEnd: () => ref.current?.classList.remove('est-en-pulsation'),
     ...rest,
   };
 

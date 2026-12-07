@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import './HandDrawnFrame.css';
 
-// Marge du masque autour du cadre (fraction de la largeur / hauteur). Doit rester égale à l'inset de .hdf__clip (-5 %).
+// Marge du masque autour du cadre (fraction de la largeur / hauteur). Doit rester égale à l'inset de .cadre-dessine__decoupe (-5 %).
 const MASK_PAD = 0.05;
 
 /* Petit générateur pseudo-aléatoire : même `seed` = même tracé à chaque rendu. */
@@ -106,6 +106,7 @@ function buildPath({ ratio, wobble, radius, seed, cut, cutBottomRight }) {
  *   cutBottomRight  coin bas droit coupé en diagonale, même format (aucun par défaut)
  *   alt        texte alternatif (image) ou aria-label (vidéo)
  *   pixelated  garde les pixels nets (true)
+ *   children   contenu posé sur le cadre (ex. <NextArrow />, accrochée au milieu de la diagonale du bas)
  *   ...rest    transmis à la balise <video> ou <img> (poster, onClick…)
  */
 export default function HandDrawnFrame({
@@ -122,6 +123,7 @@ export default function HandDrawnFrame({
   alt = '',
   pixelated = true,
   className = '',
+  children,
   ...rest
 }) {
   const cutKey = `${cut ? cut.join(',') : ''}|${cutBottomRight ? cutBottomRight.join(',') : ''}`;
@@ -141,11 +143,17 @@ export default function HandDrawnFrame({
     return { WebkitMaskImage: url, maskImage: url };
   }, [d]);
 
-  const mediaClass = `hdf__media ${pixelated ? 'hdf__media--pixel' : ''}`;
+  const mediaClass = `cadre-dessine__media ${pixelated ? 'cadre-dessine__media--pixel' : ''}`;
+
+  // Point d'accroche pour les enfants (NextArrow) : milieu de la diagonale du bas droit, en fraction du cadre.
+  // Sans coupe en bas à droite : le coin bas droit.
+  const H = 1000 / ratio;
+  const [bw, bh] = cutBottomRight ? [cutBottomRight[0], cutBottomRight[1]] : [0, 0];
+  const anchor = { '--cadre-ancre-x': 1 - bw / 2 / 1000, '--cadre-ancre-y': 1 - bh / 2 / H };
 
   return (
-    <div className={`hdf ${className}`} style={{ aspectRatio: ratio }}>
-      <div className="hdf__clip" style={mask}>
+    <div className={`cadre-dessine ${className}`} style={{ aspectRatio: ratio, ...anchor }}>
+      <div className="cadre-dessine__decoupe" style={mask}>
         {type === 'image' ? (
           <img className={mediaClass} src={src} alt={alt} {...rest} />
         ) : (
@@ -154,9 +162,10 @@ export default function HandDrawnFrame({
       </div>
 
       {/* Le trait, posé sur le bord de la découpe */}
-      <svg className="hdf__stroke" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <svg className="cadre-dessine__trait" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path d={d} fill="none" stroke={color} strokeWidth={thickness} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
       </svg>
+      {children}
     </div>
   );
 }
