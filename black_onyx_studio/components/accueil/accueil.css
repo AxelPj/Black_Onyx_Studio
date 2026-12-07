@@ -182,6 +182,8 @@
   .studio__rose { width: 220px; top: 40px; }
   .communaute__contenu { grid-template-columns: 1fr; margin-top: 12px; } /* arche trop basse ici : le titre passe dessous au lieu de déborder */
 }
+/* Téléphone : vidéo de fond du bas de DawnFall encore moins zoomée (40 % de la hauteur au lieu de 65 %) */
+@media (max-width: 600px) { .dawnfall__fond video { height: 40%; } }
 @media (prefers-reduced-motion: reduce) {
   .intro__boutons { transition: none; }
 }
