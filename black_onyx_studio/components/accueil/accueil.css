@@ -67,14 +67,12 @@
 /* ---------- 2. Studio ---------- */
 .studio { position: relative; overflow: hidden; background: #000; color: #f4efe6; }
 .studio__rose { position: absolute; right: -40px; top: 60px; width: 380px; opacity: .18; transform: rotate(-20deg); pointer-events: none; }
-/* Séparateurs en ronces (SeparateurRonces.jsx). Hauteur = largeur × hauteur du dessin (130 par défaut) / 1440, au moins 64 px :
+/* Séparateurs en ronces (SeparateurRonces.jsx). Hauteur = largeur × hauteur du dessin (130 par défaut) / 1440, au moins 74 px :
    sur petit écran, le dessin garde ses proportions et ses côtés sont coupés. Rester sous le padding des sections. */
 .separateur-ronces { position: absolute; left: 0; right: 0; z-index: 1; line-height: 0; pointer-events: none; }
 .separateur-ronces--haut { top: -1px; }
 .separateur-ronces--bas { bottom: -1px; transform: scaleY(-1); }
-.separateur-ronces svg { display: block; width: 100%; height: max(64px, calc(100vw * var(--hauteur-separateur, 130) / 1440 * 1.12)); } /* × 1.12 : ronces un peu plus grosses (bords coupés de 6 %) */
-/* Téléphone : ronces plus grosses (dessin à 130 % de sa taille PC à 1440 px, au lieu de ~45 %) ; les côtés sont coupés */
-@media (max-width: 700px) { .separateur-ronces svg { height: calc(var(--hauteur-separateur, 130) * 1.3px); } }
+.separateur-ronces svg { display: block; width: 100%; height: max(74px, calc(100vw * var(--hauteur-separateur, 130) / 1440 * 1.12)); } /* × 1.12 et 74 px (était 64) : ronces un peu plus grosses */
 /* Photo à gauche dans le même cadre déchiré que les vidéos DawnFall (cadre-video.png en masque), texte à droite */
 .studio { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 5vw; align-items: center; padding: 12vh 6vw; box-sizing: border-box; }
 .studio__photo {
@@ -102,12 +100,11 @@
 /* Haut en ronce (masque posé par DawnfallSection.jsx) : la section remonte de --sep-h sous le Studio.
    --sep-h = même hauteur que les séparateurs en ronces (.separateur-ronces svg) */
 .dawnfall {
-  --sep-h: max(64px, calc(100vw * 130 / 1440 * 1.12));
+  --sep-h: max(74px, calc(100vw * 130 / 1440 * 1.12));
   margin-top: calc(-1 * var(--sep-h)); padding-top: var(--sep-h);
   -webkit-mask: var(--masque-ronces) top / 100% var(--sep-h) no-repeat, linear-gradient(#000, #000) 0 calc(var(--sep-h) - 1px) / 100% 100% no-repeat;
           mask: var(--masque-ronces) top / 100% var(--sep-h) no-repeat, linear-gradient(#000, #000) 0 calc(var(--sep-h) - 1px) / 100% 100% no-repeat;
 }
-@media (max-width: 700px) { .dawnfall { --sep-h: calc(130 * 1.3px); } }
 .dawnfall__fond, .dawnfall__fond > * { position: absolute; inset: 0; }
 /* Vidéo de fond affichée en entier sur la largeur, en haut de la section, sans agrandissement
    (la section est plus haute qu'une vidéo 16:9 : en « cover », la vidéo était agrandie ~1,4× et devenait floue).
