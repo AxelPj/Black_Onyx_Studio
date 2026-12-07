@@ -4,6 +4,9 @@ import { useState } from 'react';
 import HandDrawnFrame from '../commun/HandDrawnFrame';
 import NextArrow from '../commun/NextArrow';
 
+// Forme du cadre des vidéos (DevlogBox.png) : blanc opaque = zone visible, bords déchirés
+const CADRE = '/dawnfall/cadre-video.png';
+
 // Médias qui défilent dans le cadre (la flèche passe au suivant, puis revient au premier).
 // Ajoute ici d'autres extraits : { src, alt } pour une vidéo,
 // { src, alt, type: 'image' } pour une image (GIF / WebP animé compris), pixelated: false pour une illustration lisse.
@@ -38,8 +41,10 @@ export default function DawnfallVideos({ className = '' }) {
     <HandDrawnFrame
       key={i} // recharge proprement la vidéo à chaque changement
       className={className}
-      cut={[320, 80]} /* coins haut gauche et bas droit coupés en diagonale : largeur, hauteur (pour 1000 px de large) */
-      cutBottomRight={[320, 80]}
+      /* Forme peinte du cadre (DevlogBox.png, 1237 × 712) : la vidéo prend ses bords déchirés */
+      maskSrc={CADRE}
+      ratio={1237 / 712}
+      anchor={[0.93, 0.9]} /* flèche sur le coin bas droit */
       src={video.src}
       type={video.type ?? 'video'}
       pixelated={video.pixelated ?? true}

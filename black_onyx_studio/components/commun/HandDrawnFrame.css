@@ -30,3 +30,5 @@
   overflow: visible;
   pointer-events: none;
 }
+/* Forme en image (maskSrc) : l'image couvre exactement le cadre, pas de marge */
+.cadre-dessine__decoupe--image { inset: 0; }

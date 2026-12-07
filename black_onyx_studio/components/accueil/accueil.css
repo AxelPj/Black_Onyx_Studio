@@ -74,18 +74,31 @@
 .separateur-ronces--haut { top: -1px; }
 .separateur-ronces--bas { bottom: -1px; transform: scaleY(-1); }
 .separateur-ronces svg { display: block; width: 100%; height: max(64px, calc(100vw * var(--hauteur-separateur, 130) / 1440)); }
-.studio__contenu { padding-top: 112px; padding-bottom: 112px; display: flex; flex-direction: column; gap: 48px; }
-.studio__presentation { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 32px; align-items: center; max-width: 900px; }
-.studio__icones { width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; color: #d3a068; }
-.studio__texte { margin: 0; font-size: 23px; line-height: 1.55; letter-spacing: .3px; color: #dcdfe4; }
-.studio__photo {
-  position: relative; aspect-ratio: 21 / 9; border-radius: 10px; overflow: hidden;
-  border: 1px dashed #4a4650; background: #0e0a0c; display: flex; align-items: center; justify-content: center;
+/* Photo : triangle bas gauche, bord en diagonale du coin haut gauche jusqu'à 78 % en bas
+   (même diagonale que DIAGONALE dans StudioSection.jsx ; une fois la ronce dessinée, la découpe suit sa tige). */
+.studio { min-height: 100vh; display: flex; align-items: center; justify-content: flex-end; padding: 12vh 6vw; box-sizing: border-box; }
+.studio__photo { position: absolute; inset: 0; clip-path: polygon(0 0, 16% 0, 26% 20%, 78% 100%, 0 100%); overflow: hidden; }
+.studio__photo > * { position: absolute; left: 0; top: -25%; width: 100%; height: 150%; will-change: transform; }
+.studio__photo img { object-fit: cover; object-position: 30% 50%; filter: brightness(.85); }
+.studio__photo-vide {
+  display: flex; align-items: center; justify-content: flex-start; padding-left: 8vw; box-sizing: border-box;
+  background: radial-gradient(circle at 30% 70%, #2a1d16, #0e0a0c 70%); color: #8a8590; font-size: 16px;
 }
-.studio__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.studio__photo:has(img) { border: 0; }
-.studio__photo-vide { color: #8a8590; font-size: 16px; }
-.studio__photo .studio__bouton { position: absolute; left: 32px; bottom: 32px; }
+.studio__ronce { position: absolute; inset: 0; width: 100%; height: 100%; fill: #d3a068; pointer-events: none; }
+.studio__contenu { position: relative; z-index: 1; width: min(46vw, 580px); margin-top: -8vh; display: flex; flex-direction: column; gap: 40px; align-items: flex-start; }
+.studio__presentation { display: flex; gap: 26px; align-items: flex-start; }
+.studio__icones { width: 56px; height: 56px; flex: none; margin-top: 6px; color: #d3a068; }
+.studio__icones svg { width: 100%; height: 100%; }
+.studio__texte { margin: 0; font-size: 19px; line-height: 1.75; letter-spacing: .3px; color: #dcdfe4; }
+.studio__bouton { margin-left: 82px; }
+
+@media (max-width: 800px) {
+  /* Photo en bande en bas (DIAGONALE_MOBILE), texte au-dessus sur toute la largeur */
+  .studio { align-items: flex-start; padding: 72px 24px 60vh; }
+  .studio__photo { clip-path: polygon(0 60%, 100% 82%, 100% 100%, 0 100%); }
+  .studio__contenu { width: 100%; margin-top: 0; }
+  .studio__bouton { margin-left: 0; }
+}
 
 /* ---------- 3. DawnFall ---------- */
 .dawnfall { position: relative; overflow: hidden; background: #d3a068; color: #212123; }
@@ -149,10 +162,6 @@
 /* ---------- Tablette / téléphone ---------- */
 @media (max-width: 900px) {
   .titre-section { font-size: 36px; }
-  .studio__contenu { padding-top: 72px; padding-bottom: 72px; }
-  .studio__presentation { grid-template-columns: 1fr; }
-  .studio__texte { font-size: 19px; }
-  .studio__photo { aspect-ratio: 4 / 3; }
   .dawnfall__contenu { padding-top: 48px; padding-bottom: 260px; }
   /* Téléphone / tablette : la vidéo en largeur serait trop petite, elle recouvre toute la section */
   .dawnfall__fond video { top: 0; bottom: 0; height: 100%; aspect-ratio: auto; -webkit-mask-image: none; mask-image: none; }

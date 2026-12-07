@@ -104,6 +104,10 @@ function buildPath({ ratio, wobble, radius, seed, cut, cutBottomRight }) {
  *   seed       change la forme du tracé (1)
  *   cut        coin haut gauche coupé en diagonale : [largeur, hauteur] en px pour 1000 px de large (aucun par défaut)
  *   cutBottomRight  coin bas droit coupé en diagonale, même format (aucun par défaut)
+ *   maskSrc   (optionnel) image de la forme (PNG, opaque = visible) : remplace le tracé tremblé, sans trait.
+ *             Donner aussi `ratio` = largeur / hauteur de l'image.
+ *   anchor    (optionnel) [x, y] en fractions du cadre : centre de la flèche (enfant NextArrow).
+ *             Par défaut : le milieu du coin bas droit coupé.
  *   alt        texte alternatif (image) ou aria-label (vidéo)
  *   pixelated  garde les pixels nets (true)
  *   children   contenu posé sur le cadre (ex. <NextArrow />, accrochée au milieu de la diagonale du bas)
@@ -120,6 +124,8 @@ export default function HandDrawnFrame({
   seed = 1,
   cut = null,
   cutBottomRight = null,
+  maskSrc = null,
+  anchor = null,
   alt = '',
   pixelated = true,
   className = '',
@@ -137,11 +143,16 @@ export default function HandDrawnFrame({
   // contrairement à clip-path: url(#…) sur une vidéo. La zone du masque déborde de 5 % (MASK_PAD)
   // pour que les bosses du trait vers l'extérieur restent remplies jusqu'au trait.
   const mask = useMemo(() => {
+    if (maskSrc) {
+      // Forme fournie en image (PNG : opaque = visible) : elle remplace le tracé, sans trait par-dessus
+      const url = `url("${maskSrc}")`;
+      return { WebkitMaskImage: url, maskImage: url };
+    }
     const vb = `${-MASK_PAD} ${-MASK_PAD} ${1 + 2 * MASK_PAD} ${1 + 2 * MASK_PAD}`;
     const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='${vb}' preserveAspectRatio='none'><path d='${d}' fill='black'/></svg>`;
     const url = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
     return { WebkitMaskImage: url, maskImage: url };
-  }, [d]);
+  }, [d, maskSrc]);
 
   const mediaClass = `cadre-dessine__media ${pixelated ? 'cadre-dessine__media--pixel' : ''}`;
 
@@ -149,11 +160,12 @@ export default function HandDrawnFrame({
   // Sans coupe en bas à droite : le coin bas droit.
   const H = 1000 / ratio;
   const [bw, bh] = cutBottomRight ? [cutBottomRight[0], cutBottomRight[1]] : [0, 0];
-  const anchor = { '--cadre-ancre-x': 1 - bw / 2 / 1000, '--cadre-ancre-y': 1 - bh / 2 / H };
+  const [ax, ay] = anchor ?? [1 - bw / 2 / 1000, 1 - bh / 2 / H];
+  const ancre = { '--cadre-ancre-x': ax, '--cadre-ancre-y': ay };
 
   return (
-    <div className={`cadre-dessine ${className}`} style={{ aspectRatio: ratio, ...anchor }}>
-      <div className="cadre-dessine__decoupe" style={mask}>
+    <div className={`cadre-dessine ${className}`} style={{ aspectRatio: ratio, ...ancre }}>
+      <div className={`cadre-dessine__decoupe ${maskSrc ? 'cadre-dessine__decoupe--image' : ''}`} style={mask}>
         {type === 'image' ? (
           <img className={mediaClass} src={src} alt={alt} {...rest} />
         ) : (
@@ -161,10 +173,10 @@ export default function HandDrawnFrame({
         )}
       </div>
 
-      {/* Le trait, posé sur le bord de la découpe */}
-      <svg className="cadre-dessine__trait" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      {/* Le trait, posé sur le bord de la découpe (pas de trait avec une forme en image) */}
+      {!maskSrc && <svg className="cadre-dessine__trait" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path d={d} fill="none" stroke={color} strokeWidth={thickness} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-      </svg>
+      </svg>}
       {children}
     </div>
   );
