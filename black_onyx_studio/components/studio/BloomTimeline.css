@@ -1,18 +1,16 @@
 .bo-tl { position: relative; padding: 0 0 20vh; }
 .bo-tl > canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
-.bo-tl__ghost { opacity: 1; }  /* ne contient que le pot */
 
 .bo-tl__item { position: relative; height: var(--bo-tl-gap); }
 /* fleurs : placées en JS au bout de chaque brindille */
 .bo-tl__flower { position: absolute; width: calc(15 * var(--bo-tl-px)); height: calc(15 * var(--bo-tl-px));
-  translate: -50% -50%; z-index: 2; overflow: visible; }
-.bo-tl__flower { opacity: 0; transition: opacity .15s; }
-.bo-tl__flower.is-open { opacity: 1; }
+  translate: -50% -50%; z-index: 2; overflow: visible; opacity: 0; transition: opacity .15s; }
+.bo-tl__flower.is-open { opacity: 1; animation: bo-tl-pop .5s steps(4) .26s; }
+/* éclosion : bouton (f0), puis mi-ouverte (f1), puis ouverte (f2) par-dessus */
 .bo-tl__flower .f1, .bo-tl__flower .f2 { opacity: 0; transition: opacity 0s; }
 .bo-tl__flower .f1 { transition-delay: .12s; }
-.bo-tl__flower.is-open .f1 { opacity: 1; transition-delay: .12s; }
+.bo-tl__flower.is-open .f1 { opacity: 1; }
 .bo-tl__flower.is-open .f2 { opacity: 1; transition-delay: .26s; }
-.bo-tl__flower.is-open { animation: bo-tl-pop .5s steps(4) .26s; }
 @keyframes bo-tl-pop { 0% { scale: 1; } 40% { scale: 1.18; } 100% { scale: 1; } }
 
 /* cartes */
@@ -29,7 +27,7 @@
 @media (prefers-reduced-motion: reduce) { .bo-tl * { transition: none !important; animation: none !important; } }
 
 /* étape du pot : visible dès le départ, à gauche du pot */
-.bo-tl__card--pot { opacity: 1; transform: none; text-align: right; translate: 0 -50%; width: min(24vw, 330px); }
+.bo-tl__card--pot { opacity: 1; transform: none; text-align: right; width: min(24vw, 330px); }
 .bo-tl__author { margin-top: 12px; font: 700 14px 'Chakra Petch', sans-serif; letter-spacing: .06em; color: #cf9f66; }
 
 /* Page « Notre histoire » (StudioHistoire.jsx) */
