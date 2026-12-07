@@ -178,7 +178,7 @@
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 20%); mask-image: linear-gradient(to bottom, transparent, #000 20%); }
   .dawnfall__grille { grid-template-columns: 1fr; }
   .dawnfall__grille .dawnfall__video { margin-right: 0; }
-  .dawnfall__proxima { width: 288px; bottom: calc(175.5 / 1440 * 100vw - 56px); transform: translateX(calc(-50% + 13px)); }
+  .dawnfall__proxima { width: 350px; bottom: calc(175.5 / 1440 * 100vw - 56px); transform: translateX(calc(-50% + 18px)); }
   .studio__rose { width: 220px; top: 40px; }
   .communaute__contenu { grid-template-columns: 1fr; margin-top: 12px; } /* arche trop basse ici : le titre passe dessous au lieu de déborder */
 }
