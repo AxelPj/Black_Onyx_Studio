@@ -18,7 +18,7 @@ export default function StudioSection({
   photoAlt = 'L’équipe de Black Onyx Studio',
   cta = { label: 'Découvrir le studio', href: '/studio' },
 }) {
-  const photoRef = useParallax(0.3);
+  const photoRef = useParallax();
   return (
     <section id="studio" className="studio" aria-labelledby="studio-t">
       <div className="studio__photo">

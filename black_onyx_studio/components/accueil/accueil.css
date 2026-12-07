@@ -92,7 +92,7 @@
 
 @media (max-width: 800px) {
   /* Texte au-dessus, photo en dessous, sur toute la largeur */
-  .studio { grid-template-columns: 1fr; padding: 72px 24px 160px; }
+  .studio { grid-template-columns: 1fr; padding: 72px 24px 110px; }
   .studio__photo { order: 1; }
 }
 

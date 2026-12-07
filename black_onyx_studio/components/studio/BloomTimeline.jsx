@@ -14,7 +14,7 @@ import './BloomTimeline.css';
  *            les suivantes fleurissent le long de la tige. side : 'left' | 'right' (sinon alternance)
  *   spacing  espace entre deux étapes ('70vh')
  *   intro    espace avant la 1re étape, où se trouve le pot ('45vh')
- *   pixel    taille d'un pixel à l'écran (5)
+ *   pixel    taille d'un pixel à l'écran (5 ; 3 au plus sous 600 px de large)
  */
 const C = {
   out: '#1e1210', dark: '#3a2420', mid: '#5a3628', hi: '#7a4c34',
@@ -46,7 +46,7 @@ function dessinerPot(potX, potY) {
   return pot;
 }
 
-export default function BloomTimeline({ events: all = [], spacing = '70vh', intro = '45vh', pixel = 5 }) {
+export default function BloomTimeline({ events: all = [], spacing = '70vh', intro = '45vh', pixel: pixelMax = 5 }) {
   const wrap = useRef(null);
   const canvas = useRef(null);
   const potCard = useRef(null);
@@ -64,13 +64,19 @@ export default function BloomTimeline({ events: all = [], spacing = '70vh', intr
     // Construit la plante : liste de pixels [x, y, couleur, s], s = distance le long de la tige (son « âge »).
     const build = () => {
       const el = wrap.current;
+      // Écran étroit : tige à gauche, toutes les cartes à droite ; pixels plus fins sur mobile
+      const etroit = el.clientWidth < 1100;
+      const pixel = el.clientWidth < 600 ? Math.min(pixelMax, 3) : pixelMax;
+      el.classList.toggle('is-etroit', etroit);
+      el.style.setProperty('--bo-tl-px', `${pixel}px`);
       const W = Math.ceil(el.clientWidth / pixel);
       const H = Math.ceil(el.clientHeight / pixel);
       const items = [...el.querySelectorAll('.bo-tl__item')];
       const evY = items.map((it) => (it.offsetTop + it.offsetHeight / 2) / pixel);
       const gap = items[0] ? items[0].offsetHeight / pixel : 100;
-      const cx = W / 2;
-      const potX = cx - 46;
+      const cx = etroit ? 26 : W / 2;
+      const potX = etroit ? 12 : cx - 46;
+      el.style.setProperty('--bo-tl-x', `${(cx + 8) * pixel}px`); // début des cartes en mode étroit
       const potY = evY[0] - gap * 0.62;
       const R = (cx - potX) / 2;
       // tige de 34 px au-dessus du pot, moins s'il manque de place pour l'arc (R × 0,8) ; au moins 8
@@ -139,7 +145,7 @@ export default function BloomTimeline({ events: all = [], spacing = '70vh', intr
         let j = iDown;
         while (j < path.length - 1 && path[j][1] < ey) j++;
         const [x, y] = path[j];
-        const sd = cotes[i] === 'right' ? 1 : -1;
+        const sd = etroit ? -1 : cotes[i] === 'right' ? 1 : -1;
         for (let k = 3; k < 12; k++) {
           P(x + sd * k, y - k * 0.55, C.mid, S[j] + k);
           P(x + sd * k, y - k * 0.55 + 1, C.dark, S[j] + k);
@@ -148,7 +154,7 @@ export default function BloomTimeline({ events: all = [], spacing = '70vh', intr
       });
       px.sort((a, b) => a[3] - b[3]);
 
-      model = { W, H, px, pot: dessinerPot(potX, potY), fleurs, total: S[S.length - 1], sDown: S[iDown], yTop, potY };
+      model = { W, H, px, pot: dessinerPot(potX, potY), fleurs, total: S[S.length - 1], sDown: S[iDown], yTop, potY, pixel };
       canvas.current.width = W;
       canvas.current.height = H;
       el.querySelectorAll('.bo-tl__flower').forEach((f, i) => {
@@ -159,8 +165,9 @@ export default function BloomTimeline({ events: all = [], spacing = '70vh', intr
       if (potCard.current) {
         const bord = (potX - 22) * pixel; // bord droit de la carte du pot
         potCard.current.style.top = `${(potY + 6) * pixel}px`;
-        potCard.current.style.right = `calc(100% - ${bord}px)`;
-        potCard.current.style.maxWidth = `${bord - 24}px`; // pas plus large que la place à gauche du pot
+        // à gauche du pot, pas plus large que la place disponible (mode étroit : à droite, comme les autres cartes)
+        potCard.current.style.right = etroit ? '' : `calc(100% - ${bord}px)`;
+        potCard.current.style.maxWidth = etroit ? '' : `${bord - 24}px`;
       }
       dessiner(true);
     };
@@ -168,7 +175,7 @@ export default function BloomTimeline({ events: all = [], spacing = '70vh', intr
     // Longueur de plante visible (s) selon le défilement : la pointe suit les 60 % de l'écran.
     const longueurVisible = () => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return model.total;
-      const ty = (window.innerHeight * 0.6 - wrap.current.getBoundingClientRect().top) / pixel;
+      const ty = (window.innerHeight * 0.6 - wrap.current.getBoundingClientRect().top) / model.pixel;
       // 1) montée + courbe, en douceur sur ~80 px de plante
       const [ty0, ty1] = [model.potY - 40, model.potY + 40];
       const t = Math.min(1, Math.max(0, (ty - ty0) / (ty1 - ty0)));
@@ -212,10 +219,10 @@ export default function BloomTimeline({ events: all = [], spacing = '70vh', intr
       window.removeEventListener('scroll', auDefilement);
       cancelAnimationFrame(raf);
     };
-  }, [events.length, pixel, cleCotes]);
+  }, [events.length, pixelMax, cleCotes]);
 
   return (
-    <div ref={wrap} className="bo-tl" style={{ '--bo-tl-gap': spacing, '--bo-tl-px': `${pixel}px` }}>
+    <div ref={wrap} className="bo-tl" style={{ '--bo-tl-gap': spacing }} /* --bo-tl-px et --bo-tl-x : posés en JS selon la largeur */>
       <canvas ref={canvas} aria-hidden="true" />
       <div style={{ height: intro }} />
       {potEvent && (

@@ -1,4 +1,4 @@
-.bo-tl { position: relative; padding: 0 0 20vh; }
+.bo-tl { position: relative; padding: 0 0 20vh; overflow-x: clip; } /* clip : les cartes qui glissent ne créent pas de défilement horizontal */
 .bo-tl > canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
 
 .bo-tl__item { position: relative; height: var(--bo-tl-gap); }
@@ -28,7 +28,14 @@
 
 /* étape du pot : visible dès le départ, à gauche du pot */
 .bo-tl__card--pot { opacity: 1; transform: none; text-align: right; width: min(24vw, 330px); }
+.bo-tl__card--pot .bo-tl__date { white-space: normal; } /* carte étroite : la date passe à la ligne */
 .bo-tl__author { margin-top: 12px; font: 700 14px 'Chakra Petch', sans-serif; letter-spacing: .06em; color: #cf9f66; }
+
+/* écran étroit (classe posée en JS) : tige à gauche, cartes à droite */
+.bo-tl.is-etroit .bo-tl__card { left: var(--bo-tl-x); right: 16px; width: auto; max-width: 560px; text-align: left; }
+.bo-tl.is-etroit .bo-tl__date { white-space: normal; font-size: clamp(24px, 6vw, 36px); }
+.bo-tl.is-etroit .bo-tl__card h3 { font-size: 18px; overflow-wrap: anywhere; }
+.bo-tl.is-etroit .bo-tl__card p { font-size: 15px; line-height: 1.6; }
 
 /* Page « Notre histoire » (StudioHistoire.jsx) */
 .histoire { background: #000; min-height: 100vh; }
