@@ -2,7 +2,6 @@
 
 import Button from '../commun/Button';
 import useParallax from '../commun/useParallax';
-import SeparateurRonces from './SeparateurRonces';
 const rose = '/accueil/rose.webp';
 
 
@@ -36,9 +35,8 @@ export default function StudioSection({
         <Button variant="gold" className="studio__bouton" href={cta.href}>{cta.label}</Button>
       </div>
 
-      {/* L'orangé de DawnFall déborde dans le noir, en bas.
-          (Le séparateur du haut est dans l'intro : voir HeroIntro.jsx) */}
-      <SeparateurRonces position="bas" ligne={[[0, 48], [900, 26], [1440, 14]]} graine={11} />
+      {/* La ronce du bas est le haut découpé de la section DawnFall, qui remonte ici (voir DawnfallSection.jsx).
+          Le séparateur du haut est dans l'intro : voir HeroIntro.jsx */}
     </section>
   );
 }

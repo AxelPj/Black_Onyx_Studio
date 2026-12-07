@@ -46,3 +46,15 @@ export default function SeparateurRonces({
     </div>
   );
 }
+
+/**
+ * Même ronce, en masque CSS (url de SVG) pour le haut d'une section qui remonte sous la précédente :
+ * opaque sous la ronce et dans la ronce, transparent au-dessus. La section garde ainsi son propre fond
+ * (ex. la bannière DawnFall) jusque dans les épines. Le bord des deux sections est en bas du dessin.
+ */
+export function masqueRonces({ ligne, graine = 1, hauteur = 130 }) {
+  const { fond, chemins } = separateurRonces({ ligne, graine });
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 ${hauteur}' preserveAspectRatio='xMidYMax slice'>`
+    + `<g transform='translate(0 ${hauteur}) scale(1 -1)'>${[fond, ...chemins].map((d) => `<path d='${d}'/>`).join('')}</g></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}

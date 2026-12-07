@@ -99,13 +99,22 @@
 
 /* ---------- 3. DawnFall ---------- */
 .dawnfall { position: relative; overflow: hidden; background: #d3a068; color: #212123; }
+/* Haut en ronce (masque posé par DawnfallSection.jsx) : la section remonte de --sep-h sous le Studio.
+   --sep-h = même hauteur que les séparateurs en ronces (.separateur-ronces svg) */
+.dawnfall {
+  --sep-h: max(64px, calc(100vw * 130 / 1440 * 1.12));
+  margin-top: calc(-1 * var(--sep-h)); padding-top: var(--sep-h);
+  -webkit-mask: var(--masque-ronces) top / 100% var(--sep-h) no-repeat, linear-gradient(#000, #000) 0 calc(var(--sep-h) - 1px) / 100% 100% no-repeat;
+          mask: var(--masque-ronces) top / 100% var(--sep-h) no-repeat, linear-gradient(#000, #000) 0 calc(var(--sep-h) - 1px) / 100% 100% no-repeat;
+}
+@media (max-width: 700px) { .dawnfall { --sep-h: calc(130 * 1.3px); } }
 .dawnfall__fond, .dawnfall__fond > * { position: absolute; inset: 0; }
 /* Vidéo de fond affichée en entier sur la largeur, en haut de la section, sans agrandissement
    (la section est plus haute qu'une vidéo 16:9 : en « cover », la vidéo était agrandie ~1,4× et devenait floue).
    Le bas de la vidéo se fond dans l'orangé de la section. */
 .dawnfall__fond video {
   /* top : descend la vidéo dans la section ; le haut et le bas se fondent dans l'orangé */
-  top: 390px; width: 100%; bottom: auto; height: auto; aspect-ratio: 16 / 9; object-fit: cover; /* width explicite : sinon la vidéo prend sa taille native (1920 px) */
+  top: calc(390px + var(--sep-h)); width: 100%; bottom: auto; height: auto; aspect-ratio: 16 / 9; object-fit: cover; /* width explicite : sinon la vidéo prend sa taille native (1920 px) */
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 15%, #000 70%, transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0%, #000 15%, #000 70%, transparent 100%);
 }
@@ -113,9 +122,9 @@
    Son bas se fond dans le haut de la vidéo. */
 .dawnfall__fond .dawnfall__banniere {
   bottom: auto; width: 100%; height: auto; aspect-ratio: 2880 / 981; object-fit: cover;
-  /* Haut fondu aussi : sinon le bord de l'image fait une ligne sous le séparateur en ronces de la section Studio */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 6%, #000 55%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 6%, #000 55%, transparent 100%);
+  /* Haut net : il remplit la ronce découpée du haut de la section ; bas fondu dans la vidéo */
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
   min-height: 300px; /* mobile : sinon le bandeau est trop bas et l'orangé uni apparaît sous les ronces */
 }
 .dawnfall__teinte { background: #d3a068; mix-blend-mode: color; opacity: .75; } /* était .85 : un peu plus de couleurs d'origine */

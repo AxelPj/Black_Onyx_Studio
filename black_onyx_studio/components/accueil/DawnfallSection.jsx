@@ -1,6 +1,10 @@
 import Button from '../commun/Button';
 import DawnfallVideos from './DawnfallVideos';
 import RingDivider from './RingDivider';
+import { masqueRonces } from './SeparateurRonces';
+
+// Haut de la section découpé en ronce : elle remonte sous le bas du Studio, la bannière remplit la ronce jusqu'aux épines
+const RONCE = masqueRonces({ ligne: [[0, 48], [900, 26], [1440, 14]], graine: 11 });
 
 // Fond : boucle de 10,6 s tirée de Main_Menu_Animation_AfterEffect_v02 (2:01–2:13), fondu de 1,5 s au raccord
 const menuVideo = '/dawnfall/dawnfall-menu-boucle.mp4';
@@ -23,7 +27,7 @@ export default function DawnfallSection({
   secondary = { label: 'Liste de souhaits', href: '#' },
 }) {
   return (
-    <div className="dawnfall">
+    <div className="dawnfall" style={{ '--masque-ronces': RONCE }}>
       <div className="dawnfall__fond" aria-hidden="true">
         <video src={menuVideo} autoPlay muted loop playsInline />
         <img className="dawnfall__banniere" src={banner} alt="" />
