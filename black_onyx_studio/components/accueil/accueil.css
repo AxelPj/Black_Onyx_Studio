@@ -127,7 +127,6 @@
   /* Haut à peine fondu (jonction douce sous la ronce) ; bas fondu dans la vidéo */
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 4%, #000 55%, transparent 100%);
   mask-image: linear-gradient(to bottom, transparent, #000 4%, #000 55%, transparent 100%);
-  min-height: 300px; /* mobile : sinon le bandeau est trop bas et l'orangé uni apparaît sous les ronces */
 }
 .dawnfall__teinte { background: #d3a068; mix-blend-mode: color; opacity: .75; } /* était .85 : un peu plus de couleurs d'origine */
 .dawnfall__voile { background: #d3a068; opacity: .20; } /* voile orangé (était .30) : plus bas = vidéo plus visible */

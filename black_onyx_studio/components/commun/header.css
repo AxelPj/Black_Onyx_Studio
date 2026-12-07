@@ -175,7 +175,7 @@
     display: flex;
   }
   .entete__nav .entete__lien {
-    font-size: 22px;
+    font-size: 19px; /* menu ouvert (était 22px) */
   }
 }
 
