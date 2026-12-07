@@ -39,7 +39,6 @@ export default function DawnfallVideos({ className = '' }) {
 
   return (
     <HandDrawnFrame
-      key={i} // recharge proprement la vidéo à chaque changement
       className={className}
       /* Forme peinte du cadre (DevlogBox.png, 1237 × 712) : la vidéo prend ses bords déchirés */
       maskSrc={CADRE}

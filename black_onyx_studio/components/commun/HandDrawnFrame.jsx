@@ -166,10 +166,11 @@ export default function HandDrawnFrame({
   return (
     <div className={`cadre-dessine ${className}`} style={{ aspectRatio: ratio, ...ancre }}>
       <div className={`cadre-dessine__decoupe ${maskSrc ? 'cadre-dessine__decoupe--image' : ''}`} style={mask}>
+        {/* key={src} : seul le média est recréé quand il change (fondu d'entrée), le cadre reste */}
         {type === 'image' ? (
-          <img className={mediaClass} src={src} alt={alt} {...rest} />
+          <img key={src} className={mediaClass} src={src} alt={alt} {...rest} />
         ) : (
-          <video className={mediaClass} src={src} autoPlay muted loop playsInline aria-label={alt || undefined} {...rest} />
+          <video key={src} className={mediaClass} src={src} autoPlay muted loop playsInline aria-label={alt || undefined} {...rest} />
         )}
       </div>
 

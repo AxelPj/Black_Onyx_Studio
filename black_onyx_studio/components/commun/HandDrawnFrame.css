@@ -12,13 +12,17 @@
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
+  background: #141012; /* le cadre reste visible pendant que le média suivant apparaît */
 }
 .cadre-dessine__media {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  animation: cadre-fondu .6s ease both; /* fondu à chaque nouveau média */
 }
+@keyframes cadre-fondu { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cadre-dessine__media { animation: none; } }
 .cadre-dessine__media--pixel {
   image-rendering: pixelated;
 }
