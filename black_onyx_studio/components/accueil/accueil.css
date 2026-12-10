@@ -65,7 +65,7 @@
 .intro__boutons.est-visible { -webkit-mask-position: 0 100%; mask-position: 0 100%; }
 
 /* ---------- 2. Studio ---------- */
-.studio { position: relative; overflow: hidden; background: #000; color: #f4efe6; }
+.studio { position: relative; overflow: hidden; background: var(--fond-brun); color: #f4efe6; }
 .studio__rose { position: absolute; right: -40px; top: 60px; width: 380px; opacity: .18; transform: rotate(-20deg); pointer-events: none; }
 /* Bouquets de roses dans les coins bas : leur pied plonge derrière la ronce de DawnFall, qui remonte de --sep-h sous la section
    (max(74px, …) = --sep-h de .dawnfall ; × .45 = un peu au-dessus de la ligne de ronces) */

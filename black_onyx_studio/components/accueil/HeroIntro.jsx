@@ -59,9 +59,9 @@ export default function HeroIntro({
         <HeroBackground play={done} done={staticFinal} ronces={ronces} croissance={croissance} />
       </div>
 
-      {/* Séparateur vers la section Studio : le noir du studio monte dans le hero, bordé de ronces,
+      {/* Séparateur vers la section Studio : le brun du studio (#3a2f26 = --couleur-brun) monte dans le hero, bordé de ronces,
           au ras du bord à gauche et en diagonale jusqu'à 200 px de haut à droite (sous les boutons au centre). */}
-      <SeparateurRonces position="bas" couleur="#000" ligne={[[0, 4], [900, 24], [1440, 200]]} hauteur={240} graine={3} />
+      <SeparateurRonces position="bas" couleur="#3a2f26" ligne={[[0, 4], [900, 24], [1440, 200]]} hauteur={240} graine={3} />
 
       <section className="intro__contenu" aria-label="Introduction">
         <div ref={gifBoxRef} className="intro__titre-anime">

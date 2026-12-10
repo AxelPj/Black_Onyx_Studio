@@ -233,7 +233,10 @@ export default function BloomTimeline({ events: all = [], spacing = '70vh', intr
       )}
       {events.map((ev, i) => (
         <div key={i} className={`bo-tl__item is-${sides[i]} ${i < open ? 'is-open' : ''}`}>
-          <article className="bo-tl__card"><Carte etape={ev} /></article>
+          <article className="bo-tl__card bo-tl__card--banniere">
+            <Carte etape={ev} />
+            <Embleme />
+          </article>
         </div>
       ))}
       {events.map((_, i) => <PixelFlower key={i} open={i < open} />)}
@@ -249,6 +252,18 @@ function Carte({ etape }) {
       {etape.image && <img src={etape.image} alt="" />}
       {etape.text && <p>{etape.text}</p>}
     </>
+  );
+}
+
+/* Petit emblème en bas de la bannière (repris de la bannière « Progress » de la diapo) :
+   chapeau à trois lobes, deux feuilles recourbées, goutte en dessous */
+function Embleme() {
+  return (
+    <svg className="bo-tl__embleme" viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M20 6c-3.2 0-5 2-5.6 4.2C11.8 10 9.5 11.8 9.5 14.4c0 2.2 1.8 3.6 4 3.6h13c2.2 0 4-1.4 4-3.6 0-2.6-2.3-4.4-4.9-4.2C25 8 23.2 6 20 6Z" />
+      <path d="M6 16c4.5.6 9.5 4 13 11-5.2-3.6-9.6-6-14.6-7.4L6 16Zm28 0c-4.5.6-9.5 4-13 11 5.2-3.6 9.6-6 14.6-7.4L34 16Z" />
+      <path d="M20 27.5c1.6 2.3 2.2 3.9 2.2 5.2a2.2 2.2 0 0 1-4.4 0c0-1.3.6-2.9 2.2-5.2Z" />
+    </svg>
   );
 }
 

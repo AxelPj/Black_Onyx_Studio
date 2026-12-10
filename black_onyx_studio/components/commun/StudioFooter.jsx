@@ -100,7 +100,7 @@ export default function StudioFooter({
               ))}
             </nav>
             <span className="pied-de-page__credit">
-              Distillée par{' '}
+              Site distillée par{' '}
               <a className="pied-de-page__lien pied-de-page__lien--petit" href="https://ourobos.fr" target="_blank" rel="noopener noreferrer">
                 Ourobos
               </a>

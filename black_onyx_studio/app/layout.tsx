@@ -9,6 +9,7 @@ import Header from "@/components/commun/Header";
 import StudioFooter from "@/components/commun/StudioFooter";
 import HautDePageAuRechargement from "@/components/commun/HautDePageAuRechargement";
 import ScrollToTop from "@/components/commun/ScrollToTop";
+import FiltreOmbre from "@/components/commun/FiltreOmbre";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <FiltreOmbre />
         <HautDePageAuRechargement />
         <Header />
         {children}
