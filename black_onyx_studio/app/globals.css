@@ -6,6 +6,10 @@
   --foreground: #f4efe6;
   /* Troisième couleur du site : le rouge cramoisi des flèches de la diapo « Design Pillars » */
   --couleur-rouge: #aa1c3d;
+  /* Fond parchemin (repris de la diapo « Design Pillars », contenu effacé) : remplace l'orangé uni des grandes surfaces.
+     --couleur-parchemin = sa couleur moyenne, pour les voiles et dégradés posés par-dessus. */
+  --couleur-parchemin: #d9c0a5;
+  --fond-parchemin: var(--couleur-parchemin) url('/commun/fond-parchemin.webp') center / cover no-repeat;
 }
 
 @theme inline {

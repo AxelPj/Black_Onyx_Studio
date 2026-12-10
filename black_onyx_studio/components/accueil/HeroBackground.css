@@ -1,11 +1,12 @@
-.bo-hbg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: #d3a068; }
+.bo-hbg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: var(--fond-parchemin); }
 
-/* Le « vrai » fond : dégradé solaire (apparaît en fondu) */
+/* Le « vrai » fond (apparaît en fondu) : le parchemin, éclairé en haut à gauche et assombri vers le bas à droite */
 .bo-hbg__real {
   position: absolute; inset: 0;
   background:
-    radial-gradient(circle at 10% 6%, rgba(250,180,115,.5), transparent 42%),
-    linear-gradient(135deg, #e8a462 0%, #d3a068 38%, #a9663a 72%, #6e3820 100%);
+    radial-gradient(circle at 10% 6%, rgba(255,244,225,.45), transparent 42%),
+    linear-gradient(135deg, rgba(255,255,255,0) 40%, rgba(110,70,40,.25) 75%, rgba(70,40,25,.45) 100%),
+    var(--fond-parchemin);
 }
 
 /* Ronces : moitié diagonale droite. Image détourée du premier fond du hero (ronces-hero.webp, 2394 × 992),

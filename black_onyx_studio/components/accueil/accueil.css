@@ -21,7 +21,7 @@
    passe derrière lui ; header + intro = un écran. --hauteur-entete est mesuré par le header. */
 .intro { margin-top: calc(-1 * var(--hauteur-entete, 0px)); padding-top: var(--hauteur-entete, 0px); }
 /* Remplissage orangé, révélé de bas en haut ; il contient le fond du hero (HeroBackground : dégradé + ronces). */
-.intro__remplissage { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: #d3a068; }
+.intro__remplissage { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: var(--fond-parchemin); }
 .intro__contenu {
   position: relative; z-index: 1; flex: 1; width: 100%; max-width: 1240px; margin: 0 auto; box-sizing: border-box;
   padding: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
@@ -105,7 +105,7 @@
 }
 
 /* ---------- 3. DawnFall ---------- */
-.dawnfall { position: relative; overflow: hidden; background: #d3a068; color: #212123; }
+.dawnfall { position: relative; overflow: hidden; background: var(--fond-parchemin); color: #212123; }
 /* Haut en ronce (masque posé par DawnfallSection.jsx) : la section remonte de --sep-h sous le Studio.
    --sep-h = même hauteur que les séparateurs en ronces (.separateur-ronces svg) */
 .dawnfall {
@@ -137,9 +137,9 @@
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 4%, #000 55%, transparent 100%);
   mask-image: linear-gradient(to bottom, transparent, #000 4%, #000 55%, transparent 100%);
 }
-.dawnfall__teinte { background: #d3a068; mix-blend-mode: color; opacity: .75; } /* était .85 : un peu plus de couleurs d'origine */
-.dawnfall__voile { background: #d3a068; opacity: .20; } /* voile orangé (était .30) : plus bas = vidéo plus visible */
-.dawnfall__degrade { background: linear-gradient(270deg, rgba(211,160,104,0) 30%, rgba(211,160,104,.75) 62%, rgba(211,160,104,.85) 100%); }
+.dawnfall__teinte { background: var(--couleur-parchemin); mix-blend-mode: color; opacity: .75; } /* était .85 : un peu plus de couleurs d'origine */
+.dawnfall__voile { background: var(--couleur-parchemin); opacity: .20; } /* voile orangé (était .30) : plus bas = vidéo plus visible */
+.dawnfall__degrade { background: linear-gradient(270deg, rgba(217,192,165,0) 30%, rgba(217,192,165,.75) 62%, rgba(217,192,165,.85) 100%); } /* = --couleur-parchemin */
 /* Proxima : 480 px = taille native (pixels nets). Son visage est à 219/480 de l'image, soit 21 px à gauche
    du centre : décalage de +21 px pour le centrer sur l'étoile de l'arche (+13 px à 288 px de large).
    bottom : l'arche fait 12,19vw de haut (175.5 / 1440) ; la géante descend de 72 px derrière son sommet (56 px en petit) */
