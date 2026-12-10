@@ -6,13 +6,13 @@
   --foreground: #f4efe6;
   /* Troisième couleur du site : le rouge cramoisi des flèches de la diapo « Design Pillars » */
   --couleur-rouge: #aa1c3d;
-  /* Fond parchemin (repris de la diapo « Design Pillars », contenu effacé) : remplace l'orangé uni des grandes surfaces.
+  /* Fond parchemin (texture beige fournie, Textured-BG-Light) : remplace l'orangé uni des grandes surfaces.
      --couleur-parchemin = sa couleur moyenne, pour les voiles et dégradés posés par-dessus. */
   --couleur-parchemin: #d9c0a5;
   --fond-parchemin: var(--couleur-parchemin) url('/commun/fond-parchemin.webp') center / cover no-repeat;
-  /* Fond brun uni (teinte du fond de la diapo « Audience Signals ») : section Studio de l'accueil et page Studio */
-  --couleur-brun: #3a2f26;
-  --fond-brun: var(--couleur-brun);
+  /* Fond brun (texture fournie, Textured-BG-Dark) : section Studio de l'accueil et page Studio */
+  --couleur-brun: #352b23; /* couleur moyenne de la texture brune */
+  --fond-brun: var(--couleur-brun) url('/commun/fond-brun.webp') center / cover no-repeat;
 }
 
 @theme inline {

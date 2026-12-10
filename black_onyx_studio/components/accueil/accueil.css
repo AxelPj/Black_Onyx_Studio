@@ -66,13 +66,20 @@
 
 /* ---------- 2. Studio ---------- */
 .studio { position: relative; overflow: hidden; background: var(--fond-brun); color: #f4efe6; }
+/* Haut en ronce (masque posé par StudioSection.jsx) : la section remonte de --sep-h sous le hero ; z-index : au-dessus du hero */
+.studio {
+  --sep-h: max(74px, calc(100vw * 240 / 1440 * 1.12));
+  z-index: 1; margin-top: calc(-1 * var(--sep-h)); /* padding-top : + --sep-h dans les règles de mise en page plus bas */
+  -webkit-mask: var(--masque-ronces) top / 100% var(--sep-h) no-repeat, linear-gradient(#000, #000) 0 calc(var(--sep-h) - 1px) / 100% 100% no-repeat;
+          mask: var(--masque-ronces) top / 100% var(--sep-h) no-repeat, linear-gradient(#000, #000) 0 calc(var(--sep-h) - 1px) / 100% 100% no-repeat;
+}
 .studio__rose { position: absolute; right: -40px; top: 60px; width: 380px; opacity: .18; transform: rotate(-20deg); pointer-events: none; }
 /* Bouquets de roses dans les coins bas : leur pied plonge derrière la ronce de DawnFall, qui remonte de --sep-h sous la section
    (max(74px, …) = --sep-h de .dawnfall ; × .45 = un peu au-dessus de la ligne de ronces) */
 .studio__roses { position: absolute; bottom: calc(max(74px, 100vw * 130 / 1440 * 1.12) * .45); width: 115px; height: auto; pointer-events: none; }
 .studio__roses--gauche { left: 16px; }
 /* le bouquet « droite » de la diapo se place en haut à gauche de la section */
-.studio__roses--droite { left: 16px; top: 16px; bottom: auto; transform: scaleX(-1); } /* retourné en miroir */
+.studio__roses--droite { left: 16px; top: calc(var(--sep-h) + 16px); bottom: auto; transform: scaleX(-1); } /* retourné en miroir */
 /* Séparateurs en ronces (SeparateurRonces.jsx). Hauteur = largeur × hauteur du dessin (130 par défaut) / 1440, au moins 74 px :
    sur petit écran, le dessin garde ses proportions et ses côtés sont coupés. Rester sous le padding des sections. */
 .separateur-ronces { position: absolute; left: 0; right: 0; z-index: 1; line-height: 0; pointer-events: none; }
@@ -80,7 +87,7 @@
 .separateur-ronces--bas { bottom: -1px; transform: scaleY(-1); }
 .separateur-ronces svg { display: block; width: 100%; height: max(74px, calc(100vw * var(--hauteur-separateur, 130) / 1440 * 1.12)); } /* × 1.12 et 74 px (était 64) : ronces un peu plus grosses */
 /* Photo à gauche dans le même cadre déchiré que les vidéos DawnFall (cadre-video.png en masque), texte à droite */
-.studio { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 5vw; align-items: center; padding: 12vh 6vw; box-sizing: border-box; }
+.studio { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 5vw; align-items: center; padding: calc(12vh + var(--sep-h)) 6vw 18vh; /* bas : 18vh (était 12vh) */ box-sizing: border-box; }
 .studio__photo {
   position: relative; aspect-ratio: 1237 / 712; overflow: hidden;
   -webkit-mask: url(/dawnfall/cadre-video.png) center / 100% 100% no-repeat; mask: url(/dawnfall/cadre-video.png) center / 100% 100% no-repeat;
@@ -100,12 +107,12 @@
 
 @media (max-width: 800px) {
   /* Texte au-dessus, photo en dessous, sur toute la largeur */
-  .studio { grid-template-columns: 1fr; padding: 72px 24px 110px; }
+  .studio { grid-template-columns: 1fr; padding: calc(72px + var(--sep-h)) 24px 110px; }
   .studio__photo { order: 1; }
 }
 
 /* ---------- 3. DawnFall ---------- */
-.dawnfall { position: relative; overflow: hidden; background: var(--fond-parchemin); color: #212123; }
+.dawnfall { position: relative; z-index: 2; overflow: hidden; background: var(--fond-parchemin); color: #212123; }
 /* Haut en ronce (masque posé par DawnfallSection.jsx) : la section remonte de --sep-h sous le Studio.
    --sep-h = même hauteur que les séparateurs en ronces (.separateur-ronces svg) */
 .dawnfall {
@@ -120,13 +127,11 @@
    Le bas de la vidéo se fond dans l'orangé de la section. */
 .dawnfall__fond video {
   /* top : descend la vidéo dans la section ; le haut et le bas se fondent dans l'orangé */
-  /* 80 % de large (dézoomée), centrée ; + 11,25vw en haut pour que son bas reste au même endroit qu'à 100 % */
-  top: calc(390px + var(--sep-h) + 11.25vw); left: 10%; width: 80%; bottom: auto; height: auto; aspect-ratio: 16 / 9; object-fit: cover; /* width explicite : sinon la vidéo prend sa taille native (1920 px) */
-  /* haut et bas fondus, côtés aussi (intersection des deux dégradés) */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 15%, #000 70%, transparent 100%), linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 15%, #000 70%, transparent 100%), linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-  mask-composite: intersect;
+  /* Ordinateur : toute la largeur de l'écran (plus zoomée qu'avant, où elle faisait 80 %) */
+  top: calc(390px + var(--sep-h)); left: 0; width: 100%; bottom: auto; height: auto; aspect-ratio: 16 / 9; object-fit: cover; /* width explicite : sinon la vidéo prend sa taille native (1920 px) */
+  /* haut et bas fondus dans le parchemin ; côtés au bord de l'écran */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 15%, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 15%, #000 70%, transparent 100%);
 }
 /* Bandeau illustré derrière le logo DawnFall, en haut de la section, sous les voiles orangés (teinté comme la vidéo).
    Son bas se fond dans le haut de la vidéo. */

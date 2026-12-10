@@ -3,6 +3,10 @@
 import Button from '../commun/Button';
 import useParallax from '../commun/useParallax';
 import TexteEnLignes from '../commun/TexteEnLignes';
+import { masqueRonces } from './SeparateurRonces';
+// Haut en ronce : la section remonte sous le hero, découpée en ronce (même tracé qu'avant dans HeroIntro) ;
+// la ronce a ainsi la texture brune de la section, sans coupure.
+const RONCE = masqueRonces({ ligne: [[0, 4], [900, 24], [1440, 200]], graine: 3, hauteur: 240 });
 const rose = '/accueil/rose.webp';
 // Icône livre (diapo « Design Pillars », détourée) à gauche du titre
 const livre = '/accueil/icone-livre.webp';
@@ -25,7 +29,7 @@ export default function StudioSection({
 }) {
   const photoRef = useParallax();
   return (
-    <section id="studio" className="studio" aria-labelledby="studio-t">
+    <section id="studio" className="studio" aria-labelledby="studio-t" style={{ '--masque-ronces': RONCE }}>
       <div className="studio__photo apparition apparition--gauche">
         {photo
           ? <img ref={photoRef} src={photo} alt={photoAlt} />
