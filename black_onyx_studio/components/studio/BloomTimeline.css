@@ -76,7 +76,15 @@ body:has(.histoire) .pied-de-page { background: var(--couleur-brun); }
 .histoire__bande--brun { background: var(--couleur-brun); }
 .histoire__bande--beige { background: var(--fond-parchemin); }
 .histoire__bande .separateur-ronces { position: absolute; top: -1px; left: 0; right: 0; line-height: 0; }
-.histoire__bande .separateur-ronces svg { display: block; width: 100%; height: max(110px, calc(100vw * 240 / 1440 * 1.12)); }
+.histoire__fond { --sep-h: max(110px, calc(100vw * 240 / 1440 * 1.12)); }
+.histoire__bande .separateur-ronces svg { display: block; width: 100%; height: var(--sep-h); }
+/* beige → brun : le beige continue sous le haut de la bande brune, découpée en forme de ronce (StudioHistoire.jsx) */
+.histoire__bande--beige { margin-bottom: calc(-1 * var(--sep-h)); }
+.histoire__bande--decoupee {
+  -webkit-mask: var(--masque-ronce) top / 100% var(--sep-h) no-repeat, linear-gradient(#000, #000);
+  -webkit-mask-composite: xor;
+          mask: var(--masque-ronce) top / 100% var(--sep-h) no-repeat exclude, linear-gradient(#000, #000);
+}
 .histoire__entete, .histoire .bo-tl { position: relative; z-index: 1; }
 .histoire__entete { height: 45vh; display: grid; place-items: center; }
 .histoire__titre { margin: 0; font: 700 clamp(40px, 5vw, 64px) 'Chakra Petch', sans-serif; color: #fff; text-transform: uppercase; }

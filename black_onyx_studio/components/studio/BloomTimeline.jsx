@@ -172,10 +172,10 @@ export default function BloomTimeline({ events: all = [], spacing = '70vh', intr
       dessiner(true);
     };
 
-    // Longueur de plante visible (s) selon le défilement : la pointe suit les 60 % de l'écran.
+    // Longueur de plante visible (s) selon le défilement : la pointe suit les 85 % de l’écran (bannières ouvertes tôt, dès que l’étape entre dans l’écran).
     const longueurVisible = () => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return model.total;
-      const ty = (window.innerHeight * 0.6 - wrap.current.getBoundingClientRect().top) / model.pixel;
+      const ty = (window.innerHeight * 0.85 - wrap.current.getBoundingClientRect().top) / model.pixel;
       // 1) montée + courbe, en douceur sur ~80 px de plante
       const [ty0, ty1] = [model.potY - 40, model.potY + 40];
       const t = Math.min(1, Math.max(0, (ty - ty0) / (ty1 - ty0)));
