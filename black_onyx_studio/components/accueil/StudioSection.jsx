@@ -2,6 +2,7 @@
 
 import Button from '../commun/Button';
 import useParallax from '../commun/useParallax';
+import TexteEnLignes from '../commun/TexteEnLignes';
 const rose = '/accueil/rose.webp';
 
 
@@ -20,7 +21,7 @@ export default function StudioSection({
   const photoRef = useParallax();
   return (
     <section id="studio" className="studio" aria-labelledby="studio-t">
-      <div className="studio__photo">
+      <div className="studio__photo apparition apparition--gauche">
         {photo
           ? <img ref={photoRef} src={photo} alt={photoAlt} />
           : <div ref={photoRef} className="studio__photo-vide"><span>Photo du studio à venir</span></div>}
@@ -28,11 +29,13 @@ export default function StudioSection({
       <img className="studio__rose" src={rose} alt="" aria-hidden="true" />
 
       <div className="studio__contenu">
-        <h2 id="studio-t" className="titre-section"><span className="texte-blanc">Le</span> <span className="texte-orange">Studio</span></h2>
+        <h2 id="studio-t" className="titre-section apparition"><span className="texte-blanc">Le</span> <span className="texte-orange">Studio</span></h2>
         <div className="studio__presentation">
-          <p className="studio__texte">{text}</p>
+          <TexteEnLignes className="studio__texte" delai="150ms">{text}</TexteEnLignes>
         </div>
-        <Button variant="gold" className="studio__bouton" href={cta.href}>{cta.label}</Button>
+        <div className="apparition" style={{ '--delai': '600ms' }}>
+          <Button variant="gold" className="studio__bouton" href={cta.href}>{cta.label}</Button>
+        </div>
       </div>
 
       {/* La ronce du bas est le haut découpé de la section DawnFall, qui remonte ici (voir DawnfallSection.jsx).

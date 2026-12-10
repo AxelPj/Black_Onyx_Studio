@@ -134,7 +134,16 @@
 /* Proxima : 480 px = taille native (pixels nets). Son visage est à 219/480 de l'image, soit 21 px à gauche
    du centre : décalage de +21 px pour le centrer sur l'étoile de l'arche (+13 px à 288 px de large).
    bottom : l'arche fait 12,19vw de haut (175.5 / 1440) ; la géante descend de 72 px derrière son sommet (56 px en petit) */
-.dawnfall__proxima { position: absolute; left: 50%; bottom: calc(175.5 / 1440 * 100vw - 72px); width: 700px; transform: translateX(calc(-50% + 32px)); pointer-events: none; }
+.dawnfall__proxima { position: absolute; left: 50%; bottom: calc(175.5 / 1440 * 100vw - 72px); width: 700px; transform: translateX(calc(-50% + 32px));
+  /* bouton : un clic joue le son de Proxima */
+  padding: 0; border: 0; background: none; cursor: pointer; line-height: 0; }
+.dawnfall__proxima img { display: block; width: 100%; height: auto; }
+/* Le contenu passe au-dessus de Proxima : sa zone vide laisse passer les clics jusqu'à elle */
+.dawnfall__contenu { pointer-events: none; }
+.dawnfall__contenu > * { pointer-events: auto; }
+/* Logo DawnFall cliquable (son d'intro) */
+.dawnfall__logo-bouton { display: block; padding: 0; border: 0; background: none; cursor: pointer; }
+.dawnfall__logo-bouton:focus-visible, .dawnfall__proxima:focus-visible { outline: 2px solid #212123; outline-offset: 4px; }
 .dawnfall__contenu { padding-top: 28px; padding-bottom: 360px; /* était 260 : plus d'espace entre la vidéo et la géante */ display: flex; flex-direction: column; gap: 32px; }
 .dawnfall__logo { margin: 0; line-height: 0; align-self: center; }
 .dawnfall__logo img { display: block; width: 420px; max-width: 100%; height: auto; }

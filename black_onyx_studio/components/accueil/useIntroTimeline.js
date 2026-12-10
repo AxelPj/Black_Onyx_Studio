@@ -25,7 +25,7 @@ function prefersReducedMotion() {
  * pret = false : on attend (ex. le canvas n'est pas encore monté dans le header).
  * vitesse : 1 = vitesse du GIF, 1.25 = 25 % plus rapide (le remplissage suit).
  */
-export function useIntroTimeline(gifUrl, { rootRef, gifBoxRef, canvasRef, prelude = null }) {
+export function useIntroTimeline(gifUrl, { rootRef, gifBoxRef, canvasRef, prelude = null, onStart = null }) {
   const [fill, setFill] = useState(EMPTY);
   const [done, setDone] = useState(false);
   const [reduced] = useState(prefersReducedMotion);
@@ -33,6 +33,8 @@ export function useIntroTimeline(gifUrl, { rootRef, gifBoxRef, canvasRef, prelud
   const playerRef = useRef(null);
   const preludeRef = useRef(null); // { player, duree }
   const rafRef = useRef(0);
+  const onStartRef = useRef(onStart); // appelé au début de chaque lecture (ex. son du logo)
+  useEffect(() => { onStartRef.current = onStart; }, [onStart]);
   const preludeUrl = prelude?.url;
   const preludeCanvasRef = prelude?.canvasRef;
   const preludeFillKeys = prelude?.fillKeys ?? null;
@@ -47,6 +49,7 @@ export function useIntroTimeline(gifUrl, { rootRef, gifBoxRef, canvasRef, prelud
     preludeRef.current?.player.reset();
     setFill(EMPTY);
     setDone(false);
+    onStartRef.current?.();
 
     let t0 = null;
     let key = -1;

@@ -1,7 +1,11 @@
+'use client';
+
 import Button from '../commun/Button';
 import DawnfallVideos from './DawnfallVideos';
 import RingDivider from './RingDivider';
+import TexteEnLignes from '../commun/TexteEnLignes';
 import { masqueRonces } from './SeparateurRonces';
+import { jouerSon } from '../commun/son';
 
 // Haut de la section découpé en ronce : elle remonte sous le bas du Studio, la bannière remplit la ronce jusqu'aux épines
 const RONCE = masqueRonces({ ligne: [[0, 14], [540, 26], [1440, 46]], graine: 11 });
@@ -13,6 +17,9 @@ const banner = '/dawnfall/banner.webp';
 const logo = '/dawnfall/dawnfall-logo.webp';
 // Proxima animée (WebP animé, 480 × 270 px natifs, fond transparent ; source : 7001_Proxima.gif réduit de ×5)
 const boss = '/dawnfall/proxima.webp';
+// Sons au clic : intro DawnFall (logo) et cri de Proxima
+const sonLogo = '/audio/dawnfall-logo.m4a';
+const sonProxima = '/audio/proxima.m4a';
 
 /**
  * Section 3 — DawnFall.
@@ -35,21 +42,25 @@ export default function DawnfallSection({
         <div className="dawnfall__voile" />
         <div className="dawnfall__degrade" />
       </div>
-      <img className="dawnfall__proxima pixel-net" src={boss} alt="" aria-hidden="true" />
+      <button type="button" className="dawnfall__proxima apparition apparition--surgit" onClick={() => jouerSon(sonProxima).catch(() => {})} aria-label="Écouter Proxima">
+        <img className="pixel-net" src={boss} alt="" />
+      </button>
 
       <section id="dawnfall" className="conteneur dawnfall__contenu" aria-labelledby="df-t">
-        <h2 id="df-t" className="dawnfall__logo">
-          <img src={logo} alt="DawnFall — Flowers & Thorns" />
+        <h2 id="df-t" className="dawnfall__logo apparition">
+          <button type="button" className="dawnfall__logo-bouton" onClick={() => jouerSon(sonLogo).catch(() => {})}>
+            <img src={logo} alt="DawnFall — Flowers & Thorns" />
+          </button>
         </h2>
 
         <div className="dawnfall__grille">
           <div className="dawnfall__texte">
-            <p className="dawnfall__pitch">{pitch}</p>
-            <div className="dawnfall__boutons">
+            <TexteEnLignes className="dawnfall__pitch">{pitch}</TexteEnLignes>
+            <div className="dawnfall__boutons apparition" style={{ '--delai': '450ms' }}>
               <Button variant="dark" href={primary.href}>{primary.label}</Button>
             </div>
           </div>
-          <DawnfallVideos className="dawnfall__video" />
+          <DawnfallVideos className="dawnfall__video apparition apparition--droite" />
         </div>
       </section>
 
