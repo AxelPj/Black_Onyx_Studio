@@ -73,7 +73,7 @@
   -webkit-mask: var(--masque-ronces) top / 100% var(--sep-h) no-repeat, linear-gradient(#000, #000) 0 calc(var(--sep-h) - 1px) / 100% 100% no-repeat;
           mask: var(--masque-ronces) top / 100% var(--sep-h) no-repeat, linear-gradient(#000, #000) 0 calc(var(--sep-h) - 1px) / 100% 100% no-repeat;
 }
-.studio__rose { position: absolute; right: -40px; top: 60px; width: 380px; opacity: .18; transform: rotate(-20deg); pointer-events: none; }
+.studio__rose { position: absolute; right: -40px; top: calc(var(--sep-h) + 60px); /* sous la ronce du haut */ width: 380px; opacity: .18; transform: rotate(-20deg); pointer-events: none; }
 /* Bouquets de roses dans les coins bas : leur pied plonge derrière la ronce de DawnFall, qui remonte de --sep-h sous la section
    (max(74px, …) = --sep-h de .dawnfall ; × .45 = un peu au-dessus de la ligne de ronces) */
 .studio__roses { position: absolute; bottom: calc(max(74px, 100vw * 130 / 1440 * 1.12) * .45); width: 115px; height: auto; pointer-events: none; }
@@ -213,7 +213,7 @@
   .dawnfall__grille { grid-template-columns: 1fr; }
   .dawnfall__grille .dawnfall__video { margin-right: 0; }
   .dawnfall__proxima { width: 350px; bottom: calc(175.5 / 1440 * 100vw - 56px); transform: translateX(calc(-50% + 18px)); }
-  .studio__rose { width: 220px; top: 40px; }
+  .studio__rose { width: 220px; top: calc(var(--sep-h) + 40px); }
   .studio__roses { width: 60px; bottom: calc(max(74px, 100vw * 130 / 1440 * 1.12) * .2); }
   .communaute__contenu { grid-template-columns: 1fr; margin-top: 12px; } /* arche trop basse ici : le titre passe dessous au lieu de déborder */
 }

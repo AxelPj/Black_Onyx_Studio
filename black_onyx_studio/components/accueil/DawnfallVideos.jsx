@@ -27,6 +27,12 @@ const VIDEOS = [
     alt: 'DawnFall : combat entre deux personnages sur un chemin de montagne',
   },
   {
+    // Sprite-0004.gif (1440 × 810, pixels ×3), réduit à sa taille native (480 × 270) en WebP animé : pixels nets
+    src: '/dawnfall/route.webp',
+    type: 'image',
+    alt: 'DawnFall : le héros, poings sur les hanches, sur un chemin face à une vallée et des montagnes',
+  },
+  {
     src: '/dawnfall/dawnfall-menu-boucle.mp4',
     alt: 'DawnFall : le menu principal, un champ de tulipes et un moulin sous un ciel bleu',
   },
