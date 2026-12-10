@@ -10,8 +10,7 @@
 
 .entete {
   --entete-couleur-cadre: #d3a068;
-  /* noir du panneau + calque de grain semi-transparent posé dessus (Background_Texture_2) */
-  --entete-fond: url('/commun/texture-cadre.webp') center / cover no-repeat, #14070c; /* même texture que le footer */
+  --entete-fond: #14070c;
   --entete-texte: #cfc8bc;
   position: relative;
   z-index: 2;

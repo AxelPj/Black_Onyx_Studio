@@ -9,7 +9,7 @@
   max-width: 1240px;
   margin: 0 auto;
   box-sizing: border-box;
-  background: url('/commun/texture-cadre.webp') center / cover no-repeat, #0b0809; /* calque de grain (Background_Texture_2), comme le header */
+  background: #0b0809;
   border: 1px solid #241e22;
   color: #f4efe6;
   font-family: 'Chakra Petch', system-ui, sans-serif;
