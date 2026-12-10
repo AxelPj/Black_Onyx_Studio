@@ -130,14 +130,14 @@
 
 .entete__place-curseur {
   display: inline-block;
-  width: 12px;
-  height: 14px;
+  width: 20px;
+  height: 17px;
 }
 
 /* Curseur pixel qui clignote */
 .entete__curseur {
   display: block;
-  color: var(--entete-couleur-cadre);
+  color: var(--couleur-rouge); /* troisième couleur du site (app/globals.css) */
   animation: curseur-clignote 900ms steps(1) infinite;
 }
 

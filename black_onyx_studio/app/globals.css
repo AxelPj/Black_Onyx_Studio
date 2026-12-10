@@ -4,6 +4,8 @@
 :root {
   --background: #000000;
   --foreground: #f4efe6;
+  /* Troisième couleur du site : le rouge cramoisi des flèches de la diapo « Design Pillars » */
+  --couleur-rouge: #aa1c3d;
 }
 
 @theme inline {

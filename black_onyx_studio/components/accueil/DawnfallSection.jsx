@@ -1,6 +1,5 @@
 'use client';
 
-import Button from '../commun/Button';
 import DawnfallVideos from './DawnfallVideos';
 import RingDivider from './RingDivider';
 import TexteEnLignes from '../commun/TexteEnLignes';
@@ -20,6 +19,8 @@ const boss = '/dawnfall/proxima.webp';
 // Sons au clic : intro DawnFall (logo) et cri de Proxima
 const sonLogo = '/audio/dawnfall-logo.m4a';
 const sonProxima = '/audio/proxima.m4a';
+// Le cri de Proxima est enregistré bien plus fort que les autres sons : joué à 30 % du volume
+const VOLUME_PROXIMA = 0.3;
 
 /**
  * Section 3 — DawnFall.
@@ -30,7 +31,7 @@ const sonProxima = '/audio/proxima.m4a';
 export default function DawnfallSection({
   pitch = "Un JRPG sombre où la folie divine se heurte à la résilience humaine. Traversez un monde en déclin et battez-vous pour quelque chose de bien plus grand.",
   meta = 'PC · 2031',
-  primary = { label: 'Site en creation', href: '#' },
+  primary = { label: 'Site en création', href: '#' },
   secondary = { label: 'Liste de souhaits', href: '#' },
 }) {
   return (
@@ -42,7 +43,7 @@ export default function DawnfallSection({
         <div className="dawnfall__voile" />
         <div className="dawnfall__degrade" />
       </div>
-      <button type="button" className="dawnfall__proxima apparition apparition--surgit" onClick={() => jouerSon(sonProxima).catch(() => {})} aria-label="Écouter Proxima">
+      <button type="button" className="dawnfall__proxima apparition apparition--surgit" onClick={() => jouerSon(sonProxima, VOLUME_PROXIMA).catch(() => {})} aria-label="Écouter Proxima">
         <img className="pixel-net" src={boss} alt="" />
       </button>
 
@@ -57,7 +58,8 @@ export default function DawnfallSection({
           <div className="dawnfall__texte">
             <TexteEnLignes className="dawnfall__pitch">{pitch}</TexteEnLignes>
             <div className="dawnfall__boutons apparition" style={{ '--delai': '450ms' }}>
-              <Button variant="dark" href={primary.href}>{primary.label}</Button>
+              {/* Ruban (pas un bouton) : le site du jeu n'existe pas encore */}
+              <p className="ruban">{primary.label}</p>
             </div>
           </div>
           <DawnfallVideos className="dawnfall__video apparition apparition--droite" />

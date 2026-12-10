@@ -67,6 +67,12 @@
 /* ---------- 2. Studio ---------- */
 .studio { position: relative; overflow: hidden; background: #000; color: #f4efe6; }
 .studio__rose { position: absolute; right: -40px; top: 60px; width: 380px; opacity: .18; transform: rotate(-20deg); pointer-events: none; }
+/* Bouquets de roses dans les coins bas : leur pied plonge derrière la ronce de DawnFall, qui remonte de --sep-h sous la section
+   (max(74px, …) = --sep-h de .dawnfall ; × .45 = un peu au-dessus de la ligne de ronces) */
+.studio__roses { position: absolute; bottom: calc(max(74px, 100vw * 130 / 1440 * 1.12) * .45); width: 115px; height: auto; pointer-events: none; }
+.studio__roses--gauche { left: 16px; }
+/* le bouquet « droite » de la diapo se place en haut à gauche de la section */
+.studio__roses--droite { left: 16px; top: 16px; bottom: auto; transform: scaleX(-1); } /* retourné en miroir */
 /* Séparateurs en ronces (SeparateurRonces.jsx). Hauteur = largeur × hauteur du dessin (130 par défaut) / 1440, au moins 74 px :
    sur petit écran, le dessin garde ses proportions et ses côtés sont coupés. Rester sous le padding des sections. */
 .separateur-ronces { position: absolute; left: 0; right: 0; z-index: 1; line-height: 0; pointer-events: none; }
@@ -87,6 +93,9 @@
   background: radial-gradient(circle at 50% 50%, #2a1d16, #0e0a0c 70%); color: #8a8590; font-size: 16px;
 }
 .studio__contenu { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 40px; align-items: flex-start; }
+/* Icône livre + titre à sa droite (hauteur ≈ 1,6 × la taille du titre) */
+.studio__titre { display: flex; align-items: center; gap: .45em; }
+.studio__icone { height: 1.6em; width: auto; flex: none; }
 .studio__texte { margin: 0; font-size: 19px; line-height: 1.75; letter-spacing: .3px; color: #dcdfe4; }
 
 @media (max-width: 800px) {
@@ -152,6 +161,15 @@
 .dawnfall__pitch { margin: 0; font-size: 21px; line-height: 1.55; letter-spacing: .3px; color: #2a1a12; }
 .dawnfall__infos { margin: 0; font-size: 14px; color: #4a2616; }
 .dawnfall__boutons { display: flex; flex-wrap: wrap; gap: 16px 32px; margin-top: 8px; padding-left: 12px; } /* padding : place pour les crochets */
+/* Ruban « Site en création » : bande brun foncé à bouts fendus, liseré clair en haut et en bas */
+.ruban {
+  --ruban-encoche: 26px; /* profondeur des fentes aux deux bouts */
+  margin: 0; display: inline-block; padding: 14px calc(var(--ruban-encoche) + 34px);
+  font-size: 20px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; line-height: 1.2;
+  color: #eadfc8;
+  background: linear-gradient(to bottom, #7c7468 0 7px, #3b332c 7px calc(100% - 7px), #7c7468 calc(100% - 7px));
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--ruban-encoche)) 50%, 100% 100%, 0 100%, var(--ruban-encoche) 50%);
+}
 /* Extrait de gameplay : s'étend vers la droite au-delà de la colonne (jusqu'à 100 px),
    en restant au moins à 16 px du bord de l'écran pour que le cadre reste entier */
 .dawnfall__grille .dawnfall__video { width: auto; margin-right: calc(-1 * clamp(0px, (100vw - 1240px) / 2 + 16px, 100px)); }
@@ -164,11 +182,13 @@
 /* ---------- 4. Communauté / recrutement ---------- */
 .communaute { display: flow-root; background: #000; color: #f4efe6; } /* flow-root : la marge négative du contenu ne tire pas le fond vers le haut */
 /* Les deux blocs remontent dans le dôme de l'arche (RingDivider), centrés sous l'étoile du sommet.
-   Hauteur de l'arche = largeur × 175.5 / 1440 (avec FLATTEN = 0.65 dans RingDivider.jsx) ;
-   une marge en % se calcule sur la largeur : on remonte de la moitié de l'arche.
-   Si tu changes FLATTEN, remplace 175.5 par 270 × FLATTEN. z-index 3 : au-dessus de l'arche (z-index 2). */
+   Hauteur de l'arche = largeur × 175.5 / 1440 (avec FLATTEN = 0.65 dans RingDivider.jsx) ; une marge en % se calcule sur la largeur.
+   Le haut du texte se place à une distance fixe du sommet de l'arche, et non à la moitié de sa hauteur :
+   - 112 px : sous les traits clairs de l'arche, au bord des colonnes (mesuré de 900 à 2560 px de large) ;
+   - 77/1440 de la largeur + 12 px : sous l'étoile du sommet (ne compte que sur les très grands écrans).
+   Si tu changes FLATTEN, remplace 175.5 par 270 × FLATTEN et 77 par 64.85 × FLATTEN + 34.85. z-index 3 : au-dessus de l'arche (z-index 2). */
 .communaute__contenu {
-  position: relative; z-index: 3; margin-top: calc(-175.5 / 1440 * 50%);
+  position: relative; z-index: 3; margin-top: calc(max(112px, 77 / 1440 * 100% + 12px) - 175.5 / 1440 * 100%);
   max-width: 880px; margin-left: auto; margin-right: auto; box-sizing: border-box; padding: 0 32px 56px;
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 64px;
 }
@@ -189,6 +209,7 @@
   .dawnfall__grille .dawnfall__video { margin-right: 0; }
   .dawnfall__proxima { width: 350px; bottom: calc(175.5 / 1440 * 100vw - 56px); transform: translateX(calc(-50% + 18px)); }
   .studio__rose { width: 220px; top: 40px; }
+  .studio__roses { width: 60px; bottom: calc(max(74px, 100vw * 130 / 1440 * 1.12) * .2); }
   .communaute__contenu { grid-template-columns: 1fr; margin-top: 12px; } /* arche trop basse ici : le titre passe dessous au lieu de déborder */
 }
 /* Téléphone : vidéo de fond du bas de DawnFall encore moins zoomée (40 % de la hauteur au lieu de 65 %) */

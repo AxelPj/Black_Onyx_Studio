@@ -4,6 +4,11 @@ import Button from '../commun/Button';
 import useParallax from '../commun/useParallax';
 import TexteEnLignes from '../commun/TexteEnLignes';
 const rose = '/accueil/rose.webp';
+// Icône livre (diapo « Design Pillars », détourée) à gauche du titre
+const livre = '/accueil/icone-livre.webp';
+// Bouquets de roses des coins bas (diapo « Design Pillars », détourés)
+const rosesGauche = '/accueil/roses-gauche.webp';
+const rosesDroite = '/accueil/roses-droite.webp';
 
 
 /**
@@ -27,9 +32,14 @@ export default function StudioSection({
           : <div ref={photoRef} className="studio__photo-vide"><span>Photo du studio à venir</span></div>}
       </div>
       <img className="studio__rose" src={rose} alt="" aria-hidden="true" />
+      <img className="studio__roses studio__roses--gauche" src={rosesGauche} alt="" aria-hidden="true" />
+      <img className="studio__roses studio__roses--droite" src={rosesDroite} alt="" aria-hidden="true" />
 
       <div className="studio__contenu">
-        <h2 id="studio-t" className="titre-section apparition"><span className="texte-blanc">Le</span> <span className="texte-orange">Studio</span></h2>
+        <h2 id="studio-t" className="titre-section studio__titre apparition">
+          <img className="studio__icone" src={livre} alt="" aria-hidden="true" />
+          <span><span className="texte-blanc">Le</span> <span className="texte-orange">Studio</span></span>
+        </h2>
         <div className="studio__presentation">
           <TexteEnLignes className="studio__texte" delai="150ms">{text}</TexteEnLignes>
         </div>

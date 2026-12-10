@@ -32,8 +32,12 @@ const endPulse = (e) => e.target.classList.remove('est-en-pulsation');
 
 function PixelCursor() {
   return (
-    <svg className="entete__curseur" width="12" height="14" viewBox="0 0 6 7" shapeRendering="crispEdges" aria-hidden="true">
-      <path d="M0 0h2v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-2z" fill="currentColor" />
+    <svg className="entete__curseur" width="20" height="17" viewBox="-0.5 -0.5 24 21" aria-hidden="true">
+      {/* Losange + chevron (bras d'épaisseur constante, bouts coupés droit), relevés sur la flèche de la diapo « Design Pillars » */}
+      <g fill="currentColor" stroke="currentColor" strokeWidth="0.6" strokeLinejoin="round">
+        <path d="M2.5 7 8 10 3.5 14 0 10.5Z" />
+        <path d="M8 0 22.5 10 8 20 8 14.5 14.5 10 8 5.5Z" />
+      </g>
     </svg>
   );
 }
