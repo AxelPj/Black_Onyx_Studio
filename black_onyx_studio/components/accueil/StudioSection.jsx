@@ -47,7 +47,7 @@ export default function StudioSection({
         <div className="studio__presentation">
           <TexteEnLignes className="studio__texte" delai="150ms">{text}</TexteEnLignes>
         </div>
-        <div className="apparition" style={{ '--delai': '600ms' }}>
+        <div className="apparition studio__cta" style={{ '--delai': '600ms' }}>
           <Button variant="gold" className="studio__bouton" href={cta.href}>{cta.label}</Button>
         </div>
       </div>

@@ -107,8 +107,9 @@
 
 @media (max-width: 800px) {
   /* Texte au-dessus, photo en dessous, sur toute la largeur */
-  .studio { grid-template-columns: 1fr; padding: calc(72px + var(--sep-h)) 24px 110px; }
-  .studio__photo { order: 1; }
+  .studio { grid-template-columns: 1fr; padding: calc(72px + var(--sep-h)) 24px 160px; /* bas : 160 px (était 110) */
+    align-content: center; row-gap: 44px; } /* lignes serrées (sinon elles s’étirent sur la hauteur de l’écran) : photo juste sous le bouton */
+  .studio__photo { order: 1; top: 12px; } /* décalée : centrée entre le bouton (coins compris) et les bouquets */
 }
 
 /* ---------- 3. DawnFall ---------- */
@@ -214,7 +215,10 @@
   .dawnfall__grille .dawnfall__video { margin-right: 0; }
   .dawnfall__proxima { width: 350px; bottom: calc(175.5 / 1440 * 100vw - 56px); transform: translateX(calc(-50% + 18px)); }
   .studio__rose { width: 220px; top: calc(var(--sep-h) + 40px); }
-  .studio__roses { width: 60px; bottom: calc(max(74px, 100vw * 130 / 1440 * 1.12) * .2); }
+  .studio__roses { width: 60px; bottom: calc(max(74px, 100vw * 130 / 1440 * 1.12) * .7); } /* au-dessus des ronces de DawnFall */
+  /* Téléphone / tablette : les deux bouquets en bas, à gauche et à droite (après la photo) ; celui de droite dans son sens d'origine */
+  .studio__roses--droite { left: auto; right: 16px; top: auto; bottom: calc(max(74px, 100vw * 130 / 1440 * 1.12) * .7); transform: none; }
+  .studio__cta { align-self: center; } /* bouton « Découvrir le studio » centré */
   .communaute__contenu { grid-template-columns: 1fr; margin-top: 12px; } /* arche trop basse ici : le titre passe dessous au lieu de déborder */
 }
 /* Téléphone : vidéo de fond du bas de DawnFall encore moins zoomée (40 % de la hauteur au lieu de 65 %) */
