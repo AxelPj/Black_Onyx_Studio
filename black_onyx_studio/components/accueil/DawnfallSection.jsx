@@ -35,7 +35,7 @@ export default function DawnfallSection({
   secondary = { label: 'Liste de souhaits', href: '#' },
 }) {
   return (
-    <div className="dawnfall" style={{ '--masque-ronces': RONCE }}>
+    <div id="dawnfall" className="dawnfall" style={{ '--masque-ronces': RONCE }} /* ancre du bouton « Découvrir DawnFall » : le haut de la section (ronces comprises) */>
       <div className="dawnfall__fond" aria-hidden="true">
         <video src={menuVideo} autoPlay muted loop playsInline />
         <img className="dawnfall__banniere" src={banner} alt="" />
@@ -47,7 +47,7 @@ export default function DawnfallSection({
         <img className="pixel-net" src={boss} alt="" />
       </button>
 
-      <section id="dawnfall" className="conteneur dawnfall__contenu" aria-labelledby="df-t">
+      <section className="conteneur dawnfall__contenu" aria-labelledby="df-t">
         <h2 id="df-t" className="dawnfall__logo apparition">
           <button type="button" className="dawnfall__logo-bouton" onClick={() => jouerSon(sonLogo).catch(() => {})}>
             <img src={logo} alt="DawnFall — Flowers & Thorns" />

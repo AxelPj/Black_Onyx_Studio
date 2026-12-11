@@ -1,0 +1,24 @@
+/* Section Communauté / recrutement (CommunauteSection.jsx) : sous l'arche noire, juste avant le footer.
+   Utilisée sur l'accueil et sur la page Studio. */
+.communaute { display: flow-root; background: #000; color: #f4efe6; font-family: 'Chakra Petch', system-ui, sans-serif; } /* flow-root : la marge négative du contenu ne tire pas le fond vers le haut */
+/* Les deux blocs remontent dans le dôme de l'arche (RingDivider), centrés sous l'étoile du sommet.
+   Hauteur de l'arche = largeur × 175.5 / 1440 (avec FLATTEN = 0.65 dans RingDivider.jsx) ; une marge en % se calcule sur la largeur.
+   Le haut du texte se place à une distance fixe du sommet de l'arche, et non à la moitié de sa hauteur :
+   - 112 px : sous les traits clairs de l'arche, au bord des colonnes (mesuré de 900 à 2560 px de large) ;
+   - 77/1440 de la largeur + 12 px : sous l'étoile du sommet (ne compte que sur les très grands écrans).
+   Si tu changes FLATTEN, remplace 175.5 par 270 × FLATTEN et 77 par 64.85 × FLATTEN + 34.85. z-index 3 : au-dessus de l'arche (z-index 2). */
+.communaute__contenu {
+  position: relative; z-index: 3; margin-top: calc(max(112px, 77 / 1440 * 100% + 12px) - 175.5 / 1440 * 100%);
+  max-width: 880px; margin-left: auto; margin-right: auto; box-sizing: border-box; padding: 0 32px 56px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 64px;
+}
+.communaute__colonne { display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; }
+.communaute__titre { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700; }
+.communaute__texte { margin: 0; font-size: 16px; line-height: 1.5; letter-spacing: .3px; color: #cfc8bc; }
+.communaute .bouton { margin-top: 12px; }
+/* Boutons en bas de leur colonne : alignés sur la même ligne même si les textes n'ont pas la même longueur */
+.communaute__colonne > :last-child { margin-top: auto; }
+
+@media (max-width: 900px) {
+  .communaute__contenu { grid-template-columns: 1fr; margin-top: 12px; } /* arche trop basse ici : le titre passe dessous au lieu de déborder */
+}

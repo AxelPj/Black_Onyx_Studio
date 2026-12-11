@@ -23,7 +23,7 @@
 /* Remplissage orangé, révélé de bas en haut ; il contient le fond du hero (HeroBackground : dégradé + ronces). */
 .intro__remplissage { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: var(--fond-parchemin); }
 .intro__contenu {
-  position: relative; z-index: 1; flex: 1; width: 100%; max-width: 1240px; margin: 0 auto; box-sizing: border-box;
+  position: relative; z-index: 2; /* 2 : au-dessus de la section Studio (z-index 1), dont le haut invisible remonte sous le hero */ flex: 1; width: 100%; max-width: 1240px; margin: 0 auto; box-sizing: border-box;
   padding: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
 }
 /* Cale invisible au-dessus du titre. À 52 px (hauteur des boutons), le titre serait pile au milieu de l'espace
@@ -112,8 +112,33 @@
   .studio__photo { order: 1; top: 12px; } /* décalée : centrée entre le bouton (coins compris) et les bouquets */
 }
 
+/* ---------- Bande « Suivez-nous sur les réseaux » (BandeReseaux.jsx), entre Studio et DawnFall ---------- */
+/* Haut en ronce (masque) : remonte de --sep-h sous le Studio ; le bas passe sous la ronce de DawnFall (z-index 3).
+   padding-bottom : + une partie de la hauteur de la ronce de DawnFall, qui recouvre le bas de la bande (espace égal en haut et en bas). */
+.bande-reseaux {
+  --sep-h: max(74px, calc(100vw * 130 / 1440 * 1.12));
+  position: relative; z-index: 2; background: #0b0809; color: #f4efe6; text-align: center;
+  pointer-events: none; /* son haut transparent recouvre le bas du Studio : seuls les liens reçoivent les clics */
+  margin-top: calc(-1 * var(--sep-h)); padding: calc(var(--sep-h) + 28px) 24px calc(var(--sep-h) * .45 + 28px);
+  display: flex; flex-direction: column; align-items: center; gap: 22px;
+  -webkit-mask: var(--masque-ronces) top / 100% var(--sep-h) no-repeat, linear-gradient(#000, #000) 0 calc(var(--sep-h) - 1px) / 100% 100% no-repeat;
+          mask: var(--masque-ronces) top / 100% var(--sep-h) no-repeat, linear-gradient(#000, #000) 0 calc(var(--sep-h) - 1px) / 100% 100% no-repeat;
+}
+.bande-reseaux__titre { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: .5px; }
+.bande-reseaux__liste { pointer-events: auto; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 100%; }
+.bande-reseaux__lien {
+  display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%;
+  border: 1px solid #4a4046; color: #cfc8bc; transition: border-color 150ms, color 150ms;
+}
+.bande-reseaux__lien svg { width: 24px; height: 24px; }
+.bande-reseaux__lien:hover, .bande-reseaux__lien:focus-visible { border-color: #d3a068; color: #d3a068; }
+
 /* ---------- 3. DawnFall ---------- */
-.dawnfall { position: relative; z-index: 2; overflow: hidden; background: var(--fond-parchemin); color: #212123; }
+.dawnfall { position: relative; z-index: 3; overflow: hidden; background: var(--fond-parchemin); color: #212123; }
+/* La section remonte (transparente au-dessus de sa ronce) sur le bas de la bande réseaux : elle laisse passer les clics,
+   seuls Proxima et le contenu (.dawnfall__contenu > *) les reçoivent */
+.dawnfall { pointer-events: none; }
+.dawnfall__proxima { pointer-events: auto; }
 /* Haut en ronce (masque posé par DawnfallSection.jsx) : la section remonte de --sep-h sous le Studio.
    --sep-h = même hauteur que les séparateurs en ronces (.separateur-ronces svg) */
 .dawnfall {
@@ -185,23 +210,7 @@
 .arche { position: relative; z-index: 2; line-height: 0; }
 .arche svg { display: block; width: 100%; height: auto; }
 
-/* ---------- 4. Communauté / recrutement ---------- */
-.communaute { display: flow-root; background: #000; color: #f4efe6; } /* flow-root : la marge négative du contenu ne tire pas le fond vers le haut */
-/* Les deux blocs remontent dans le dôme de l'arche (RingDivider), centrés sous l'étoile du sommet.
-   Hauteur de l'arche = largeur × 175.5 / 1440 (avec FLATTEN = 0.65 dans RingDivider.jsx) ; une marge en % se calcule sur la largeur.
-   Le haut du texte se place à une distance fixe du sommet de l'arche, et non à la moitié de sa hauteur :
-   - 112 px : sous les traits clairs de l'arche, au bord des colonnes (mesuré de 900 à 2560 px de large) ;
-   - 77/1440 de la largeur + 12 px : sous l'étoile du sommet (ne compte que sur les très grands écrans).
-   Si tu changes FLATTEN, remplace 175.5 par 270 × FLATTEN et 77 par 64.85 × FLATTEN + 34.85. z-index 3 : au-dessus de l'arche (z-index 2). */
-.communaute__contenu {
-  position: relative; z-index: 3; margin-top: calc(max(112px, 77 / 1440 * 100% + 12px) - 175.5 / 1440 * 100%);
-  max-width: 880px; margin-left: auto; margin-right: auto; box-sizing: border-box; padding: 0 32px 56px;
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 64px;
-}
-.communaute__colonne { display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; }
-.communaute__titre { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700; }
-.communaute__texte { margin: 0; font-size: 16px; line-height: 1.5; letter-spacing: .3px; color: #cfc8bc; }
-.communaute .bouton { margin-top: 12px; }
+/* ---------- 4. Communauté / recrutement : styles dans communaute.css (section réutilisée sur la page Studio) ---------- */
 
 /* ---------- Tablette / téléphone ---------- */
 @media (max-width: 900px) {
@@ -219,7 +228,6 @@
   /* Téléphone / tablette : les deux bouquets en bas, à gauche et à droite (après la photo) ; celui de droite dans son sens d'origine */
   .studio__roses--droite { left: auto; right: 16px; top: auto; bottom: calc(max(74px, 100vw * 130 / 1440 * 1.12) * .7); transform: none; }
   .studio__cta { align-self: center; } /* bouton « Découvrir le studio » centré */
-  .communaute__contenu { grid-template-columns: 1fr; margin-top: 12px; } /* arche trop basse ici : le titre passe dessous au lieu de déborder */
 }
 /* Téléphone : vidéo de fond du bas de DawnFall encore moins zoomée (40 % de la hauteur au lieu de 65 %) */
 @media (max-width: 600px) {
@@ -231,3 +239,7 @@
 @media (prefers-reduced-motion: reduce) {
   .intro__boutons { transition: none; }
 }
+
+/* Adresse e-mail cliquable dans un texte (TexteEnLignes.jsx) */
+.page-accueil .lien-email { color: #d3a068; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.page-accueil .lien-email:hover { color: #f4efe6; }

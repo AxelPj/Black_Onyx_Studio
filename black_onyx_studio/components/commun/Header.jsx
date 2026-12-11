@@ -17,7 +17,6 @@ const DEFAULT_LINKS = [
   { label: 'accueil', href: '/' },
   { label: 'notre studio', href: '/studio' },
   { label: 'jeux', href: '/jeux' },
-  { label: 'contact', href: '/contact' },
 ];
 
 // Pulsation au clic (même effet que les boutons de la page, aux couleurs du header)

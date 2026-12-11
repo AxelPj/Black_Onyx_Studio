@@ -1,5 +1,7 @@
 import BloomTimeline from './BloomTimeline';
 import RingDivider from '../accueil/RingDivider';
+import CommunauteSection from '../accueil/CommunauteSection';
+import Apparitions from '../commun/Apparitions';
 import { separateurRonces } from '../accueil/ronces';
 import etapes from '@/data/histoire-studio.json';
 
@@ -41,8 +43,10 @@ export default function StudioHistoire() {
         <h1 className="histoire__titre">Notre <span>histoire</span></h1>
       </header>
       <BloomTimeline events={etapes} intro="32vh" /* espace avant le pot : plus petit = pot plus haut */ />
-      {/* Arche noire de l'accueil : coupe la page avant le footer ; tout le bas est noir, sauf le bloc du footer */}
+      {/* Arche noire et section Communauté de l'accueil : coupent la page avant le footer ; tout le bas est noir, sauf le bloc du footer */}
       <RingDivider className="histoire__arche" />
+      <CommunauteSection />
+      <Apparitions />
     </main>
   );
 }

@@ -72,6 +72,7 @@ body:has(.histoire) .pied-de-page { background: #000; padding-top: 24px; }
 /* Arche noire en bas de la page (RingDivider, mêmes règles que .arche de l'accueil) */
 .histoire .arche { position: relative; z-index: 1; line-height: 0; margin-bottom: -1px; }
 .histoire .arche svg { display: block; width: 100%; height: auto; }
+.histoire .communaute { position: relative; z-index: 1; } /* section Communauté au-dessus du fond en bandes */
 /* Fond en bandes (StudioHistoire.jsx) : derrière le titre et la frise */
 .histoire { position: relative; }
 .histoire__fond { position: absolute; inset: 0; z-index: 0; display: flex; flex-direction: column; overflow: hidden; pointer-events: none; }
