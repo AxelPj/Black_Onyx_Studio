@@ -84,6 +84,8 @@ function calculer(largeur, introPx, nbEtapes, cotes, suitePx = 0) {
   const basArt = ART.seg.haut + (nbSeg - 1) * ART.seg.periode + ART.seg.h;
   return {
     k, etroit, X, Y, segments, roses,
+    // pousse : défilement de la sortie du pot, pointe (part de l'écran), vitesse de rattrapage. Téléphone : plus doux
+    arcPx: etroit ? 320 : ARC_PX, pointe: etroit ? 0.8 : 0.95, rattrapage: etroit ? 2 : 3.5,
     hauteur: Y(basArt) + 80,
     hauteurTige: Y(basArt) + 80 + suitePx, // la tige déborde de la frise jusqu'en bas de la page
     xCartes: X(ART.bordDroit) + 12, // mode étroit : début des cartes, à droite des roses
@@ -122,13 +124,14 @@ export default function BloomTimeline({ events: all = [], intro = '32vh' }) {
   const reduit = useReducedMotion();
   const { scrollY } = useScroll();
   const retard = geo ? RETARD_FINE * geo.k : 0; // en px de défilement, proportionnel à la taille de la liane
-  const sortie = (y) => (reduit ? 1 : Math.min(1, Math.max(0, y / ARC_PX))); // 1) arc
-  const descente = (y) => { // 2) descente : part du bas de l'arc et rattrape vite la pointe (95 % de l'écran)
+  const arcPx = geo?.arcPx ?? ARC_PX;
+  const sortie = (y) => (reduit ? 1 : Math.min(1, Math.max(0, y / arcPx))); // 1) arc
+  const descente = (y) => { // 2) descente : part du bas de l'arc et rattrape la pointe (bas de l'écran)
     if (!geo) return 0;
     if (reduit) return geo.hauteurTige;
-    if (y < ARC_PX) return 0;
-    const pointe = window.innerHeight * 0.95 - wrap.current.getBoundingClientRect().top - (scrollY.get() - y);
-    return Math.max(0, Math.min(pointe, geo.Y(ART.finDebut) + (y - ARC_PX) * 3.5, geo.hauteurTige));
+    if (y < arcPx) return 0;
+    const pointe = window.innerHeight * geo.pointe - wrap.current.getBoundingClientRect().top - (scrollY.get() - y);
+    return Math.max(0, Math.min(pointe, geo.Y(ART.finDebut) + (y - arcPx) * geo.rattrapage, geo.hauteurTige));
   };
   const clipArcGrosse = useTransform(scrollY, (y) => clipArc(sortie(y)));
   const clipArcFine = useTransform(scrollY, (y) => clipArc(sortie(y - retard)));
