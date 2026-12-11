@@ -60,7 +60,7 @@ function calculer(largeur, introPx, nbEtapes, cotes, suitePx = 0) {
   const etroit = largeur < 1100;
   const k = etroit ? (largeur < 600 ? 0.075 : 0.11) : 0.2;
   const parEtape = etroit ? 4 : 2; // segments entre deux étapes (téléphone : cartes plus hautes, plus de tige)
-  const axeX = etroit ? Math.max(70, (ART.axe - ART.pot.x) * k * 0.55) : largeur / 2;
+  const axeX = etroit ? (ART.axe - ART.pot.x) * k + 10 : largeur / 2; // étroit : le pot entier, collé au bord gauche
   const X = (ax) => axeX + (ax - ART.axe) * k;
   const Y = (ay) => introPx + (ay - ART.haut) * k;
 
