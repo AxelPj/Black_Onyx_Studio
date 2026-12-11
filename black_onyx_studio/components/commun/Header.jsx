@@ -1,6 +1,7 @@
 'use client';
 
 import { useLayoutEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import '@fontsource/pixelify-sans/600.css';
 import './header.css';
@@ -31,12 +32,10 @@ const endPulse = (e) => e.target.classList.remove('est-en-pulsation');
 
 function PixelCursor() {
   return (
-    <svg className="entete__curseur" width="20" height="17" viewBox="-0.5 -0.5 24 21" aria-hidden="true">
-      {/* Losange + chevron (bras d'épaisseur constante, bouts coupés droit), relevés sur la flèche de la diapo « Design Pillars » */}
-      <g fill="currentColor" stroke="currentColor" strokeWidth="0.6" strokeLinejoin="round">
-        <path d="M2.5 7 8 10 3.5 14 0 10.5Z" />
-        <path d="M8 0 22.5 10 8 20 8 14.5 14.5 10 8 5.5Z" />
-      </g>
+    <svg className="entete__curseur" width="20" height="18" viewBox="0 0 386.92 349.41" fill="currentColor" aria-hidden="true">
+      {/* Losange + chevron : la flèche du studio (sources/commun/arrow_header.svg), couleur posée en CSS */}
+      <polygon points="130.53 0 130.53 102.25 236.86 174.7 130.53 247.16 130.53 349.41 386.92 174.7 130.53 0" />
+      <polygon points="79.82 236.3 0 174.7 79.82 113.11 159.65 174.7 79.82 236.3" />
     </svg>
   );
 }
@@ -131,9 +130,9 @@ export default function RpgCursorHeader({
       <div className="entete__cadre coins-pixel">
         <div className="entete__filet coins-pixel">
           <header ref={panelRef} className="entete__panneau coins-pixel">
-            <a href="/" className="entete__marque" aria-label="Black Onyx Studio — accueil">
+            <Link href="/" className="entete__marque" aria-label="Black Onyx Studio — accueil">
               <img src={logoSrc} alt="Black Onyx Studio" />
-            </a>
+            </Link>
 
             <img ref={emblemRef} className="entete__embleme" src={iconSrc} alt="" aria-hidden="true" />
 

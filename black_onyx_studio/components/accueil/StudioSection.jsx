@@ -1,9 +1,11 @@
 'use client';
 
 import Button from '../commun/Button';
+import { motion } from 'motion/react';
 import useParallax from '../commun/useParallax';
 import TexteEnLignes from '../commun/TexteEnLignes';
 import { masqueRonces } from './SeparateurRonces';
+import BandeReseaux from './BandeReseaux';
 // Haut en ronce : la section remonte sous le hero, découpée en ronce (même tracé qu'avant dans HeroIntro) ;
 // la ronce a ainsi la texture brune de la section, sans coupure.
 const RONCE = masqueRonces({ ligne: [[0, 4], [900, 24], [1440, 200]], graine: 3, hauteur: 240 });
@@ -27,13 +29,13 @@ export default function StudioSection({
   photoAlt = 'L’équipe de Black Onyx Studio',
   cta = { label: 'Découvrir le studio', href: '/studio' },
 }) {
-  const photoRef = useParallax();
+  const [cadreRef, photoY] = useParallax();
   return (
     <section id="studio" className="studio" aria-labelledby="studio-t" style={{ '--masque-ronces': RONCE }}>
-      <div className="studio__photo apparition apparition--gauche">
+      <div ref={cadreRef} className="studio__photo apparition apparition--gauche">
         {photo
-          ? <img ref={photoRef} src={photo} alt={photoAlt} />
-          : <div ref={photoRef} className="studio__photo-vide"><span>Photo du studio à venir</span></div>}
+          ? <motion.img src={photo} alt={photoAlt} style={{ y: photoY }} />
+          : <motion.div className="studio__photo-vide" style={{ y: photoY }}><span>Photo du studio à venir</span></motion.div>}
       </div>
       <img className="studio__rose" src={rose} alt="" aria-hidden="true" />
       <img className="studio__roses studio__roses--gauche" src={rosesGauche} alt="" aria-hidden="true" />
@@ -51,6 +53,9 @@ export default function StudioSection({
           <Button variant="gold" className="studio__bouton" href={cta.href}>{cta.label}</Button>
         </div>
       </div>
+
+      {/* Fin de section : « Suivez-nous sur les réseaux », sur toute la largeur */}
+      <BandeReseaux />
 
       {/* La ronce du bas est le haut découpé de la section DawnFall, qui remonte ici (voir DawnfallSection.jsx).
           Le séparateur du haut est dans l'intro : voir HeroIntro.jsx */}

@@ -42,7 +42,7 @@ export default function StudioHistoire() {
       <header className="histoire__entete">
         <h1 className="histoire__titre">Notre <span>histoire</span></h1>
       </header>
-      <BloomTimeline events={etapes} intro="32vh" /* espace avant le pot : plus petit = pot plus haut */ />
+      <BloomTimeline events={etapes} intro="2vh" /* espace avant le haut de la tige : plus petit = pot plus haut */ />
       {/* Arche noire et section Communauté de l'accueil : coupent la page avant le footer ; tout le bas est noir, sauf le bloc du footer */}
       <RingDivider className="histoire__arche" />
       <CommunauteSection />

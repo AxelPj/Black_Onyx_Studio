@@ -31,7 +31,7 @@ const VOLUME_PROXIMA = 0.3;
 export default function DawnfallSection({
   pitch = "Un JRPG sombre où la folie divine se heurte à la résilience humaine. Traversez un monde en déclin et battez-vous pour quelque chose de bien plus grand.",
   meta = 'PC · 2031',
-  primary = { label: 'Site en création', href: '#' },
+  primary = { label: 'Page en création', href: '#' },
   secondary = { label: 'Liste de souhaits', href: '#' },
 }) {
   return (

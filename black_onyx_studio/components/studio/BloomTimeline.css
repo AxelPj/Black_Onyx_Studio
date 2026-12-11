@@ -1,57 +1,52 @@
-.bo-tl { position: relative; padding: 0 0 20vh; overflow-x: clip; } /* clip : les cartes qui glissent ne créent pas de défilement horizontal */
-.bo-tl > canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+.bo-tl { position: relative; overflow-x: clip; opacity: 0; transition: opacity .3s; } /* clip : pas de défilement horizontal ; visible une fois la mise en page calculée (est-pret) */
+.bo-tl.est-pret { opacity: 1; }
 
-.bo-tl__item { position: relative; height: var(--bo-tl-gap); }
-/* fleurs : placées en JS au bout de chaque brindille */
-.bo-tl__flower { position: absolute; width: calc(15 * var(--bo-tl-px)); height: calc(15 * var(--bo-tl-px));
-  translate: -50% -50%; z-index: 2; overflow: visible; opacity: 0; transition: opacity .15s; }
-.bo-tl__flower.is-open { opacity: 1; animation: bo-tl-pop .5s steps(4) .26s; }
-/* éclosion : bouton (f0), puis mi-ouverte (f1), puis ouverte (f2) par-dessus */
-.bo-tl__flower .f1, .bo-tl__flower .f2 { opacity: 0; transition: opacity 0s; }
-.bo-tl__flower .f1 { transition-delay: .12s; }
-.bo-tl__flower.is-open .f1 { opacity: 1; }
-.bo-tl__flower.is-open .f2 { opacity: 1; transition-delay: .26s; }
-@keyframes bo-tl-pop { 0% { scale: 1; } 40% { scale: 1.18; } 100% { scale: 1; } }
+/* Plante (BloomTimeline.jsx) : images placées en JS, à l'échelle des dessins d'origine */
+.bo-tl__plante { position: absolute; inset: 0; pointer-events: none; }
+.bo-tl__descente { position: absolute; left: 0; right: 0; top: 0; overflow: hidden; } /* hauteur posée en JS : jusqu'en bas de la page */
+.bo-tl__img { position: absolute; display: block; max-width: none; }
+.bo-tl__rose {
+  position: absolute; height: auto; max-width: none; z-index: 2; translate: -50% -50%;
+  scale: 0; opacity: 0; transition: scale .25s ease-in, opacity .2s;
+}
+.bo-tl__rose.is-open { scale: 1; opacity: 1; transition: scale .7s cubic-bezier(.34, 1.56, .64, 1), opacity .3s; } /* éclosion : petit rebond */
 
+/* étape : ligne de hauteur nulle au niveau de sa rose (top posé en JS) ; la carte est centrée dessus */
+.bo-tl__item { position: absolute; left: 0; right: 0; height: 0; }
 /* cartes */
 .bo-tl__card { position: absolute; top: 50%; width: min(34vw, 430px); translate: 0 -50%; opacity: 0; z-index: 1;
   transition: opacity .6s .2s, transform .7s .2s cubic-bezier(.2,.8,.2,1); color: #e8e1da; font-family: 'Chakra Petch', sans-serif; }
-.is-left .bo-tl__card { right: calc(50% + 30 * var(--bo-tl-px)); text-align: right; transform: translateX(-40px); }
-.is-right .bo-tl__card { left: calc(50% + 30 * var(--bo-tl-px)); transform: translateX(40px); }
+.is-left .bo-tl__card { right: calc(50% + 110px); text-align: right; transform: translateX(-40px); }
+.is-right .bo-tl__card { left: calc(50% + 110px); transform: translateX(40px); }
 .is-open .bo-tl__card { opacity: 1; transform: none; }
 .bo-tl__date { white-space: nowrap; font: 700 clamp(30px, 3vw, 42px)/1.05 'Chakra Petch', sans-serif; color: #cf9f66; }
 .bo-tl__card h3 { margin: 10px 0 12px; font: 700 22px/1.2 'Chakra Petch', sans-serif; color: #fff; letter-spacing: .04em; }
 .bo-tl__card p { margin: 0; font-size: 17px; line-height: 1.7; opacity: .85; }
 .bo-tl__card img { width: 100%; border-radius: 14px; margin: 4px 0 14px; display: block; }
 
-/* Carte d'une fleur éclose : bannière suspendue (bannière « Progress » de la diapo, sans barres ni texte).
-   Fond brun foncé, liseré taupe à l'intérieur qui suit la pointe du bas, emblème au-dessus de la pointe.
-   --pointe = hauteur de la pointe ; les couches ::before / ::after dessinent le liseré (taupe, puis brun 2 px plus à l'intérieur). */
+/* Carte d'une fleur éclose : la bannière du studio (sources/studio/banniere.svg), découpée en haut / milieu / bas
+   pour que la pointe et l'emblème gardent leurs proportions quelle que soit la longueur du texte. */
 .bo-tl__card--banniere {
-  --pointe: 46px; --banniere: #221811; /* plus sombre que le fond brun de la page (#352b23) pour se détacher */ --liseré: #93857a;
-  padding: 30px 34px calc(var(--pointe) + 58px); text-align: center !important; box-sizing: border-box;
-  background: var(--banniere);
-  /* Fermée : la bannière est « enroulée » en haut (seule une petite pointe dépasse) ; elle se déroule vers le bas à l'éclosion.
-     Pas de glissement latéral pour la bannière, juste le déroulé. */
-  clip-path: polygon(0 0, 100% 0, 100% 0, 50% var(--pointe), 0 0);
+  --pad-x: 34px;
+  padding: 34px var(--pad-x) 0; text-align: center !important; box-sizing: border-box;
+  /* Fermée : enroulée en haut ; elle se déroule vers le bas à l'éclosion (pas de glissement latéral) */
+  clip-path: inset(0 0 100% 0);
   transform: none !important;
   transition: opacity .25s .2s, clip-path 1.1s .2s cubic-bezier(.33, .8, .3, 1);
 }
-.is-open .bo-tl__card--banniere {
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--pointe)), 50% 100%, 0 calc(100% - var(--pointe)));
-}
-.bo-tl__card--banniere::before, .bo-tl__card--banniere::after {
-  content: ''; position: absolute; pointer-events: none;
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--pointe)), 50% 100%, 0 calc(100% - var(--pointe)));
-}
-.bo-tl__card--banniere::before { inset: 9px 9px 13px; background: var(--liseré); }
-.bo-tl__card--banniere::after  { inset: 11px 11px 16px; background: var(--banniere); }
-.bo-tl__card--banniere > * { position: relative; z-index: 1; }
-.bo-tl__embleme { position: absolute !important; left: 50%; bottom: calc(var(--pointe) + 6px); width: 34px; height: 34px; translate: -50% 0; fill: var(--liseré); }
+.is-open .bo-tl__card--banniere { clip-path: inset(0); }
+.bo-tl__card--banniere > :not(.bo-tl__fond) { position: relative; z-index: 1; }
+.bo-tl__fond { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.bo-tl__fond > * { flex: none; background: center / 100% 100% no-repeat; }
+.bo-tl__fond > :nth-child(1) { aspect-ratio: 831.77 / 60; background-image: url(/studio/banniere-haut.svg); }
+.bo-tl__fond > :nth-child(2) { flex: 1; margin: -1px 0; background-image: url(/studio/banniere-milieu.svg); } /* chevauche d'1 px : pas de jour entre les morceaux */
+.bo-tl__fond > :nth-child(3), .bo-tl__pied { aspect-ratio: 831.77 / 221.97; }
+.bo-tl__fond > :nth-child(3) { background-image: url(/studio/banniere-bas.svg); }
+.bo-tl__pied { display: block; margin: 8px calc(-1 * var(--pad-x)) 0; } /* réserve la place de la pointe et de l'emblème */
 
 @media (prefers-reduced-motion: reduce) { .bo-tl * { transition: none !important; animation: none !important; } }
 
-/* étape du pot : visible dès le départ, à gauche du pot */
+/* étape du pot : visible dès le départ, à gauche du pot (top, right et max-width posés en JS) */
 .bo-tl__card--pot { opacity: 1; transform: none; text-align: right; width: min(24vw, 330px); }
 .bo-tl__card--pot .bo-tl__date { white-space: normal; } /* carte étroite : la date passe à la ligne */
 .bo-tl__author { margin-top: 12px; font: 700 14px 'Chakra Petch', sans-serif; letter-spacing: .06em; color: #cf9f66; }
@@ -59,7 +54,8 @@
 /* écran étroit (classe posée en JS) : tige à gauche, cartes à droite */
 .bo-tl.is-etroit .bo-tl__card { left: var(--bo-tl-x); right: 16px; width: auto; max-width: 560px; text-align: left; }
 .bo-tl.is-etroit .bo-tl__date { white-space: normal; font-size: clamp(24px, 6vw, 36px); }
-.bo-tl.is-etroit .bo-tl__card h3 { font-size: 18px; overflow-wrap: anywhere; }
+.bo-tl.is-etroit .bo-tl__card h3 { font-size: 15px; letter-spacing: .02em; overflow-wrap: anywhere; } /* mots longs (PROFESSIONNALISATION) sur une ligne */
+.bo-tl.is-etroit .bo-tl__card--banniere { --pad-x: 18px; }
 .bo-tl.is-etroit .bo-tl__card p { font-size: 15px; line-height: 1.6; }
 
 /* Page « Notre histoire » (StudioHistoire.jsx) */
@@ -68,7 +64,7 @@
    --hauteur-entete est publiée par Header.jsx. */
 .histoire { margin-top: calc(-1 * var(--hauteur-entete, 0px)); padding-top: var(--hauteur-entete, 0px); }
 /* Page Studio : bas de page noir (sous l'arche, autour du footer) ; seul le bloc du footer garde sa texture */
-body:has(.histoire) .pied-de-page { background: #000; padding-top: 24px; }
+body:has(.histoire) .pied-de-page { background: #000; padding-top: 24px; position: relative; z-index: 2; } /* au-dessus de la tige, qui passe derrière */
 /* Arche noire en bas de la page (RingDivider, mêmes règles que .arche de l'accueil) */
 .histoire .arche { position: relative; z-index: 1; line-height: 0; margin-bottom: -1px; }
 .histoire .arche svg { display: block; width: 100%; height: auto; }

@@ -109,33 +109,20 @@
   /* Texte au-dessus, photo en dessous, sur toute la largeur */
   .studio { grid-template-columns: 1fr; padding: calc(72px + var(--sep-h)) 24px 160px; /* bas : 160 px (était 110) */
     align-content: center; row-gap: 44px; } /* lignes serrées (sinon elles s’étirent sur la hauteur de l’écran) : photo juste sous le bouton */
+  .studio__reseaux { order: 2; } /* après la photo (order 1) */
   .studio__photo { order: 1; top: 12px; } /* décalée : centrée entre le bouton (coins compris) et les bouquets */
 }
 
-/* ---------- Bande « Suivez-nous sur les réseaux » (BandeReseaux.jsx), entre Studio et DawnFall ---------- */
-/* Haut en ronce (masque) : remonte de --sep-h sous le Studio ; le bas passe sous la ronce de DawnFall (z-index 3).
-   padding-bottom : + une partie de la hauteur de la ronce de DawnFall, qui recouvre le bas de la bande (espace égal en haut et en bas). */
-.bande-reseaux {
-  --sep-h: max(74px, calc(100vw * 130 / 1440 * 1.12));
-  position: relative; z-index: 2; background: #0b0809; color: #f4efe6; text-align: center;
-  pointer-events: none; /* son haut transparent recouvre le bas du Studio : seuls les liens reçoivent les clics */
-  margin-top: calc(-1 * var(--sep-h)); padding: calc(var(--sep-h) + 28px) 24px calc(var(--sep-h) * .45 + 28px);
-  display: flex; flex-direction: column; align-items: center; gap: 22px;
-  -webkit-mask: var(--masque-ronces) top / 100% var(--sep-h) no-repeat, linear-gradient(#000, #000) 0 calc(var(--sep-h) - 1px) / 100% 100% no-repeat;
-          mask: var(--masque-ronces) top / 100% var(--sep-h) no-repeat, linear-gradient(#000, #000) 0 calc(var(--sep-h) - 1px) / 100% 100% no-repeat;
-}
-.bande-reseaux__titre { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: .5px; }
-.bande-reseaux__liste { pointer-events: auto; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 100%; }
-.bande-reseaux__lien {
-  display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%;
-  border: 1px solid #4a4046; color: #cfc8bc; transition: border-color 150ms, color 150ms;
-}
-.bande-reseaux__lien svg { width: 24px; height: 24px; }
-.bande-reseaux__lien:hover, .bande-reseaux__lien:focus-visible { border-color: #d3a068; color: #d3a068; }
+/* « Suivez-nous sur les réseaux » (BandeReseaux.jsx) : dernière ligne de la section Studio, sur toute la largeur */
+.studio__reseaux { grid-column: 1 / -1; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.studio__reseaux-titre { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: .5px; color: #f4efe6; }
+.studio__reseaux-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 100%; }
+.studio__reseau { display: block; width: 56px; height: 56px; color: #dcc4aa; transition: color 150ms, transform 150ms; }
+.studio__reseau:hover, .studio__reseau:focus-visible { color: #d3a068; transform: scale(1.08); }
 
 /* ---------- 3. DawnFall ---------- */
 .dawnfall { position: relative; z-index: 3; overflow: hidden; background: var(--fond-parchemin); color: #212123; }
-/* La section remonte (transparente au-dessus de sa ronce) sur le bas de la bande réseaux : elle laisse passer les clics,
+/* La section remonte (transparente au-dessus de sa ronce) sur le bas du Studio : elle laisse passer les clics,
    seuls Proxima et le contenu (.dawnfall__contenu > *) les reçoivent */
 .dawnfall { pointer-events: none; }
 .dawnfall__proxima { pointer-events: auto; }

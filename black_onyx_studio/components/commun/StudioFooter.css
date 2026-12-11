@@ -100,16 +100,14 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  border: 1px solid #3a3238;
-  color: #cfc8bc;
-  transition: border-color 150ms, color 150ms;
+  color: #dcc4aa; /* couleur des icônes du studio */
+  transition: color 150ms, transform 150ms;
 }
 
 .pied-de-page__reseau:hover,
 .pied-de-page__reseau:focus-visible {
-  border-color: #d3a068;
   color: #d3a068;
+  transform: scale(1.08);
 }
 
 .pied-de-page__bas {
