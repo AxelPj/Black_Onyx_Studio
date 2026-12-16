@@ -9,15 +9,15 @@
     var(--fond-parchemin);
 }
 
-/* Ronces : moitié diagonale droite. Image détourée du premier fond du hero (ronces-hero.webp, 2394 × 992),
-   ancrée en bas à droite ; 53,4 % = sa hauteur dans le fond d'origine. */
+/* Ronces : moitié diagonale droite. Image officielle du premier plan DawnFall (ronces-hero.webp, 1402 × 969),
+   ancrée en bas à droite ; 80 % de haut ≈ la même largeur que l'ancienne image. */
 .bo-hbg__ronces {
   position: absolute; inset: 0;
   -webkit-mask-image: linear-gradient(to bottom right, transparent 26%, #000 36%);
           mask-image: linear-gradient(to bottom right, transparent 26%, #000 36%);
 }
 .bo-hbg__ronces img, .bo-hbg__ronces canvas {
-  position: absolute; right: 0; bottom: 0; height: 53.4%; width: auto; max-width: none; aspect-ratio: 2394 / 992;
+  position: absolute; right: 0; bottom: 0; height: 80%; width: auto; max-width: none; aspect-ratio: 1402 / 969;
 }
 
 

@@ -6,8 +6,7 @@ import './GameHero.css';
 const banner = '/dawnfall/banniere-dawnfall.webp';
 const logo = '/dawnfall/dawnfall-logo.webp';
 const tulipes = '/dawnfall/premier-plan-tulipes.webp';
-// Ronces détourées de l'accueil (même image que HeroIntro.jsx, mieux découpée)
-const ronces = '/accueil/ronces-hero.webp';
+const ronces = '/dawnfall/premier-plan-ronces.webp';
 
 /**
  * Hero banner de la page du jeu DawnFall.

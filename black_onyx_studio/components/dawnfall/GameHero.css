@@ -22,11 +22,11 @@
 /* 3. Premier plan : tulipes et ronces nettes */
 .bo-game-hero__fg { position: absolute; z-index: 3; pointer-events: none; filter: drop-shadow(0 -6px 20px rgba(0,0,0,.45)); }
 .bo-game-hero__fg.is-left { left: -3vw; bottom: 0; width: 44vw; }
-.bo-game-hero__fg.is-right { right: -3vw; bottom: 0; width: 48vw; }
+.bo-game-hero__fg.is-right { right: -3vw; bottom: 0; width: 46vw; }
 
 @media (max-width: 700px) {
   .bo-game-hero__logo { width: 86vw; }
   .bo-game-hero__fg.is-left { width: 70vw; }
-  .bo-game-hero__fg.is-right { width: 78vw; }
+  .bo-game-hero__fg.is-right { width: 75vw; }
 }
 @media (prefers-reduced-motion: reduce) { .bo-game-hero__bg, .bo-game-hero__logo { animation: none; } }
