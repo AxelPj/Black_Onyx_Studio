@@ -37,7 +37,10 @@
 @media (max-width: 700px) {
   .bo-game-hero__michael { height: 48vh; margin-left: calc(48vh * -1382 / 1012 * .58); }
   .bo-game-hero__logo { width: 76vw; }
-  .bo-game-hero__fg.is-left { width: 70vw; }
-  .bo-game-hero__fg.is-right { width: 65vw; }
+  /* pas de souris sur mobile : pas de parallaxe, les premiers plans peuvent remonter (leur bas reste sous la ronce de « À propos ») */
+  .bo-game-hero__fg.is-left { width: 80vw; bottom: 0; }
+  .bo-game-hero__fg.is-right { width: 80vw; bottom: 0; }
+  /* pétales sous le header (sinon cachés derrière), autour du logo */
+  .bo-game-hero__petals { top: calc(var(--hauteur-entete, 0px) + 8vh); }
 }
 @media (prefers-reduced-motion: reduce) { .bo-game-hero__bg, .bo-game-hero__logo, .bo-game-hero__petals img { animation: none; } }
