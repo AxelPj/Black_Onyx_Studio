@@ -3,19 +3,6 @@
    --hauteur-entete est publiée par Header.jsx. */
 .df-page { --df-sep-h: max(52px, calc(100vw * 130 / 1440 * .7)); /* hauteur de la ronce de « À propos » */
   position: relative; margin-top: calc(-1 * var(--hauteur-entete, 0px)); background: #000; }
-/* Fond parchemin du site (app/globals.css) sur tout le premier écran ; le cadre de dialogue en bas, juste au-dessus de l'arche */
-.df-page__hero {
-  position: relative; min-height: 100vh; box-sizing: border-box;
-  padding: calc(var(--hauteur-entete, 0px) + 24px) 16px calc(var(--df-sep-h) + 24px); /* bas : place pour la ronce de « À propos » */
-  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-  background: var(--fond-parchemin);
-}
-/* Cadre de dialogue (2 × sa taille native sur grand écran) et portrait du héros qui dépasse derrière, en haut à droite */
-.df-page__dialogue { position: relative; z-index: 1; width: min(876px, 92vw); }
-.df-page__bulle { position: relative; display: block; width: 100%; height: auto; image-rendering: pixelated; }
-.df-page__heros { position: absolute; right: 11%; bottom: 35%; width: 30%; height: auto; image-rendering: pixelated;
-  /* l’image est coupée à gauche et à droite : fondu sur les deux bords */
-  -webkit-mask: linear-gradient(to right, transparent, #000 14% 90%, transparent); mask: linear-gradient(to right, transparent, #000 14% 90%, transparent); }
 /* « À propos » (AProposJeu.jsx) : fond brun, haut découpé en ronce qui remonte sur le héros */
 .df-apropos {
   position: relative; z-index: 1; margin-top: calc(-1 * var(--df-sep-h));
@@ -39,3 +26,9 @@
 .df-page__arche svg { display: block; width: 100%; height: auto; }
 .df-page .communaute { position: relative; z-index: 1; }
 body:has(.df-page) .pied-de-page { background: #000; padding-top: 24px; }
+/* Hero DawnFall (GameHero.jsx) : la page remonte sous le header ; la bannière commence sous lui
+   pour que Proxima, en haut, ne soit pas caché. Bord haut fondu dans le noir. */
+.df-page .bo-game-hero__bgwrap { top: calc(var(--hauteur-entete, 0px) - 8px);
+  -webkit-mask: linear-gradient(transparent, #000 20px); mask: linear-gradient(transparent, #000 20px); }
+/* Le hero forme son propre empilement : la ronce de « À propos » (z-index 1) passe par-dessus ses premiers plans et ses pétales */
+.df-page .bo-game-hero { isolation: isolate; }

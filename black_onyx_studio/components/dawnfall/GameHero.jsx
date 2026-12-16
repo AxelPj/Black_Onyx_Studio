@@ -1,48 +1,61 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
 import './GameHero.css';
 
-const banner = '/dawnfall/banniere-dawnfall.webp';
+// Plans du hero (public/dawnfall/hero) et logo du site
+const HERO = '/dawnfall/hero';
+const banner = `${HERO}/banniere-dawnfall-fond.webp`;
 const logo = '/dawnfall/dawnfall-logo.webp';
-const tulipes = '/dawnfall/premier-plan-tulipes.webp';
-const ronces = '/dawnfall/premier-plan-ronces.webp';
+
+// Lissage du suivi de la souris (équivalent de l'ancien rattrapage de 6 % par image)
+const RESSORT = { stiffness: 50, damping: 20 };
+
+/** Un plan qui suit la souris selon sa profondeur (d) : jusqu'à 25 px × d en x, 15 px × d en y. */
+function Plan({ d, sx, sy, as = 'div', ...props }) {
+  const x = useTransform(sx, (v) => -v * d * 50);
+  const y = useTransform(sy, (v) => -v * d * 30);
+  const Balise = as === 'img' ? motion.img : motion.div;
+  return <Balise style={{ x, y }} {...props} />;
+}
 
 /**
  * Hero banner de la page du jeu DawnFall.
- * 3 plans : bannière floue en fond (zoom lent) → logo DawnFall au centre (flotte) →
- * tulipes et ronces nettes au premier plan. Chaque plan bouge avec la souris selon sa profondeur.
+ * Du fond vers l'avant : bannière floue (zoom lent) → Michael net → logo DawnFall au centre (flotte) →
+ * tulipes et ronces nettes → pétales qui dérivent. Chaque plan bouge avec la souris selon sa profondeur.
+ * Parallaxe avec motion (comme useParallax) : recalculée seulement quand la souris bouge, rien si animations réduites.
  */
 export default function GameHero() {
-  const root = useRef(null);
+  const reduit = useReducedMotion();
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const sx = useSpring(mx, RESSORT);
+  const sy = useSpring(my, RESSORT);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const layers = [...root.current.querySelectorAll('[data-depth]')];
-    let mx = 0, my = 0, cx = 0, cy = 0, raf = 0;
-    const onMove = (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; };
-    const loop = () => {
-      cx += (mx - cx) * 0.06; cy += (my - cy) * 0.06;
-      layers.forEach((el) => {
-        const d = +el.dataset.depth;
-        el.style.transform = `translate(${(-cx * d * 50).toFixed(1)}px, ${(-cy * d * 30).toFixed(1)}px)`;
-      });
-      raf = requestAnimationFrame(loop);
-    };
-    addEventListener('mousemove', onMove);
-    loop();
-    return () => { removeEventListener('mousemove', onMove); cancelAnimationFrame(raf); };
-  }, []);
+    if (reduit) return undefined;
+    const suivre = (e) => { mx.set(e.clientX / innerWidth - 0.5); my.set(e.clientY / innerHeight - 0.5); };
+    addEventListener('mousemove', suivre);
+    return () => removeEventListener('mousemove', suivre);
+  }, [reduit, mx, my]);
 
+  const plan = { sx, sy };
   return (
-    <section ref={root} className="bo-game-hero" style={{ '--bo-gh-bg': `url(${banner})` }}>
-      <div className="bo-game-hero__bgwrap" data-depth=".4"><div className="bo-game-hero__bg" /></div>
+    <section className="bo-game-hero" style={{ '--bo-gh-bg': `url(${banner})` }}>
+      <Plan {...plan} d={0.15} className="bo-game-hero__bgwrap"><div className="bo-game-hero__bg" /></Plan>
       <div className="bo-game-hero__vignette" />
-      <div className="bo-game-hero__logo-wrap" data-depth=".65">
+      <Plan {...plan} d={0.3} className="bo-game-hero__michael">
+        <img src={`${HERO}/michael.webp`} alt="Michael, le héros de DawnFall" />
+      </Plan>
+      <Plan {...plan} d={0.45} className="bo-game-hero__logo-wrap">
         <img className="bo-game-hero__logo" src={logo} alt="DawnFall — Flowers & Thorns" />
-      </div>
-      <img className="bo-game-hero__fg is-left" src={tulipes} alt="" aria-hidden="true" data-depth="1" />
-      <img className="bo-game-hero__fg is-right" src={ronces} alt="" aria-hidden="true" data-depth="1.2" />
+      </Plan>
+      <Plan {...plan} d={1} as="img" className="bo-game-hero__fg is-left" src={`${HERO}/premier-plan-tulipes.webp`} alt="" aria-hidden="true" />
+      <Plan {...plan} d={1.2} as="img" className="bo-game-hero__fg is-right" src={`${HERO}/premier-plan-ronces.webp`} alt="" aria-hidden="true" />
+      <Plan {...plan} d={1.5} className="bo-game-hero__petals">
+        <img src={`${HERO}/petales.webp`} alt="" aria-hidden="true" />
+      </Plan>
     </section>
   );
 }
