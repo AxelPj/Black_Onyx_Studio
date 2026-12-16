@@ -34,3 +34,13 @@ body {
 /* Icône de réseau social (components/commun/reseaux.jsx) : le SVG sert de masque, la couleur vient de `color` */
 .icone-reseau { display: block; width: 100%; height: 100%; background: currentColor;
   -webkit-mask: var(--icone) center / contain no-repeat; mask: var(--icone) center / contain no-repeat; }
+
+/* Ruban « Page en création » (accueil, page Jeux) : bande brun foncé à bouts fendus, liseré clair en haut et en bas */
+.ruban {
+  --ruban-encoche: 26px; /* profondeur des fentes aux deux bouts */
+  margin: 0; display: inline-block; padding: 14px calc(var(--ruban-encoche) + 34px);
+  font-size: 20px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; line-height: 1.2;
+  color: #eadfc8;
+  background: linear-gradient(to bottom, #7c7468 0 7px, #3b332c 7px calc(100% - 7px), #7c7468 calc(100% - 7px));
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--ruban-encoche)) 50%, 100% 100%, 0 100%, var(--ruban-encoche) 50%);
+}

@@ -1,0 +1,32 @@
+/* Hero de la page Jeux (GameHero.jsx). isolation : la ronce de « À propos » (z-index 1) passe par-dessus les premiers plans. */
+.bo-game-hero { position: relative; isolation: isolate; height: 100vh; min-height: 560px; overflow: hidden; background: #0b0607; }
+
+/* 1. Fond : bannière floue, calée en haut, zoom lent */
+/* La bannière commence sous le header (--hauteur-entete, publiée par Header.jsx) pour que Proxima, en haut, ne soit pas caché.
+   Débord sur les autres côtés : le fond suit la souris sans laisser de bande vide. */
+.bo-game-hero__bgwrap { position: absolute; inset: calc(var(--hauteur-entete, 0px) - 8px) -4% -6%;
+  -webkit-mask: linear-gradient(transparent, #000 20px); mask: linear-gradient(transparent, #000 20px); } /* bord haut fondu dans le noir */
+.bo-game-hero__bg { position: absolute; inset: 0; background: var(--bo-gh-bg) 50% 0 / cover; transform-origin: 50% 0;
+  filter: blur(2px) brightness(.5) saturate(.9); transform: scale(1.04);
+  animation: bo-gh-zoom 30s ease-in-out infinite alternate; }
+@keyframes bo-gh-zoom { to { transform: scale(1.1); } }
+.bo-game-hero__vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(5,2,3,.65)); }
+
+/* 2. Logo au centre */
+.bo-game-hero__logo-wrap { position: absolute; inset: 0; display: grid; place-items: center; z-index: 2; pointer-events: none; }
+.bo-game-hero__logo { width: min(52vw, 820px);
+  filter: brightness(0) invert(.95) sepia(.45) drop-shadow(0 4px 0 rgba(0,0,0,.6)) drop-shadow(0 14px 30px rgba(0,0,0,.85));
+  animation: bo-gh-float 6s ease-in-out infinite alternate; }
+@keyframes bo-gh-float { to { translate: 0 -10px; } }
+
+/* 3. Premier plan : tulipes et ronces nettes */
+.bo-game-hero__fg { position: absolute; z-index: 3; pointer-events: none; filter: drop-shadow(0 -6px 20px rgba(0,0,0,.45)); }
+.bo-game-hero__fg.is-left { left: -3vw; bottom: 0; width: 44vw; }
+.bo-game-hero__fg.is-right { right: -3vw; bottom: 0; width: 48vw; }
+
+@media (max-width: 700px) {
+  .bo-game-hero__logo { width: 86vw; }
+  .bo-game-hero__fg.is-left { width: 70vw; }
+  .bo-game-hero__fg.is-right { width: 78vw; }
+}
+@media (prefers-reduced-motion: reduce) { .bo-game-hero__bg, .bo-game-hero__logo { animation: none; } }
