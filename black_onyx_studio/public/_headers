@@ -1,0 +1,24 @@
+# En-têtes de cache pour Cloudflare (fichiers de public/). Sans ça, le navigateur redemande chaque image à chaque visite.
+# 7 jours : si tu remplaces une image en gardant le même nom, les visiteurs réguliers peuvent garder l'ancienne jusqu'à 7 jours.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+/accueil/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/audio/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/commun/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/dawnfall/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/erreur/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/fonts/*
+  Cache-Control: public, max-age=31536000
+/intro/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/logo/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/reseaux/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/studio/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400

@@ -7,7 +7,7 @@ import './WishlistFinale.css';
 import { useI18n } from '@/lib/useI18n';
 
 // décor du jeu (pixel art 480 × 270, agrandi en CSS)
-const foret = '/dawnfall/foret.png';
+const foret = '/dawnfall/foret.webp';
 
 /* Liens : remplace les href par les vrais liens */
 const KICKSTARTER = 'https://www.kickstarter.com/';
@@ -43,7 +43,7 @@ export default function WishlistFinale({ embleme = null /* image au-dessus du ti
           transition={tWin}>
           <motion.div className="bo-wish__bg"
             initial={{ scale: 1.25 }} animate={on ? { scale: 1 } : undefined} transition={tWin}>
-            <img src={foret} alt="" />
+            <img loading="lazy" src={foret} alt="" />
             <div className="bo-wish__rain" />
           </motion.div>
           {/* voile sombre pour lire le titre et les boutons */}
@@ -55,7 +55,7 @@ export default function WishlistFinale({ embleme = null /* image au-dessus du ti
         <motion.div className="bo-wish__content"
           initial={{ opacity: 0, y: 30 }} animate={on ? { opacity: 1, y: 0 } : undefined} transition={tEnd(1.6)}
           style={{ pointerEvents: on ? 'auto' : 'none' }}>
-          {embleme && <img className="df-embleme" src={embleme} alt="" aria-hidden="true" />}
+          {embleme && <img loading="lazy" className="df-embleme" src={embleme} alt="" aria-hidden="true" />}
           {/* Titre dans le cadre parchemin, comme « Histoire » et « Personnages » */}
           <h2 className="bo-wish__heading df-cadre-titre df-cadre-titre--long">{t.soutiens[0]}<span>{t.soutiens[1]}</span></h2>
           <div className="bo-wish__links">

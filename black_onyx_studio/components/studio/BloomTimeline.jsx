@@ -160,7 +160,7 @@ export default function BloomTimeline({ events: all = [], intro = '32vh' }) {
           {['grosse', 'fine'].map((couche) => (
             <motion.div key={couche} className="bo-tl__descente" style={{ height: g.hauteurTige, maskImage: masques[couche], WebkitMaskImage: masques[couche] }}>
               {g.segments.map((sg, i) => (
-                <img key={i} className="bo-tl__img" src={IMG[sg.type][couche]} alt=""
+                <img loading="lazy" key={i} className="bo-tl__img" src={IMG[sg.type][couche]} alt=""
                   style={boite({ x: ART.seg.x, y: sg.haut, w: ART.seg.w, h: ART.seg.h })} />
               ))}
             </motion.div>
@@ -169,7 +169,7 @@ export default function BloomTimeline({ events: all = [], intro = '32vh' }) {
           <motion.img className="bo-tl__img" src={IMG.debut.grosse} alt="" style={{ ...boite(ART.debut), clipPath: clipArcGrosse }} />
           <motion.img className="bo-tl__img" src={IMG.debut.fine} alt="" style={{ ...boite(ART.debut), clipPath: clipArcFine }} />
           {g.roses.map((r, i) => (
-            <img key={i} className={`bo-tl__rose ${i < ouvertes ? 'is-open' : ''}`} src={r.img} alt=""
+            <img loading="lazy" key={i} className={`bo-tl__rose ${i < ouvertes ? 'is-open' : ''}`} src={r.img} alt=""
               style={{ left: r.x, top: r.y, width: ART.rose * g.k, rotate: `${i % 2 ? 14 : -12}deg` }} />
           ))}
         </div>
@@ -205,7 +205,7 @@ function Carte({ etape }) {
     <>
       <div className="bo-tl__date">{etape.date}</div>
       <h3>{etape.title}</h3>
-      {etape.image && <img src={etape.image} alt="" />}
+      {etape.image && <img loading="lazy" src={etape.image} alt="" />}
       {etape.text && <p>{etape.text}</p>}
     </>
   );

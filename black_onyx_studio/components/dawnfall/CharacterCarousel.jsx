@@ -32,6 +32,15 @@ export default function CharacterCarousel({ characters = CHARACTERS, heading = n
   const [cur, setCur] = useState(0);
   const [paused, setPaused] = useState(false);
   const drag = useRef(null);
+  // Portraits : rien à l'ouverture de la page, puis tous d'un coup quand la section approche
+  // (en lazy un par un, une carte qui entre dans le carrousel arrive vide un instant)
+  const sectionRef = useRef(null);
+  const [proche, setProche] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setProche(true); io.disconnect(); } }, { rootMargin: '800px 0px' });
+    io.observe(sectionRef.current);
+    return () => io.disconnect();
+  }, []);
   // position précédente, pour séquencer l'animation (state ajusté au rendu : une ref ne se lit pas pendant le rendu)
   const [suivi, setSuivi] = useState({ cur: 0, prev: 0 });
   if (suivi.cur !== cur) setSuivi({ cur, prev: suivi.cur });
@@ -61,11 +70,11 @@ export default function CharacterCarousel({ characters = CHARACTERS, heading = n
   const onUp = () => { setTimeout(() => { drag.current = null; }, 0); };
 
   return (
-    <section className="bo-chars" aria-roledescription={t.carrousel} aria-label={titre}
+    <section ref={sectionRef} className="bo-chars" aria-roledescription={t.carrousel} aria-label={titre}
       tabIndex={0} onKeyDown={onKey}
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
-      {embleme && <img className="df-embleme apparition" src={embleme} alt="" aria-hidden="true" />}
+      {embleme && <img loading="lazy" className="df-embleme apparition" src={embleme} alt="" aria-hidden="true" />}
       {titre && <h2 className="bo-chars__heading df-cadre-titre">{titre}</h2>}
 
       <div className="bo-chars__stage" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerLeave={onUp}>
@@ -86,18 +95,18 @@ export default function CharacterCarousel({ characters = CHARACTERS, heading = n
                 opacity: a > 3 ? 0 : 1,
                 pointerEvents: a > 3 ? 'none' : 'auto',
               }}>
-              <img src={c.src} alt="" draggable="false" />
+              <img loading={proche ? 'eager' : 'lazy'} src={c.src} alt="" draggable="false" />
             </button>
           );
         })}
       </div>
 
       <div className="bo-chars__nav">
-        <button type="button" className="bo-chars__arrow" onClick={prev} aria-label={t.precedent}><img src={FLECHE} alt="" style={{ rotate: '-90deg' }} /></button>
+        <button type="button" className="bo-chars__arrow" onClick={prev} aria-label={t.precedent}><img loading="lazy" src={FLECHE} alt="" style={{ rotate: '-90deg' }} /></button>
         <p className="bo-chars__name" aria-live="polite">
           <strong>{characters[cur].name}</strong><span>{characters[cur].title}</span>
         </p>
-        <button type="button" className="bo-chars__arrow" onClick={next} aria-label={t.suivant}><img src={FLECHE} alt="" style={{ rotate: '90deg' }} /></button>
+        <button type="button" className="bo-chars__arrow" onClick={next} aria-label={t.suivant}><img loading="lazy" src={FLECHE} alt="" style={{ rotate: '90deg' }} /></button>
       </div>
 
       <div className="bo-chars__dots">

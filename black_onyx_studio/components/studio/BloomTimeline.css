@@ -24,7 +24,7 @@
 .bo-tl__card p { margin: 0; font-size: 17px; line-height: 1.7; opacity: .85; }
 .bo-tl__card img { width: 100%; border-radius: 14px; margin: 4px 0 14px; display: block; }
 
-/* Carte d'une fleur éclose : la bannière du studio (sources/studio/banniere.svg), découpée en haut / milieu / bas
+/* Carte d'une fleur éclose : la bannière du studio, découpée en haut / milieu / bas
    pour que la pointe et l'emblème gardent leurs proportions quelle que soit la longueur du texte. */
 .bo-tl__card--banniere {
   --pad-x: 34px;

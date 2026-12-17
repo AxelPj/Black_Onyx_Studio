@@ -27,11 +27,11 @@ export default function StudioFooter({ lang = 'fr', socials = RESEAUX }) {
   return (
     <div className="pied-de-page">
       <footer className="pied-de-page__bloc">
-        <img className="pied-de-page__potion" src={potion} alt="" aria-hidden="true" />
+        <img loading="lazy" className="pied-de-page__potion" src={potion} alt="" aria-hidden="true" />
         <div className="pied-de-page__contenu">
           <Link className="pied-de-page__marque" href={homeHref} aria-label={textes(lang).commun.accueilAria}>
-            <img className="pied-de-page__icone" src={icon} alt="" aria-hidden="true" />
-            <img className="pied-de-page__logo" src={logo} alt="Black Onyx Studio" />
+            <img loading="lazy" className="pied-de-page__icone" src={icon} alt="" aria-hidden="true" />
+            <img loading="lazy" className="pied-de-page__logo" src={logo} alt="Black Onyx Studio" />
           </Link>
 
           <nav className="pied-de-page__liens" aria-label={t.navAria}>

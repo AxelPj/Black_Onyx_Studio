@@ -26,16 +26,16 @@ export default function StudioSection({ photo = null }) {
     <section id="studio" className="studio" aria-labelledby="studio-t" style={{ '--masque-ronces': RONCE }}>
       <div ref={cadreRef} className="studio__photo apparition apparition--gauche">
         {photo
-          ? <motion.img src={photo} alt={photoAlt} style={{ y: photoY }} />
+          ? <motion.img loading="lazy" src={photo} alt={photoAlt} style={{ y: photoY }} />
           : <motion.div className="studio__photo-vide" style={{ y: photoY }}><span>{t.accueil.photoAVenir}</span></motion.div>}
       </div>
-      <img className="studio__rose" src={rose} alt="" aria-hidden="true" />
-      <img className="studio__roses studio__roses--gauche" src={rosesGauche} alt="" aria-hidden="true" />
-      <img className="studio__roses studio__roses--droite" src={rosesDroite} alt="" aria-hidden="true" />
+      <img loading="lazy" className="studio__rose" src={rose} alt="" aria-hidden="true" />
+      <img loading="lazy" className="studio__roses studio__roses--gauche" src={rosesGauche} alt="" aria-hidden="true" />
+      <img loading="lazy" className="studio__roses studio__roses--droite" src={rosesDroite} alt="" aria-hidden="true" />
 
       <div className="studio__contenu">
         <h2 id="studio-t" className="titre-section studio__titre apparition">
-          <img className="studio__icone" src={livre} alt="" aria-hidden="true" />
+          <img loading="lazy" className="studio__icone" src={livre} alt="" aria-hidden="true" />
           <span><span className="texte-blanc">{t.accueil.studioTitre[0]}</span> <span className="texte-orange">{t.accueil.studioTitre[1]}</span></span>
         </h2>
         <div className="studio__presentation">

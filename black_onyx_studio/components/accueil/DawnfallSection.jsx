@@ -3,6 +3,7 @@
 import DawnfallVideos from './DawnfallVideos';
 import RingDivider from './RingDivider';
 import Button from '../commun/Button';
+import VideoAuto from '../commun/VideoAuto';
 import TexteEnLignes from '../commun/TexteEnLignes';
 import { masqueRonces } from './SeparateurRonces';
 import { jouerSon } from '../commun/son';
@@ -16,7 +17,7 @@ const menuVideo = '/dawnfall/dawnfall-menu-boucle.mp4';
 // Illustration en bandeau derrière le logo (banner.png réduite à 2880 px de large)
 const banner = '/dawnfall/banner.webp';
 const logo = '/dawnfall/dawnfall-logo.webp';
-// Proxima animée (WebP animé, 480 × 270 px natifs, fond transparent ; source : 7001_Proxima.gif réduit de ×5)
+// Proxima animée (WebP animé, 480 × 270 px natifs, fond transparent)
 const boss = '/dawnfall/proxima.webp';
 // Sons au clic : intro DawnFall (logo) et cri de Proxima
 const sonLogo = '/audio/dawnfall-logo.m4a';
@@ -30,20 +31,20 @@ export default function DawnfallSection() {
   return (
     <div id="dawnfall" className="dawnfall" style={{ '--masque-ronces': RONCE }} /* ancre du bouton « Découvrir DawnFall » : le haut de la section (ronces comprises) */>
       <div className="dawnfall__fond" aria-hidden="true">
-        <video src={menuVideo} autoPlay muted loop playsInline />
-        <img className="dawnfall__banniere" src={banner} alt="" />
+        <VideoAuto src={menuVideo} />
+        <img loading="lazy" className="dawnfall__banniere" src={banner} alt="" />
         <div className="dawnfall__teinte" />
         <div className="dawnfall__voile" />
         <div className="dawnfall__degrade" />
       </div>
       <button type="button" className="dawnfall__proxima apparition apparition--surgit" onClick={() => jouerSon(sonProxima, VOLUME_PROXIMA).catch(() => {})} aria-label={t.accueil.ecouterProxima}>
-        <img className="pixel-net" src={boss} alt="" />
+        <img loading="lazy" className="pixel-net" src={boss} alt="" />
       </button>
 
       <section className="conteneur dawnfall__contenu" aria-labelledby="df-t">
         <h2 id="df-t" className="dawnfall__logo apparition">
           <button type="button" className="dawnfall__logo-bouton" onClick={() => jouerSon(sonLogo).catch(() => {})}>
-            <img src={logo} alt="DawnFall — Flowers & Thorns" />
+            <img loading="lazy" src={logo} alt="DawnFall — Flowers & Thorns" />
           </button>
         </h2>
 

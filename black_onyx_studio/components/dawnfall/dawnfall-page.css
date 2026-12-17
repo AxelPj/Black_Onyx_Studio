@@ -1,12 +1,12 @@
 /* Page Jeux (DawnfallPage.jsx) */
 /* Polices de la page Jeux : titres en Twboz, textes en Butler. Fichiers à déposer dans public/fonts/
-   (twboz.woff2 / .otf / .ttf, butler.woff2 / .otf / .ttf, butler-bold.* pour le gras) ; en attendant : Chakra Petch */
+   en woff2 (le plus léger) : twboz.woff2, butler.woff2, butler-bold.woff2 ; en attendant : Chakra Petch */
 @font-face { font-family: 'Twboz'; font-display: swap;
-  src: local('Twboz'), url(/fonts/twboz.woff2) format('woff2'), url(/fonts/twboz.otf) format('opentype'), url(/fonts/twboz.ttf) format('truetype'); }
+  src: local('Twboz'), url(/fonts/twboz.woff2) format('woff2'); }
 @font-face { font-family: 'Butler'; font-weight: 400; font-display: swap;
-  src: local('Butler'), url(/fonts/butler.woff2) format('woff2'), url(/fonts/butler.otf) format('opentype'), url(/fonts/butler.ttf) format('truetype'); }
+  src: local('Butler'), url(/fonts/butler.woff2) format('woff2'); }
 @font-face { font-family: 'Butler'; font-weight: 700; font-display: swap;
-  src: local('Butler Bold'), url(/fonts/butler-bold.woff2) format('woff2'), url(/fonts/butler-bold.otf) format('opentype'), url(/fonts/butler-bold.ttf) format('truetype'); }
+  src: local('Butler Bold'), url(/fonts/butler-bold.woff2) format('woff2'); }
 .df-page { --police-titre: 'Twboz', 'Chakra Petch', system-ui, sans-serif; --police-texte: 'Butler', 'Chakra Petch', Georgia, serif; }
 /* Textes puis titres (même spécificité : l'ordre fait gagner les titres pour leurs enfants) */
 .df-page :is(p, dl, dt, dd, li, span, a, button, label, blockquote, .df-apropos__texte) { font-family: var(--police-texte); }

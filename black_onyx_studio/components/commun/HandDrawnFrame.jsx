@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import './HandDrawnFrame.css';
+import VideoAuto from './VideoAuto';
 
 // Marge du masque autour du cadre (fraction de la largeur / hauteur). Doit rester égale à l'inset de .cadre-dessine__decoupe (-5 %).
 const MASK_PAD = 0.05;
@@ -146,7 +147,7 @@ export default function HandDrawnFrame({
         {type === 'image' ? (
           <img key={src} className={mediaClass} src={src} alt={alt} {...rest} />
         ) : (
-          <video key={src} className={mediaClass} src={src} autoPlay muted loop playsInline aria-label={alt || undefined} {...rest} />
+          <VideoAuto key={src} className={mediaClass} src={src} aria-label={alt || undefined} {...rest} />
         )}
       </div>
 

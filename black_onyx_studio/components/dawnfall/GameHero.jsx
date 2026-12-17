@@ -1,5 +1,6 @@
 'use client';
 
+import { preload } from 'react-dom';
 import { useEffect } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
 import './GameHero.css';
@@ -24,6 +25,8 @@ function Plan({ d, sx, sy, as = 'div', ...props }) {
 // Plans du fond vers l'avant : bannière floue → Michael → logo → tulipes et ronces → pétales (par-dessus le header).
 // Recalculé seulement quand la souris bouge, rien si les animations sont réduites.
 export default function GameHero() {
+  // le fond est une image CSS : sans ça le navigateur ne la découvre qu'après avoir lu la feuille de style
+  preload(banner, { as: 'image', fetchPriority: 'high' });
   const { t } = useI18n();
   const reduit = useReducedMotion();
   const mx = useMotionValue(0);

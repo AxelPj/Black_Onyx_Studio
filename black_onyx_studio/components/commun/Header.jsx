@@ -34,7 +34,7 @@ const endPulse = (e) => e.target.classList.remove('est-en-pulsation');
 function PixelCursor() {
   return (
     <svg className="entete__curseur" width="20" height="18" viewBox="0 0 386.92 349.41" fill="currentColor" aria-hidden="true">
-      {/* Losange + chevron : la flèche du studio (sources/commun/arrow_header.svg), couleur posée en CSS */}
+      {/* Losange + chevron : la flèche du studio, couleur posée en CSS */}
       <polygon points="130.53 0 130.53 102.25 236.86 174.7 130.53 247.16 130.53 349.41 386.92 174.7 130.53 0" />
       <polygon points="79.82 236.3 0 174.7 79.82 113.11 159.65 174.7 79.82 236.3" />
     </svg>
