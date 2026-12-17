@@ -23,7 +23,7 @@ function Plan({ d, sx, sy, as = 'div', ...props }) {
 /**
  * Hero banner de la page du jeu DawnFall.
  * Du fond vers l'avant : bannière floue (zoom lent) → Michael net → logo DawnFall au centre (flotte) →
- * tulipes et ronces nettes → pétales qui dérivent. Chaque plan bouge avec la souris selon sa profondeur.
+ * tulipes et ronces nettes → pétales qui dérivent, par-dessus le header. Chaque plan bouge avec la souris selon sa profondeur.
  * Parallaxe avec motion (comme useParallax) : recalculée seulement quand la souris bouge, rien si animations réduites.
  */
 export default function GameHero() {
@@ -42,6 +42,7 @@ export default function GameHero() {
 
   const plan = { sx, sy };
   return (
+    <>
     <section className="bo-game-hero" style={{ '--bo-gh-bg': `url(${banner})` }}>
       <Plan {...plan} d={0.15} className="bo-game-hero__bgwrap"><div className="bo-game-hero__bg" /></Plan>
       <div className="bo-game-hero__vignette" />
@@ -53,9 +54,13 @@ export default function GameHero() {
       </Plan>
       <Plan {...plan} d={1} as="img" className="bo-game-hero__fg is-left" src={`${HERO}/premier-plan-tulipes.webp`} alt="" aria-hidden="true" />
       <Plan {...plan} d={1.2} as="img" className="bo-game-hero__fg is-right" src={`${HERO}/premier-plan-ronces.webp`} alt="" aria-hidden="true" />
-      <Plan {...plan} d={1.5} className="bo-game-hero__petals">
-        <img src={`${HERO}/petales.webp`} alt="" aria-hidden="true" />
-      </Plan>
     </section>
+    {/* Pétales hors de la section : calque à part, au-dessus du header (voir .bo-game-hero__calque-petales) */}
+    <div className="bo-game-hero__calque-petales" aria-hidden="true">
+      <Plan {...plan} d={1.5} className="bo-game-hero__petals">
+        <img src={`${HERO}/petales.webp`} alt="" />
+      </Plan>
+    </div>
+    </>
   );
 }

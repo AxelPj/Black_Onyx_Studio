@@ -44,3 +44,7 @@ body {
   background: linear-gradient(to bottom, #7c7468 0 7px, #3b332c 7px calc(100% - 7px), #7c7468 calc(100% - 7px));
   clip-path: polygon(0 0, 100% 0, calc(100% - var(--ruban-encoche)) 50%, 100% 100%, 0 100%, var(--ruban-encoche) 50%);
 }
+
+/* Des décors débordent volontairement de l'écran (héros, pétales, carrousel…) : pas de défilement horizontal.
+   clip (et non hidden) : ne crée pas de conteneur de défilement, position: sticky continue de marcher */
+html, body { overflow-x: clip; }

@@ -60,7 +60,10 @@
 /* Menu sur une seule ligne. La taille du texte est calculée dans Header.jsx
    (la plus grande qui tient à droite de l'icône) et posée en style sur <nav>. */
 .entete__nav {
+  grid-column: 3;
+  grid-row: 1;
   justify-self: end;
+  margin-right: calc(var(--entete-langue-l, 64px) + 16px); /* place du bouton FR / EN */
   min-width: 0;
   display: flex;
   flex-wrap: nowrap;
@@ -149,11 +152,37 @@
 .entete__bouton-menu {
   display: none;
   justify-self: end;
+  margin-right: calc(var(--entete-langue-l, 64px) + 8px); /* place du bouton FR / EN */
   border: 0;
   background: transparent;
   color: var(--entete-couleur-cadre);
   cursor: pointer;
 }
+
+/* Bouton de langue FR / EN, tout à droite du panneau (traduction à venir : FR seul actif) */
+.entete__langue {
+  --entete-langue-l: 64px;
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  width: var(--entete-langue-l);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0;
+  border: 2px solid var(--entete-couleur-cadre);
+  background: transparent;
+  font-family: 'Pixelify Sans', monospace;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--entete-couleur-cadre);
+  opacity: .9;
+  cursor: default;
+}
+.entete__langue span:not(.est-active) { opacity: .45; }
+.entete__langue:focus-visible { outline: 2px solid #f4efe6; outline-offset: 2px; }
 
 /* Pas assez de place pour le menu sur une ligne (décidé dans Header.jsx) :
    bouton « Menu », liste en colonne sous le panneau */
@@ -166,6 +195,8 @@
   .entete__nav {
     display: none;
     grid-column: 1 / -1;
+    grid-row: 2;
+    margin-right: 0;
     justify-self: center;
     flex-direction: column;
     align-items: flex-start;
@@ -184,6 +215,10 @@
   .entete__panneau { padding: 12px 16px; gap: 12px; }
   .entete__marque img { height: 32px; }
   .entete__embleme { width: 56px; height: 56px; }
+  /* Téléphone : pas la place à côté de « Menu » ; FR / EN passe sous les liens, dans le menu ouvert */
+  .entete__langue { display: none; grid-column: 1 / -1; grid-row: 3; justify-self: center; margin-bottom: 8px; }
+  .entete__panneau:has(.entete__nav.est-ouvert) .entete__langue { display: flex; }
+  .entete__bouton-menu { margin-right: 0; }
 }
 
 /* Pulsation au clic : les lettres grossissent puis reviennent, par paliers « pixel », avec une lueur orangée */

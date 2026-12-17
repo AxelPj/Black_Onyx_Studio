@@ -1,4 +1,6 @@
-.bo-game-hero { position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: #0b0607; }
+.bo-game-hero { position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: #0b0607;
+  --gh-logo: min(44vw, 700px); /* largeur du logo */
+  --gh-h: 68vh;                /* hauteur de Michael */ }
 
 /* 1. Fond : bannière floue, calée en haut, zoom lent */
 .bo-game-hero__bgwrap { position: absolute; inset: 0 -4% -6%; }
@@ -8,9 +10,12 @@
 @keyframes bo-gh-zoom { to { transform: scale(1.1); } }
 .bo-game-hero__vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(5,2,3,.65)); }
 
-/* 1b. Michael net, juste sous le logo */
-.bo-game-hero__michael { position: absolute; left: 50%; bottom: 3vh; height: 68vh; aspect-ratio: 1382 / 1012;
-  margin-left: calc(68vh * -1382 / 1012 * .58); z-index: 1; pointer-events: none; }
+/* 1b. Michael net, derrière le logo : sa tête dans le cercle au-dessus du texte.
+   Mesures : tête centrée à 60,5 % de la largeur et 7 % de la hauteur de michael.webp ;
+   cercle du logo centré à 40,5 % de sa hauteur (logo 1000 × 656, centré dans le hero → 50 % − 9,5 % × 0,656 × largeur). */
+.bo-game-hero__michael { position: absolute; z-index: 1; pointer-events: none; height: var(--gh-h); aspect-ratio: 1382 / 1012;
+  left: calc(50% - .605 * var(--gh-h) * 1382 / 1012);
+  top: calc(50% - .0623 * var(--gh-logo) - .07 * var(--gh-h)); }
 .bo-game-hero__michael img { display: block; width: 100%; height: 100%;
   filter: brightness(.95) drop-shadow(0 10px 30px rgba(0,0,0,.6));
   /* le bas du corps se fond dans le décor : les pieds disparaissent dans le fond */
@@ -19,7 +24,7 @@
 
 /* 2. Logo au centre */
 .bo-game-hero__logo-wrap { position: absolute; inset: 0; display: grid; place-items: center; z-index: 2; pointer-events: none; }
-.bo-game-hero__logo { width: min(44vw, 700px);
+.bo-game-hero__logo { width: var(--gh-logo);
   filter: brightness(0) invert(.95) sepia(.45) drop-shadow(0 4px 0 rgba(0,0,0,.6)) drop-shadow(0 14px 30px rgba(0,0,0,.85));
   animation: bo-gh-float 6s ease-in-out infinite alternate; }
 @keyframes bo-gh-float { to { translate: 0 -10px; } }
@@ -29,18 +34,18 @@
 .bo-game-hero__fg.is-left { left: -3vw; bottom: -6vh; width: 44vw; }
 .bo-game-hero__fg.is-right { right: -4vw; bottom: -10vh; width: 58vw; }
 
-/* 4. Pétales nets qui dérivent devant tout */
-.bo-game-hero__petals { position: absolute; left: -5vw; top: 0; width: 110vw; z-index: 4; pointer-events: none; }
+/* 4. Pétales nets qui dérivent devant tout, header compris : calque à part (hors de la section, isolée),
+   de la hauteur du hero moins la ronce de « Histoire » (--df-sep-h), qui passe ainsi toujours devant eux */
+.bo-game-hero__calque-petales { position: absolute; top: 0; left: 0; right: 0; z-index: 3; overflow: hidden; pointer-events: none;
+  height: calc(max(100vh, 560px) - var(--df-sep-h, 0px)); }
+.bo-game-hero__petals { position: absolute; left: -5vw; top: 0; width: 110vw; pointer-events: none; }
 .bo-game-hero__petals img { display: block; width: 100%; animation: bo-gh-drift 14s ease-in-out infinite alternate; }
 @keyframes bo-gh-drift { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(1.5%, 4%) rotate(1.5deg); } }
 
 @media (max-width: 700px) {
-  .bo-game-hero__michael { height: 48vh; margin-left: calc(48vh * -1382 / 1012 * .58); }
-  .bo-game-hero__logo { width: 76vw; }
-  /* pas de souris sur mobile : pas de parallaxe, les premiers plans peuvent remonter (leur bas reste sous la ronce de « À propos ») */
-  .bo-game-hero__fg.is-left { width: 80vw; bottom: 0; }
-  .bo-game-hero__fg.is-right { width: 80vw; bottom: 0; }
-  /* pétales sous le header (sinon cachés derrière), autour du logo */
-  .bo-game-hero__petals { top: calc(var(--hauteur-entete, 0px) + 8vh); }
+  .bo-game-hero { --gh-logo: 76vw; --gh-h: 48vh; }
+  /* pas de souris sur mobile : pas de parallaxe, les premiers plans peuvent remonter (leur bas reste sous la ronce de « Histoire ») */
+  .bo-game-hero__fg.is-left { width: 54vw; bottom: 0; }
+  .bo-game-hero__fg.is-right { width: 54vw; bottom: 0; } /* 2 × 54vw moins les débords (-3vw, -4vw) ≈ 100vw : chacun sa moitié */
 }
 @media (prefers-reduced-motion: reduce) { .bo-game-hero__bg, .bo-game-hero__logo, .bo-game-hero__petals img { animation: none; } }

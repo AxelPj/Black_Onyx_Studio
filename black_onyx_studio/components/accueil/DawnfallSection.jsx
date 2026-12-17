@@ -57,7 +57,7 @@ export default function DawnfallSection({
         <div className="dawnfall__grille">
           <div className="dawnfall__texte">
             <TexteEnLignes className="dawnfall__pitch">{pitch}</TexteEnLignes>
-            <div className="dawnfall__boutons apparition" style={{ '--delai': '450ms' }}>
+            <div className="dawnfall__boutons apparition" style={{ '--delai': '250ms' }}>
               {/* Ruban (pas un bouton) : le site du jeu n'existe pas encore */}
               <p className="ruban">{primary.label}</p>
             </div>

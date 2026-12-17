@@ -20,8 +20,8 @@ export default function Apparitions() {
         obs.unobserve(e.target); // une seule fois
       }
     };
-    // Cas général : l'élément part quand il a passé le bas de l'écran de 12 %
-    const observateur = new IntersectionObserver(quandVisible, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
+    // Cas général : l'élément part dès qu'il a passé le bas de l'écran de 4 % (plus tôt = moins d'attente)
+    const observateur = new IntersectionObserver(quandVisible, { rootMargin: '0px 0px -4% 0px', threshold: 0 });
     // .apparition--surgit (Proxima) : part un peu AVANT d'entrer à l'écran, pour être déjà en train de monter quand on arrive
     const observateurTot = new IntersectionObserver(quandVisible, { rootMargin: '0px 0px 20% 0px', threshold: 0 });
     // Les éléments déjà à l'écran au chargement restent visibles sans animation

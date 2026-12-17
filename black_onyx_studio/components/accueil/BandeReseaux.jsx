@@ -5,7 +5,7 @@ export default function BandeReseaux({ titre = 'Suivez-nous sur les réseaux' })
   return (
     <div className="studio__reseaux">
       <h3 className="studio__reseaux-titre apparition">{titre}</h3>
-      <ul className="studio__reseaux-liste apparition" style={{ '--delai': '150ms' }}>
+      <ul className="studio__reseaux-liste apparition" style={{ '--delai': '80ms' }}>
         {RESEAUX.map((r) => (
           <li key={r.network}>
             <a className="studio__reseau" href={r.href} aria-label={r.label} target="_blank" rel="noopener noreferrer">

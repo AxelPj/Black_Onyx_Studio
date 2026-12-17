@@ -24,7 +24,7 @@ const rosesDroite = '/accueil/roses-droite.webp';
  * Texte à droite, au-dessus de la diagonale. Sans photo, un fond de remplacement s'affiche.
  */
 export default function StudioSection({
-  text = 'Nous avons pour objectif un travail plus éthique, ainsi qu’une conception et une production humaines, fondées sur la passion et l’amour du jeu vidéo, en mettant le joueur au premier plan. Plus que des jeux, nous souhaitons créer des souvenirs et des moments mémorables, pour rendre chaque expérience personnelle et unique.',
+  text = 'Black Onyx est un studio indépendant international fondé en France, qui rassemble aussi bien des professionnels chevronnés passionnés que des nouveaux venus, afin de mettre nos talents et notre vision artistique au service d’une narration brute et humaine qui invite les joueurs à réfléchir à leur propre place dans le monde.',
   photo = null,
   photoAlt = 'L’équipe de Black Onyx Studio',
   cta = { label: 'Découvrir le studio', href: '/studio' },
@@ -47,9 +47,9 @@ export default function StudioSection({
           <span><span className="texte-blanc">Le</span> <span className="texte-orange">Studio</span></span>
         </h2>
         <div className="studio__presentation">
-          <TexteEnLignes className="studio__texte" delai="150ms">{text}</TexteEnLignes>
+          <TexteEnLignes className="studio__texte" delai="80ms">{text}</TexteEnLignes>
         </div>
-        <div className="apparition studio__cta" style={{ '--delai': '600ms' }}>
+        <div className="apparition studio__cta" style={{ '--delai': '300ms' }}>
           <Button variant="gold" className="studio__bouton" href={cta.href}>{cta.label}</Button>
         </div>
       </div>

@@ -61,6 +61,7 @@ export default function RpgCursorHeader({
   const rootRef = useRef(null);
   const panelRef = useRef(null);
   const emblemRef = useRef(null);
+  const langueRef = useRef(null);
   const measureSmallRef = useRef(null);
   const measureLargeRef = useRef(null);
   const [fit, setFit] = useState({ size: MENU_MAX_PX, compact: false });
@@ -79,7 +80,8 @@ export default function RpgCursorHeader({
       const cs = getComputedStyle(panel);
       const inner = panel.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       const gap = parseFloat(cs.columnGap) || 0;
-      const column = (inner - emblem.offsetWidth - 2 * gap) / 2;
+      // colonne de droite, moins la place du bouton FR / EN (le menu se décale à sa gauche)
+      const column = (inner - emblem.offsetWidth - 2 * gap) / 2 - (langueRef.current?.offsetWidth ?? 0) - gap;
 
       const perPx = (large.scrollWidth - small.scrollWidth) / 100;
       const fixed = small.scrollWidth - 10 * perPx;
@@ -146,6 +148,20 @@ export default function RpgCursorHeader({
             >
               <PixelCursor />
               <span className="entete__libelle">{open ? 'Fermer' : 'Menu'}</span>
+            </button>
+
+            {/* Langue : la version anglaise n'existe pas encore, le bouton est en place pour la future traduction */}
+            <button
+              ref={langueRef}
+              type="button"
+              className="entete__langue"
+              aria-disabled="true"
+              title="English version coming soon"
+              aria-label="Langue : français (version anglaise bientôt disponible)"
+            >
+              <span className="est-active">FR</span>
+              <span aria-hidden="true">/</span>
+              <span>EN</span>
             </button>
 
             <nav

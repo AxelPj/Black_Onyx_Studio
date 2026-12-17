@@ -15,13 +15,13 @@ export default function CommunauteSection({
       <div className="communaute__contenu">
         <div className="communaute__colonne">
           <h2 id="com-t" className="communaute__titre apparition">Suivez l’aventure avec nous</h2>
-          <TexteEnLignes className="communaute__texte" delai="120ms">Rejoignez la communauté pour échanger avec l’équipe et ne rien manquer de nos projets.</TexteEnLignes>
-          <div className="apparition" style={{ '--delai': '400ms' }}><Button variant="gold" size="sm" href={discord}>Rejoindre le Discord</Button></div>
+          <TexteEnLignes className="communaute__texte" delai="60ms">Rejoignez la communauté pour échanger avec l’équipe et ne rien manquer de nos projets.</TexteEnLignes>
+          <div className="apparition" style={{ '--delai': '220ms' }}><Button variant="gold" size="sm" href={discord}>Rejoindre le Discord</Button></div>
         </div>
         <div className="communaute__colonne">
-          <h2 className="communaute__titre apparition" style={{ '--delai': '150ms' }}>Vous êtes artiste ?</h2>
-          <TexteEnLignes className="communaute__texte" delai="270ms">{jobsText}</TexteEnLignes>
-          <div className="apparition" style={{ '--delai': '550ms' }}><Button variant="gold" size="sm" href={`mailto:${email}`}>{email}</Button></div>
+          <h2 className="communaute__titre apparition" style={{ '--delai': '80ms' }}>Vous êtes artiste ?</h2>
+          <TexteEnLignes className="communaute__texte" delai="140ms">{jobsText}</TexteEnLignes>
+          <div className="apparition" style={{ '--delai': '300ms' }}><Button variant="gold" size="sm" href={`mailto:${email}`}>{email}</Button></div>
         </div>
       </div>
     </section>

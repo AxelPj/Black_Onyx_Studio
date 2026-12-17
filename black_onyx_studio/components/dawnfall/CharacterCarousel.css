@@ -1,0 +1,97 @@
+/* Section personnages : carrousel 3D */
+.bo-chars {
+  --w: min(560px, 78vw);
+  position: relative;
+  padding: clamp(48px, 8vw, 110px) 0 clamp(40px, 6vw, 80px);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 55%, #2a1418, #050505 70%);
+  color: #f3e3cc;
+  outline: none;
+}
+.bo-chars__heading {
+  margin-top: 0;
+  margin-bottom: clamp(20px, 4vw, 48px);
+  /* cadre parchemin : .df-cadre-titre (dawnfall-page.css) */
+}
+
+.bo-chars__stage {
+  position: relative;
+  height: calc(var(--w) * 9 / 16 * 1.35);
+  perspective: 1400px;
+  touch-action: pan-y;
+  user-select: none;
+}
+.bo-chars__card {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: var(--w);
+  aspect-ratio: 16 / 9;
+  margin-left: calc(var(--w) / -2);
+  padding: 0;
+  border: 1px solid rgba(207, 159, 102, .4);
+  border-radius: 14px;
+  background: #140c0e;
+  cursor: pointer;
+  transform:
+    translateX(calc(var(--d) * var(--w) * .52))
+    translateZ(calc(var(--a) * -180px))
+    rotateY(var(--rot));
+  filter: brightness(calc(1 - var(--a) * .22));
+  box-shadow: 0 20px 40px rgba(0, 0, 0, .7);
+  /* séquence : la carte de devant part d'abord, puis la suivante avance (--delay).
+     Le z-index ne change qu'une fois la carte de devant écartée : aucune carte n'en traverse une autre. */
+  transition:
+    transform .55s cubic-bezier(.3, .1, .2, 1) var(--delay, 0s),
+    filter .55s var(--delay, 0s),
+    opacity .45s,
+    z-index 0s .3s;
+  -webkit-box-reflect: below 6px linear-gradient(transparent 55%, rgba(0, 0, 0, .22));
+}
+.bo-chars__card[aria-current="true"] { cursor: default; border-color: rgba(207, 159, 102, .8); }
+.bo-chars__card img { display: block; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; pointer-events: none; }
+.bo-chars__card:focus-visible { outline: 2px solid #cf9f66; outline-offset: 4px; }
+
+.bo-chars__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 4vw, 48px);
+  margin-top: 8px;
+}
+/* même bulle que le bouton « remonter en haut » (commun/ScrollToTop.css) */
+.bo-chars__arrow {
+  width: 48px; height: 48px;
+  padding: 9px;
+  box-sizing: border-box;
+  border: 2px solid #14070c;
+  border-radius: 50%;
+  background: #d3a068;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
+  cursor: pointer;
+  transition: background .2s;
+}
+.bo-chars__arrow img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.bo-chars__arrow:hover { background: #e3b67e; }
+.bo-chars__name { margin: 0; min-width: 240px; text-align: center; }
+.bo-chars__name strong { display: block; font: 700 22px/1.2 'Chakra Petch', system-ui, sans-serif; letter-spacing: .04em; }
+.bo-chars__name span { display: block; margin-top: 2px; font: 600 12px/1.4 'Chakra Petch', system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #cf9f66; }
+
+.bo-chars__dots { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
+.bo-chars__dots button {
+  width: 8px; height: 8px; padding: 0;
+  border: 0; border-radius: 50%;
+  background: rgba(243, 227, 204, .25);
+  cursor: pointer;
+  transition: background .3s, transform .3s;
+}
+.bo-chars__dots button.is-on { background: #cf9f66; transform: scale(1.4); }
+
+@media (max-width: 700px) {
+  .bo-chars__card { transform: translateX(calc(var(--d) * var(--w) * .6)) translateZ(calc(var(--a) * -220px)) rotateY(var(--rot)); }
+  .bo-chars__name { min-width: 0; }
+  .bo-chars__heading { font-size: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bo-chars__card { transition: opacity .3s, z-index 0s; }
+}
