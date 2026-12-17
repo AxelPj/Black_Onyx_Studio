@@ -17,13 +17,12 @@
     "Le site **blackonyxstudio.com** (ci-après « le Site ») est édité par **Black Onyx Studio**, studio indépendant de création et de développement de jeux vidéo.",
     {
      "liste": [
-      "Forme juridique : [[SAS / SARL / association / entreprise individuelle…]] au capital de [[… €]]",
-      "Siège social : [[adresse complète]]",
-      "Immatriculation : [[RCS ville + numéro / SIREN]]",
-      "N° de TVA intracommunautaire : [[FR…]] (si assujetti)",
-      "Téléphone : [[numéro]]",
+      "Forme juridique : société par actions simplifiée (SAS) au capital de 1 000 €",
+      "Siège social : 66 avenue des Champs-Élysées, 75008 Paris, France",
+      "Immatriculation : RCS Paris 109 319 798 (SIRET : 109 319 798 00012)",
+      "N° de TVA intracommunautaire : FR78 109 319 798",
       "E-mail : {email}",
-      "Directeur ou directrice de la publication : [[prénom et nom]], en qualité de [[fonction]]"
+      "Directeur de la publication : Quentin Dominois, en qualité de Président"
      ]
     },
     "Conception et réalisation du Site : [Ourobos](https://ourobos.fr)."
@@ -41,7 +40,7 @@
       "Site : [www.cloudflare.com](https://www.cloudflare.com/fr-fr/)"
      ]
     },
-    "La mise en ligne, l'administration technique et la maintenance du Site sont assurées par [Ourobos](https://ourobos.fr), [[forme juridique, siège social, SIREN]]."
+    "La mise en ligne, l'administration technique et la maintenance du Site sont assurées par [Ourobos](https://ourobos.fr), nom commercial d'Axel Petitjean EI (entrepreneur individuel), 5 place de la République, 66000 Perpignan, SIRET 108 422 601 00014, [contact@ourobos.fr](mailto:contact@ourobos.fr)."
    ]
   },
   {

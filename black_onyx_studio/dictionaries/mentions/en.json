@@ -17,13 +17,12 @@
     "The website **blackonyxstudio.com** (the “Site”) is published by **Black Onyx Studio**, an independent video game creation and development studio.",
     {
      "liste": [
-      "Legal form: [[SAS / SARL / association / sole proprietorship…]] with a share capital of [[… €]]",
-      "Registered office: [[full address]]",
-      "Registration: [[RCS city + number / SIREN]]",
-      "EU VAT number: [[FR…]] (if applicable)",
-      "Phone: [[number]]",
+      "Legal form: simplified joint-stock company (SAS) with a share capital of €1,000",
+      "Registered office: 66 avenue des Champs-Élysées, 75008 Paris, France",
+      "Registration: Paris Trade and Companies Register (RCS) 109 319 798 (SIRET: 109 319 798 00012)",
+      "EU VAT number: FR78 109 319 798",
       "Email: {email}",
-      "Publication director: [[first and last name]], as [[position]]"
+      "Publication director: Quentin Dominois, President"
      ]
     },
     "Site design and development: [Ourobos](https://ourobos.fr)."
@@ -41,7 +40,7 @@
       "Website: [www.cloudflare.com](https://www.cloudflare.com/)"
      ]
     },
-    "Publishing, technical administration and maintenance of the Site are handled by [Ourobos](https://ourobos.fr), [[legal form, registered office, SIREN]]."
+    "Publishing, technical administration and maintenance of the Site are handled by [Ourobos](https://ourobos.fr), the trade name of Axel Petitjean EI (sole proprietorship), 5 place de la République, 66000 Perpignan, France, SIRET 108 422 601 00014, [contact@ourobos.fr](mailto:contact@ourobos.fr)."
    ]
   },
   {
