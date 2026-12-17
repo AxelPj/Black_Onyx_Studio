@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import './CharacterCarousel.css';
+import { useI18n } from '@/lib/useI18n';
 
 const CARTES = '/dawnfall/personnages';
 // Flèche en ronces du bouton « remonter en haut » (ScrollToTop), tournée vers la gauche / la droite
@@ -24,12 +25,9 @@ export const CHARACTERS = [
   { name: 'Conrad', title: 'The Burgomaster', src: `${CARTES}/conrad.webp` },
 ];
 
-/**
- * Carrousel 3D des personnages (boucle infinie).
- * Navigation : flèches, clic sur une carte latérale, points, clavier (← →) quand la section a le focus,
- * glisser à la souris / au doigt. Défilement automatique optionnel (pause au survol).
- */
-export default function CharacterCarousel({ characters = CHARACTERS, heading = 'Personnages', autoplay = 6000 }) {
+export default function CharacterCarousel({ characters = CHARACTERS, heading = null, embleme = '/dawnfall/embleme-histoire.svg', autoplay = 6000 }) {
+  const t = useI18n().t.jeux;
+  const titre = heading ?? t.personnagesTitre;
   const N = characters.length;
   const [cur, setCur] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -58,16 +56,17 @@ export default function CharacterCarousel({ characters = CHARACTERS, heading = '
   const onMove = (e) => {
     if (!drag.current) return;
     const dx = e.clientX - drag.current.x;
-    if (Math.abs(dx) > 60) { dx < 0 ? next() : prev(); drag.current = { x: e.clientX, moved: true }; }
+    if (Math.abs(dx) > 60) { (dx < 0 ? next : prev)(); drag.current = { x: e.clientX, moved: true }; }
   };
   const onUp = () => { setTimeout(() => { drag.current = null; }, 0); };
 
   return (
-    <section className="bo-chars" aria-roledescription="carrousel" aria-label={heading}
+    <section className="bo-chars" aria-roledescription={t.carrousel} aria-label={titre}
       tabIndex={0} onKeyDown={onKey}
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
-      {heading && <h2 className="bo-chars__heading df-cadre-titre">{heading}</h2>}
+      {embleme && <img className="df-embleme apparition" src={embleme} alt="" aria-hidden="true" />}
+      {titre && <h2 className="bo-chars__heading df-cadre-titre">{titre}</h2>}
 
       <div className="bo-chars__stage" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerLeave={onUp}>
         {characters.map((c, i) => {
@@ -94,11 +93,11 @@ export default function CharacterCarousel({ characters = CHARACTERS, heading = '
       </div>
 
       <div className="bo-chars__nav">
-        <button type="button" className="bo-chars__arrow" onClick={prev} aria-label="Personnage précédent"><img src={FLECHE} alt="" style={{ rotate: '-90deg' }} /></button>
+        <button type="button" className="bo-chars__arrow" onClick={prev} aria-label={t.precedent}><img src={FLECHE} alt="" style={{ rotate: '-90deg' }} /></button>
         <p className="bo-chars__name" aria-live="polite">
           <strong>{characters[cur].name}</strong><span>{characters[cur].title}</span>
         </p>
-        <button type="button" className="bo-chars__arrow" onClick={next} aria-label="Personnage suivant"><img src={FLECHE} alt="" style={{ rotate: '90deg' }} /></button>
+        <button type="button" className="bo-chars__arrow" onClick={next} aria-label={t.suivant}><img src={FLECHE} alt="" style={{ rotate: '90deg' }} /></button>
       </div>
 
       <div className="bo-chars__dots">

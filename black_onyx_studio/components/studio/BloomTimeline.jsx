@@ -4,17 +4,10 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import './BloomTimeline.css';
 
-/**
- * Frise chronologique au défilement, avec les illustrations du pot de ronces (public/studio/*.webp).
- * Au départ : le pot. La tige sort du pot, fait un arc vers la droite (tige-debut), puis descend la page
- * en enchaînant des segments (tige-a : bouton à gauche, rose à droite ; tige-b : l'inverse).
- * À chaque étape, une rose éclot du côté de sa carte et la bannière se déroule. En remontant, tout se replie.
- *
- * Props
- *   events   [{ date, title, text?, image?, side?, author? }] : la 1re est l'étape du pot (affichée dès le départ),
- *            les suivantes fleurissent le long de la tige. side : 'left' | 'right' (sinon alternance)
- *   intro    espace avant le haut de la tige ('32vh')
- */
+// La tige sort du pot, part en arc vers la droite (tige-debut) puis descend la page en enchaînant des bouts de tige
+// (tige-a : bouton à gauche, rose à droite ; tige-b : l'inverse). À chaque étape une rose s'ouvre du côté de sa carte
+// et la bannière se déroule ; quand tu remontes, tout se replie.
+// events[0] c'est le pot, affiché direct. intro = l'espace avant le haut de la tige.
 
 // Coordonnées dans les dessins d'origine (calques de 2160 × 3840 px) : toutes les mesures ci-dessous en dépendent.
 const ART = {
@@ -106,6 +99,7 @@ export default function BloomTimeline({ events: all = [], intro = '32vh' }) {
     const cotes = cleCotes.split(',');
     const maj = () => {
       const el = wrap.current;
+      if (!el || !introRef.current) return; // page quittée (navigation) : rien à recalculer
       const args = [el.clientWidth, introRef.current.offsetHeight, events.length, cotes];
       // place entre le bas de la frise et le bas de la page (sans jamais allonger la page)
       const finPage = document.documentElement.scrollHeight;

@@ -10,11 +10,8 @@ function rng(seed) {
   return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
 }
 
-/**
- * Contour tremblé, en coordonnées 0–1 (objectBoundingBox).
- * Calculé pour une largeur de référence de 1000 px et le ratio donné,
- * pour que le tremblement ait la même amplitude en largeur et en hauteur.
- */
+// Contour tremblé en coordonnées 0–1 (objectBoundingBox), calculé pour 1000 px de large et le ratio donné :
+// comme ça le tremblement a la même amplitude en largeur et en hauteur.
 function buildPath({ ratio, wobble, radius, seed, cut, cutBottomRight }) {
   const W = 1000;
   const H = W / ratio;
@@ -89,30 +86,9 @@ function buildPath({ ratio, wobble, radius, seed, cut, cutBottomRight }) {
   return d.join(' ') + 'Z';
 }
 
-/**
- * Cadre « tracé à la main » : un trait noir tremblé qui devient le contour de l'image ou de la vidéo.
- * Fixe (aucune animation).
- *
- * Props
- *   src        image ou vidéo
- *   type       'video' (par défaut) | 'image'
- *   ratio      largeur / hauteur (16 / 9 par défaut)
- *   color      couleur du trait (#141012)
- *   thickness  épaisseur du trait en px (3.5)
- *   wobble     amplitude du tremblement en px, pour 1000 px de large (7)
- *   radius     arrondi des coins en px, pour 1000 px de large (28)
- *   seed       change la forme du tracé (1)
- *   cut        coin haut gauche coupé en diagonale : [largeur, hauteur] en px pour 1000 px de large (aucun par défaut)
- *   cutBottomRight  coin bas droit coupé en diagonale, même format (aucun par défaut)
- *   maskSrc   (optionnel) image de la forme (PNG, opaque = visible) : remplace le tracé tremblé, sans trait.
- *             Donner aussi `ratio` = largeur / hauteur de l'image.
- *   anchor    (optionnel) [x, y] en fractions du cadre : centre de la flèche (enfant NextArrow).
- *             Par défaut : le milieu du coin bas droit coupé.
- *   alt        texte alternatif (image) ou aria-label (vidéo)
- *   pixelated  garde les pixels nets (true)
- *   children   contenu posé sur le cadre (ex. <NextArrow />, accrochée au milieu de la diagonale du bas)
- *   ...rest    transmis à la balise <video> ou <img> (poster, onClick…)
- */
+// wobble, radius et cut sont en px pour 1000 px de large.
+// maskSrc : une image PNG de la forme remplace le tracé (donne aussi son ratio).
+// anchor : [x, y] en fractions du cadre pour le centre de la flèche (par défaut le milieu du coin bas droit coupé).
 export default function HandDrawnFrame({
   src,
   type = 'video',

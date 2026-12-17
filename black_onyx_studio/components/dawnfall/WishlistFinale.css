@@ -1,0 +1,55 @@
+/* Dernière section de la page jeu (juste avant l'arche du footer) : zoom automatique à l'arrivée + boutons */
+.bo-wish { position: relative; height: 100vh; background: #07060b; color: #f3e3cc; }
+.bo-wish__stage { position: relative; height: 100%; overflow: hidden; }
+
+/* fond : un petit morceau de la forêt qui grossit jusqu'au plein écran et reste affiché */
+.bo-wish__window { position: absolute; inset: 0; overflow: hidden; will-change: clip-path, opacity; }
+.bo-wish__bg { position: absolute; inset: 0; will-change: transform, filter; transform-origin: 50% 50%; }
+.bo-wish__bg img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 60%;
+  image-rendering: pixelated;
+}
+/* pluie légère en CSS */
+.bo-wish__rain {
+  position: absolute; inset: -20% 0 0; opacity: .35; pointer-events: none;
+  background-image:
+    repeating-linear-gradient(105deg, transparent 0 38px, rgba(200, 220, 255, .35) 38px 39px, transparent 39px 97px),
+    repeating-linear-gradient(105deg, transparent 0 61px, rgba(200, 220, 255, .22) 61px 62px, transparent 62px 143px);
+  background-size: 100% 220px, 100% 330px;
+  -webkit-mask-image: repeating-linear-gradient(180deg, #000 0 26px, transparent 26px 70px);
+          mask-image: repeating-linear-gradient(180deg, #000 0 26px, transparent 26px 70px);
+  animation: bo-wish-rain .55s linear infinite;
+}
+@keyframes bo-wish-rain { to { transform: translate(-30px, 20%); } }
+
+/* grand titre posé sur la carte au départ */
+.bo-wish__veil {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 55% at 50% 50%, rgba(7, 6, 11, .7), rgba(7, 6, 11, .25) 80%),
+    linear-gradient(to bottom, rgba(7, 6, 11, .3), transparent 30%, transparent 70%, rgba(7, 6, 11, .75));
+}
+
+.bo-wish__content {
+  position: absolute; inset: 0; z-index: 2;
+  display: grid; place-content: center; justify-items: center; gap: 30px;
+  /* emblème + cadre collés */
+  padding: 0 6vw; text-align: center;
+}
+/* titre + balance remontés, les boutons restent où ils sont */
+.bo-wish__content > .df-embleme, .bo-wish__heading { translate: 0 clamp(-64px, -7vh, -32px); }
+.bo-wish__heading { margin: 0; filter: drop-shadow(0 6px 20px rgba(0, 0, 0, .6)); } /* cadre parchemin : .df-cadre-titre (dawnfall-page.css) */
+.bo-wish__heading span { margin-left: .25em; color: #aa1c3d; } /* DAWNFALL en rouge du site sur le parchemin */
+.bo-wish__links { display: grid; justify-items: center; gap: 40px; }
+.bo-wish__secondary { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; }
+/* boutons contour : petit fond sombre pour rester lisibles sur la forêt */
+.bo-wish__secondary .bouton { background: rgba(12, 9, 16, .5); }
+.bo-wish__secondary .bouton:hover { background: rgba(211, 160, 104, .15); }
+
+@media (max-width: 760px) {
+  .bo-wish__bg img { object-position: 40% 60%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bo-wish__rain { animation: none; }
+}

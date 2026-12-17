@@ -2,6 +2,8 @@
 
 import { useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { useI18n } from '@/lib/useI18n';
+import { lien as lienLangue, sansLangue } from '@/lib/i18n';
 import { usePathname } from 'next/navigation';
 import '@fontsource/pixelify-sans/600.css';
 import './header.css';
@@ -14,11 +16,10 @@ const ICON = '/logo/icon.webp';
 const MENU_MAX_PX = 18;
 const MENU_MIN_PX = 13;
 
-const DEFAULT_LINKS = [
-  { label: 'accueil', href: '/' },
-  { label: 'notre studio', href: '/studio' },
-  { label: 'jeux', href: '/jeux' },
-];
+// Pages du menu (libellés : entete.liens des dictionnaires)
+const PAGES = [['accueil', '/'], ['studio', '/studio'], ['jeux', '/jeux']];
+// Bouton de langue : libellé écrit dans la langue proposée (pas traduit)
+const AUTRE_LANGUE = { fr: { code: 'en', aria: 'Read this page in English' }, en: { code: 'fr', aria: 'Lire cette page en français' } };
 
 // Pulsation au clic (même effet que les boutons de la page, aux couleurs du header)
 function pulse(e) {
@@ -40,19 +41,20 @@ function PixelCursor() {
   );
 }
 
-/**
- * Header « cadre RPG + curseur pixel »
- * Props : links [{ label, href }], activeHref (par défaut : la page courante), logoSrc, iconSrc, frameColor
- */
 export default function RpgCursorHeader({
-  links = DEFAULT_LINKS,
+  links: liensFournis = null,
   activeHref = undefined,
   logoSrc = LOGO_WHITE,
   iconSrc = ICON,
   frameColor = '#D3A068',
 }) {
   const pathname = usePathname();
-  const currentIndex = links.findIndex((l) => l.href === (activeHref ?? pathname));
+  const { t, langue, lien } = useI18n();
+  const links = liensFournis ?? PAGES.map(([cle, chemin]) => ({ label: t.entete.liens[cle], href: lien(chemin) }));
+  const autre = AUTRE_LANGUE[langue];
+  const page = sansLangue(activeHref ?? pathname ?? '/');
+  const hrefAutre = lienLangue(page, autre.code); // même page dans l'autre langue
+  const currentIndex = links.findIndex((l) => sansLangue(l.href) === page);
   const activeIndex = Math.max(0, currentIndex); // le curseur reste sur le 1er lien si aucune page ne correspond
   const [hovered, setHovered] = useState(null);
   const [open, setOpen] = useState(false);
@@ -132,7 +134,7 @@ export default function RpgCursorHeader({
       <div className="entete__cadre coins-pixel">
         <div className="entete__filet coins-pixel">
           <header ref={panelRef} className="entete__panneau coins-pixel">
-            <Link href="/" className="entete__marque" aria-label="Black Onyx Studio — accueil">
+            <Link href={lien('/')} className="entete__marque" aria-label={t.commun.accueilAria}>
               <img src={logoSrc} alt="Black Onyx Studio" />
             </Link>
 
@@ -147,32 +149,25 @@ export default function RpgCursorHeader({
               onAnimationEnd={endPulse}
             >
               <PixelCursor />
-              <span className="entete__libelle">{open ? 'Fermer' : 'Menu'}</span>
+              <span className="entete__libelle">{open ? t.entete.fermer : t.entete.menu}</span>
             </button>
 
-            {/* Langue : la version anglaise n'existe pas encore, le bouton est en place pour la future traduction */}
-            <button
-              ref={langueRef}
-              type="button"
-              className="entete__langue"
-              aria-disabled="true"
-              title="English version coming soon"
-              aria-label="Langue : français (version anglaise bientôt disponible)"
-            >
-              <span className="est-active">FR</span>
+            {/* Langue : la même page dans l'autre langue (français sans préfixe, anglais sous /en) */}
+            <Link ref={langueRef} href={hrefAutre} className="entete__langue" hrefLang={autre.code} aria-label={autre.aria} title={autre.aria}>
+              <span className={langue === 'fr' ? 'est-active' : undefined}>FR</span>
               <span aria-hidden="true">/</span>
-              <span>EN</span>
-            </button>
+              <span className={langue === 'en' ? 'est-active' : undefined}>EN</span>
+            </Link>
 
             <nav
               id="entete__nav"
               className={`entete__nav ${open ? 'est-ouvert' : ''}`}
-              aria-label="Navigation principale"
+              aria-label={t.entete.navAria}
               style={fit.compact ? undefined : { fontSize: fit.size }}
               onMouseLeave={() => setHovered(null)}
             >
               {links.map((l, i) => (
-                <a
+                <Link
                   key={l.href}
                   href={l.href}
                   className={`entete__lien ${i === selected ? 'est-selectionne' : ''}`}
@@ -185,7 +180,7 @@ export default function RpgCursorHeader({
                 >
                   <span className="entete__place-curseur">{i === selected && <PixelCursor />}</span>
                   <span className="entete__libelle">{l.label}</span>
-                </a>
+                </Link>
               ))}
             </nav>
           </header>

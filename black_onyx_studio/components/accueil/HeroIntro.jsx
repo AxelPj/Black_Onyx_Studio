@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef } from 'react';
 import { jouerSon } from '../commun/son';
 import { useIntroTimeline } from './useIntroTimeline';
 import HeroBackground from './HeroBackground';
+import { useI18n } from '@/lib/useI18n';
 
 const gifTitre = '/intro/intro-titre.gif';
 const finalFrame = '/intro/intro-final.webp';
@@ -15,17 +16,11 @@ const croissance = '/accueil/ronces-hero-croissance.png';
 const sonLogo = '/audio/intro-logo.m4a';
 const EVENEMENTS = ['pointerdown', 'keydown', 'touchstart'];
 
-/**
- * Section 1 — Intro.
- * Page noire : le titre « Black Onyx Studio » apparaît, puis l'orangé monte de bas en haut pendant que
- * le titre se vide. Une fois la page pleine, le fond (dégradé + ronces qui poussent) apparaît en même temps que les boutons (HeroBackground).
- * Les boutons apparaissent à la fin.
- * Le GIF est joué dans un <canvas> sur la même horloge que le remplissage (voir useIntroTimeline).
- */
-export default function HeroIntro({
-  primary = { label: 'Découvrir DawnFall', href: '#dawnfall' },
-  secondary = { label: 'Le studio', href: '#studio' },
-}) {
+// Le GIF du titre est joué dans un <canvas>, sur la même horloge que le remplissage (voir useIntroTimeline).
+export default function HeroIntro() {
+  const { t } = useI18n();
+  const primary = { label: t.accueil.decouvrirDawnfall, href: '#dawnfall' };
+  const secondary = { label: t.accueil.leStudio, href: '#studio' };
   const rootRef = useRef(null);
   const gifBoxRef = useRef(null);
   const canvasRef = useRef(null);
@@ -60,7 +55,7 @@ export default function HeroIntro({
 
       {/* La ronce vers la section Studio est la découpe du haut de cette section (StudioSection.jsx) */}
 
-      <section className="intro__contenu" aria-label="Introduction">
+      <section className="intro__contenu" aria-label={t.accueil.introAria}>
         <div ref={gifBoxRef} className="intro__titre-anime">
           {staticFinal ? (
             <img className="pixel-net" src={finalFrame} alt="Black Onyx Studio" />
@@ -69,7 +64,7 @@ export default function HeroIntro({
               ref={canvasRef}
               className="pixel-net"
               role="img"
-              aria-label="Black Onyx Studio : le titre se vide et la page se remplit d’orangé"
+              aria-label={t.accueil.titreAnimeAria}
             />
           )}
           {/* Effet de lumière sur le titre (bandes crème / lavande), avec le fond et les boutons */}

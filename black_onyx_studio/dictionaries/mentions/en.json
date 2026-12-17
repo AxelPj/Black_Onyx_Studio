@@ -1,0 +1,109 @@
+{
+ "titre": "Legal notice",
+ "maj": "Last updated: December 17, 2026",
+ "sommaireAria": "Contents",
+ "sommaire": {
+  "editeur": "Publisher",
+  "hebergeur": "Hosting",
+  "propriete": "Intellectual property",
+  "confidentialite": "Personal data",
+  "cookies": "Cookies"
+ },
+ "sections": [
+  {
+   "id": "editeur",
+   "titre": "1. Website publisher",
+   "blocs": [
+    "The website **blackonyxstudio.com** (the “Site”) is published by **Black Onyx Studio**, an independent video game creation and development studio.",
+    {
+     "liste": [
+      "Legal form: [[SAS / SARL / association / sole proprietorship…]] with a share capital of [[… €]]",
+      "Registered office: [[full address]]",
+      "Registration: [[RCS city + number / SIREN]]",
+      "EU VAT number: [[FR…]] (if applicable)",
+      "Phone: [[number]]",
+      "Email: {email}",
+      "Publication director: [[first and last name]], as [[position]]"
+     ]
+    },
+    "Site design and development: [Ourobos](https://ourobos.fr)."
+   ]
+  },
+  {
+   "id": "hebergeur",
+   "titre": "2. Hosting",
+   "blocs": [
+    {
+     "liste": [
+      "Name: Cloudflare, Inc.",
+      "Address: 101 Townsend Street, San Francisco, CA 94107, United States",
+      "Phone: +1 (650) 319-8930",
+      "Website: [www.cloudflare.com](https://www.cloudflare.com/)"
+     ]
+    },
+    "Publishing, technical administration and maintenance of the Site are handled by [Ourobos](https://ourobos.fr), [[legal form, registered office, SIREN]]."
+   ]
+  },
+  {
+   "id": "propriete",
+   "titre": "3. Intellectual property",
+   "blocs": [
+    "The Site and all of its content are protected by the French Intellectual Property Code and by international copyright treaties. This includes in particular:",
+    {
+     "liste": [
+      "illustrations, characters, backgrounds, maps, pixel art, animations and logos;",
+      "videos, music, sounds and game footage;",
+      "texts, the game world, character names and the layout of the Site."
+     ]
+    },
+    "All illustrations shown on the Site are **original works created by artists**, on behalf of Black Onyx Studio or assigned to it. **They are not royalty-free.** This content is the exclusive property of Black Onyx Studio or of its respective authors, and all rights of reproduction and public display are reserved. The names “Black Onyx Studio” and “DawnFall”, as well as their logos, are the property of Black Onyx Studio.",
+    "Unless Black Onyx Studio has given prior written permission, you may not reproduce, display, modify, adapt, translate, distribute, sell or otherwise exploit the content of the Site, in whole or in part, in any medium. This includes in particular:",
+    {
+     "liste": [
+      "reusing the illustrations on another website, a social network, a product or in print;",
+      "any commercial use (sale, prints, merchandise, NFTs, advertising…);",
+      "modifying, cropping or retouching the works, or removing a signature or an author credit;",
+      "using the content to train, feed or test an artificial intelligence system."
+     ]
+    },
+    "These restrictions apply subject to the exceptions provided for in Article L. 122-5 of the French Intellectual Property Code (for example strictly private copying or short quotations, crediting the author and the source). Any unauthorized use constitutes copyright infringement, punishable in particular under Articles L. 335-2 et seq. of the French Intellectual Property Code.",
+    "**Text and data mining.** In accordance with Article L. 122-5-3 of the French Intellectual Property Code, Black Onyx Studio expressly opts out of any text and data mining and automated scraping of the Site and its content, including for the purpose of training artificial intelligence models. This opt-out is also expressed in a machine-readable format (`tdm-reservation` tag and `/.well-known/tdmrep.json` file).",
+    "For any permission request (press, partnership, content creation), write to us at {email}."
+   ]
+  },
+  {
+   "id": "confidentialite",
+   "titre": "4. Personal data",
+   "blocs": [
+    "The Site has no user accounts, no forms, no audience measurement tools and no advertising. Black Onyx Studio therefore does not collect any personal data when you simply browse the Site.",
+    "**If you email us**, Black Onyx Studio, as data controller, uses your address and the content of your message only to reply to you (legal basis: legitimate interest in handling the requests we receive, Article 6(1)(f) GDPR). These exchanges are kept for as long as needed to handle your request, and for no more than 3 years after our last exchange. They are never sold or passed on to third parties.",
+    "**Hosting.** As with any website, our host Cloudflare processes technical connection data (IP address, date and time, requested page, browser) to deliver the pages, keep the Site secure and protect it against attacks. Cloudflare is based in the United States and participates in the EU–U.S. Data Privacy Framework; this data is processed in accordance with its [privacy policy](https://www.cloudflare.com/privacypolicy/).",
+    "**Your rights.** Under the General Data Protection Regulation (GDPR) and the amended French Data Protection Act of January 6, 1978 (“Informatique et Libertés”), you have the right to access, rectify, erase, restrict, object to the processing of, and port your data. To exercise these rights, write to {email}. If, after contacting us, you believe your rights have not been respected, you may lodge a complaint with the CNIL, the French data protection authority ([www.cnil.fr](https://www.cnil.fr/en))."
+   ]
+  },
+  {
+   "id": "cookies",
+   "titre": "5. Cookies",
+   "blocs": [
+    "**The Site does not use any cookies** or any other trackers (audience measurement, advertising, social networks). Nothing is stored on or read from your device. Fonts and videos are served by the Site itself, with no third-party service. That is why no consent banner is displayed.",
+    "The only possible exception: if our host Cloudflare detects suspicious traffic, it may set a technical security cookie (for example for an “are you human?” check). This cookie is strictly necessary to protect the Site, is not used for any tracking and does not require your consent.",
+    "Links to our social networks, Discord, Steam or Kickstarter take you to third-party websites, which have their own cookie and personal data policies. Black Onyx Studio is not responsible for the content of those websites."
+   ]
+  },
+  {
+   "id": "responsabilite",
+   "titre": "6. Liability",
+   "blocs": [
+    "Black Onyx Studio strives to provide accurate and up-to-date information, especially about its games in development. This information (content, platforms, release dates) is given for guidance only and may change. Black Onyx Studio cannot be held liable for any interruption of the Site, lack of access or error it may contain."
+   ]
+  },
+  {
+   "id": "droit",
+   "titre": "7. Governing law",
+   "blocs": [
+    "This legal notice is governed by French law. In the event of a dispute, and failing an amicable agreement, the French courts shall have jurisdiction, subject to mandatory consumer protection rules.",
+    "This English version is provided for convenience. In case of any discrepancy, the French version prevails."
+   ]
+  }
+ ]
+}

@@ -3,12 +3,8 @@
 import { useRef } from 'react';
 import { useReducedMotion, useScroll, useTransform } from 'motion/react';
 
-/**
- * Parallaxe : une image plus haute que son cadre glisse verticalement selon le défilement.
- * amplitude 0.25 = l'image glisse d'au plus 25 % de la hauteur du cadre (sa marge en CSS : top -25 %, height 150 %).
- * Rien si l'utilisateur réduit les animations.
- * Renvoie [ref à poser sur le cadre, y à poser en style sur l'image (motion.img / motion.div)].
- */
+// amplitude 0.25 = l'image glisse d'au plus 25 % de la hauteur du cadre, donc en CSS il lui faut top: -25 % et height: 150 %.
+// Renvoie [ref pour le cadre, y à mettre en style sur l'image (motion.img / motion.div)].
 export default function useParallax(amplitude = 0.25) {
   const ref = useRef(null);
   const reduit = useReducedMotion();

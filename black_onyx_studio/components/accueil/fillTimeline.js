@@ -27,7 +27,6 @@ const RAW_FILL_KEYS = [
   [2240, 0.992, 0, 0],
 ];
 
-
 export const FILL_SLOWDOWN = 110 / 80;
 
 const FILL_START_MS = RAW_FILL_KEYS[0][0];
@@ -70,12 +69,8 @@ export const GIF_HEIGHT = 148;
 
 const MARGIN = 80; // place au-dessus du niveau pour la pente et l'ondulation
 
-/**
- * Calcule la surface du liquide pour une image donnée.
- * Retourne le clip-path en escalier, en coordonnées de la section entière
- * (le calque de remplissage couvre toute la section).
- * Le remplissage monte de bas en haut.
- */
+// Renvoie le clip-path en escalier de la surface du liquide, en coordonnées de toute la section
+// (le calque de remplissage la couvre entièrement).
 export function computeSurface({ index, level, slope, amp, pageWidth, pageHeight, gifWidth }) {
   const W = pageWidth;
   const P = Math.max(2, gifWidth / GIF_WIDTH); // 1 pixel du GIF à l'écran

@@ -22,10 +22,8 @@ function lirePixels(img) {
   return ctx.getImageData(0, 0, c.width, c.height);
 }
 
-/**
- * Prépare la pousse : range les pixels visibles des ronces par étape d'apparition (0–255, lue dans la carte).
- * debut[v] = premier pixel de l'étape v dans `ordre`.
- */
+// Range les pixels visibles des ronces selon l'étape où ils apparaissent (0–255, lue dans la carte de pousse).
+// debut[v] = le premier pixel de l'étape v dans ordre.
 function preparer(src, carte) {
   const n = src.width * src.height;
   const a = src.data;
@@ -39,19 +37,8 @@ function preparer(src, carte) {
   return { src, debut, ordre };
 }
 
-/**
- * Fond du hero Black Onyx : dégradé solaire et ronces.
- *
- * Props
- *   play        false → orangé uni (#d3a068, la couleur de fin du remplissage)
- *               true  → le dégradé apparaît en fondu et les ronces poussent, chacune depuis sa racine
- *   done        true  → fond affiché directement, sans animation (ex. animations réduites)
- *   ronces      src de l'image des ronces (fond transparent)
- *   croissance  src de la carte de pousse (niveaux de gris, même taille : sombre = pousse tôt, clair = tard).
- *               Sans elle, les ronces apparaissent en fondu simple.
- *
- * À placer en premier enfant d'un conteneur en position: relative (le hero).
- */
+// croissance : carte de pousse en niveaux de gris, même taille que les ronces (sombre = pousse tôt, clair = tard).
+// Sans elle les ronces arrivent juste en fondu. À mettre en premier enfant du hero (position: relative).
 export default function HeroBackground({ play = false, done = false, ronces, croissance }) {
   const canvasRef = useRef(null);
   const [donnees, setDonnees] = useState(null);

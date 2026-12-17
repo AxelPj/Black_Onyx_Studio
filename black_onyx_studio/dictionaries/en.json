@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "titre": "Black Onyx Studio",
+    "description": "Black Onyx Studio, an independent video game studio founded in France, is developing DawnFall, a dark fantasy JRPG.",
+    "studio": "Our Story",
+    "jeux": "DawnFall",
+    "mentions": "Legal Notices",
+    "mentionsDescription": "Legal notices, intellectual property, personal data, and cookies for the Black Onyx Studio website."
+  },
+  "commun": {
+    "accueilAria": "Black Onyx Studio — Home",
+    "remonter": "Back to top",
+    "chargement": "Loading…",
+    "videoSuivante": "Next video"
+  },
+  "entete": {
+    "liens": {
+      "accueil": "home",
+      "studio": "our studio",
+      "jeux": "games"
+    },
+    "navAria": "Main Navigation",
+    "menu": "Menu",
+    "fermer": "Close"
+  },
+  "pied": {
+    "liens": {
+      "accueil": "Home",
+      "jeux": "Games",
+      "studio": "Our Studio"
+    },
+    "navAria": "Footer",
+    "reseauxAria": "Social Media",
+    "droits": "Black Onyx Studio. All rights reserved.",
+    "legalAria": "Legal Information",
+    "mentions": "Legal Disclaimers",
+    "credit": "Site powered by"
+  },
+  "accueil": {
+    "introAria": "Introduction",
+    "titreAnimeAria": "Black Onyx Studio: the title fades out and the page fills with orange",
+    "decouvrirDawnfall": "Discover DawnFall",
+    "leStudio": "The Studio",
+    "studioTitre": [
+      "The",
+      "Studio"
+    ],
+    "studioTexte": "Black Onyx is an international independent studio founded in France, bringing together both seasoned, passionate professionals and newcomers to put our talents and artistic vision to work in creating raw, human storytelling that invites players to reflect on their own place in the world.",
+    "photoAlt": "The Black Onyx Studio team",
+    "photoAVenir": "Studio photo coming soon",
+    "decouvrirStudio": "Discover the studio",
+    "reseauxTitre": "Follow us on social media",
+    "dawnfallPitch": "A dark JRPG where divine madness clashes with human resilience. Journey through a world in decline and fight for something much greater.",
+    "ecouterProxima": "Listen to Proxima",
+    "videos": [
+      "DawnFall clip: the hero facing a crowned giant in a rainy forest",
+      "DawnFall: A female warrior enters the scene facing the hero on a mountain path",
+      "DawnFall: A battle between two characters on a mountain path",
+      "DawnFall: The hero, hands on hips, stands on a path facing a valley and mountains",
+      "DawnFall: the main menu, a field of tulips and a windmill under a blue sky"
+    ]
+  },
+  "communaute": {
+    "titre": "Follow the adventure with us",
+    "texte": "Join the community to interact with the team and stay up to date on our projects.",
+    "discord": "Join Discord",
+    "artisteTitre": "Are you an artist?",
+    "artisteTexte": "Do you specialize in creating monsters or fantasy worlds?\nAre you skilled in semi-realism, manga style, or the grimdark genre?\nContact us"
+  },
+  "studio": {
+    "titre": [
+      "Our",
+      "story"
+    ],
+    "etapes": [
+      {
+        "date": "DECEMBER 2025",
+        "title": "INITIAL IDEAS AND GAME PROTOTYPE",
+        "text": "To bring my 15 years of experience as a game master in Pathfinder and Dungeons & Dragons role-playing games—along with my passion for player enjoyment, storytelling, and the fantasy genre—to life in a studio and a video game.",
+        "author": "Quentin Dominois, studio founder"
+      },
+      {
+        "date": "FEBRUARY 2026",
+        "title": "FIRST TEAM MEMBER",
+        "text": "Klaran"
+      },
+      {
+        "date": "MID-FEBRUARY 2026",
+        "title": "THE TEAM GROWS",
+        "text": "For the first time, the team consists of an artist, a developer, a writer, a community manager, and a musician."
+      },
+      {
+        "date": "MARCH 2026",
+        "title": "STUDIO BECOMES A PROFESSIONAL ENTERPRISE",
+        "text": "The team now has more than 10 members."
+      },
+      {
+        "date": "APRIL 2026",
+        "title": "FIRST ARTWORKS AND IN-GAME VISUALS"
+      },
+      {
+        "date": "MAY 2026",
+        "title": "OVER 20 TEAM MEMBERS",
+        "text": "Music and first investors."
+      },
+      {
+        "date": "JUNE 2026",
+        "title": "SOCIAL MEDIA RECOGNITION",
+        "text": "Interest in the game, pitch deck, and new investors."
+      },
+      {
+        "date": "AUGUST 2026",
+        "title": "GRAPHIC REDESIGN OF CERTAIN ELEMENTS",
+        "text": "Completed writing the prologue, post-prologue, and Act 1."
+      },
+      {
+        "date": "SEPTEMBER 2026",
+        "title": "TRUST AND BANK LOANS",
+        "text": "Overall improvement in the studio’s quality."
+      },
+      {
+        "date": "NOVEMBER 2026",
+        "title": "OVER 40 TEAM MEMBERS",
+        "text": "Preparation of the demo, Kickstarter, and Steam page."
+      }
+    ]
+  },
+  "jeux": {
+    "michaelAlt": "Michael, the hero of DawnFall",
+    "histoireTitre": "Story",
+    "histoireTexte": [
+      "Face a world abandoned by the gods in this story-driven dark fantasy RPG. Explore lands forgotten by prayer, battle grotesque horrors, and forge bonds with companions who share your desperate struggle.",
+      "As nations sink into war and famine, humanity’s prayers to the Primordial Gods go unanswered.",
+      "Furthermore, the Heralds of the Primordials have renounced the ideals they once embodied, rallying the masses and leading humanity toward a grim fate.",
+      "When the unthinkable befalls the once-idyllic village of our hero, Michael, he, too, must throw himself into the fray. Caught between the atrocities committed by men and the machinations of the Heralds, this humble florist finds himself drawn into a struggle for the very meaning of human existence.",
+      "Can salvation still blossom amid the flowers and thorns?"
+    ],
+    "infos": {
+      "genre": "Genre",
+      "plateforme": "Platform",
+      "sortie": "Release"
+    },
+    "personnagesTitre": "Characters",
+    "carrousel": "carousel",
+    "precedent": "Previous Character",
+    "suivant": "Next Character",
+    "soutiens": [
+      "BACKERS",
+      "DAWNFALL"
+    ],
+    "liensAria": "DawnFall Links",
+    "kickstarter": "Support on Kickstarter",
+    "wishlist": "Steam Wishlist",
+    "pageSteam": "Steam Page"
+  },
+  "erreur": {
+    "titre": "Where are you trying to go, you little rascal?",
+    "texte": "This page doesn't exist (or no longer exists). Come on, let's get you back on the right track.",
+    "retour": "Back to Home"
+  }
+}

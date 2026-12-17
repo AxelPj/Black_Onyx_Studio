@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
 import './GameHero.css';
+import { useI18n } from '@/lib/useI18n';
 
 // Plans du hero (public/dawnfall/hero) et logo du site
 const HERO = '/dawnfall/hero';
@@ -12,7 +13,7 @@ const logo = '/dawnfall/dawnfall-logo.webp';
 // Lissage du suivi de la souris (équivalent de l'ancien rattrapage de 6 % par image)
 const RESSORT = { stiffness: 50, damping: 20 };
 
-/** Un plan qui suit la souris selon sa profondeur (d) : jusqu'à 25 px × d en x, 15 px × d en y. */
+// Un plan qui suit la souris selon sa profondeur d : jusqu'à 25 px × d en x et 15 px × d en y.
 function Plan({ d, sx, sy, as = 'div', ...props }) {
   const x = useTransform(sx, (v) => -v * d * 50);
   const y = useTransform(sy, (v) => -v * d * 30);
@@ -20,13 +21,10 @@ function Plan({ d, sx, sy, as = 'div', ...props }) {
   return <Balise style={{ x, y }} {...props} />;
 }
 
-/**
- * Hero banner de la page du jeu DawnFall.
- * Du fond vers l'avant : bannière floue (zoom lent) → Michael net → logo DawnFall au centre (flotte) →
- * tulipes et ronces nettes → pétales qui dérivent, par-dessus le header. Chaque plan bouge avec la souris selon sa profondeur.
- * Parallaxe avec motion (comme useParallax) : recalculée seulement quand la souris bouge, rien si animations réduites.
- */
+// Plans du fond vers l'avant : bannière floue → Michael → logo → tulipes et ronces → pétales (par-dessus le header).
+// Recalculé seulement quand la souris bouge, rien si les animations sont réduites.
 export default function GameHero() {
+  const { t } = useI18n();
   const reduit = useReducedMotion();
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -47,7 +45,7 @@ export default function GameHero() {
       <Plan {...plan} d={0.15} className="bo-game-hero__bgwrap"><div className="bo-game-hero__bg" /></Plan>
       <div className="bo-game-hero__vignette" />
       <Plan {...plan} d={0.3} className="bo-game-hero__michael">
-        <img src={`${HERO}/michael.webp`} alt="Michael, le héros de DawnFall" />
+        <img src={`${HERO}/michael.webp`} alt={t.jeux.michaelAlt} />
       </Plan>
       <Plan {...plan} d={0.45} className="bo-game-hero__logo-wrap">
         <img className="bo-game-hero__logo" src={logo} alt="DawnFall — Flowers & Thorns" />

@@ -1,7 +1,10 @@
-import { ICONES_RESEAUX, RESEAUX } from '../commun/reseaux';
+'use client';
 
-/** « Suivez-nous sur les réseaux » : titre + les réseaux du footer, en bas de la section Studio (accueil). */
-export default function BandeReseaux({ titre = 'Suivez-nous sur les réseaux' }) {
+import { ICONES_RESEAUX, RESEAUX } from '../commun/reseaux';
+import { useI18n } from '@/lib/useI18n';
+
+export default function BandeReseaux() {
+  const titre = useI18n().t.accueil.reseauxTitre;
   return (
     <div className="studio__reseaux">
       <h3 className="studio__reseaux-titre apparition">{titre}</h3>

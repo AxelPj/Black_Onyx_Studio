@@ -3,12 +3,8 @@
 import { useEffect } from 'react';
 import './Apparitions.css';
 
-/**
- * Apparition au défilement : les éléments `.apparition` de la page sont masqués,
- * puis apparaissent en fondu (et glissent un peu) quand ils entrent à l'écran.
- * Délai optionnel par élément : style={{ '--delai': '150ms' }}.
- * Sans JavaScript ou avec « réduire les animations », tout reste visible (voir Apparitions.css).
- */
+// Les .apparition sont cachés puis arrivent en fondu quand ils entrent à l'écran. Délai : style={{ '--delai': '150ms' }}.
+// Sans JavaScript ou avec « réduire les animations », tout reste visible (voir Apparitions.css).
 export default function Apparitions() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

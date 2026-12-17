@@ -1,14 +1,5 @@
-/**
- * Texte qui apparaît ligne par ligne au défilement (avec Apparitions.jsx).
- * Chaque mot est dans un <span class="mot"> ; Apparitions calcule sa ligne (selon la largeur de l'écran)
- * et chaque ligne part un peu après la précédente.
- *
- * Props
- *   as        balise (par défaut 'p')
- *   delai     délai avant la première ligne, ex. '150ms'
- *   children  le texte (une chaîne) ; une adresse e-mail devient un lien « mailto: » (ouvre l'envoi d'un mail),
- *             « \n » force un retour à la ligne
- */
+// Chaque mot est dans un <span class="mot"> : Apparitions calcule sur quelle ligne il tombe (ça dépend de la largeur
+// de l'écran) et chaque ligne arrive un peu après la précédente. Un e-mail dans le texte devient un lien, « \n » force un retour à la ligne.
 const EMAIL = /^([^\s@]+@[^\s@]+\.[a-z]{2,})([.,;:!?)]*)$/i;
 
 export default function TexteEnLignes({ as: Balise = 'p', className = '', delai, children }) {

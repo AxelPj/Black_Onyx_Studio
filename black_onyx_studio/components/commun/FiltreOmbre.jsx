@@ -1,10 +1,5 @@
-/**
- * Effet « ombragé » du site : sépia monochrome, repris de la diapo « Appendix ».
- * Chaque pixel garde sa luminosité et prend la teinte d'un dégradé linéaire
- * brun très foncé (#2b180a) → beige parchemin (#dbc0a6), mesuré sur la diapo.
- * À utiliser avec la classe .effet-ombre (app/globals.css) : filter: url(#filtre-ombre).
- * Le SVG est posé une seule fois, dans app/layout.tsx.
- */
+// Effet « ombragé » (sépia de la diapo Appendix) : chaque pixel garde sa luminosité et prend la couleur
+// du dégradé #2b180a → #dbc0a6. S'utilise avec la classe .effet-ombre ; le SVG est posé une seule fois dans le layout.
 export default function FiltreOmbre() {
   return (
     <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">

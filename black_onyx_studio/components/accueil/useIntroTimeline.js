@@ -11,20 +11,12 @@ function prefersReducedMotion() {
   return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 }
 
-/**
- * Télécharge le GIF, le décode, puis le joue image par image dans le <canvas>.
- * Les images du GIF et le remplissage de la page avancent sur la MÊME horloge
- * (une seule boucle requestAnimationFrame) : ils ne peuvent pas se décaler,
- * même si le navigateur est lent ou si l'onglet passe en arrière-plan.
- *
- * prelude (optionnel) : { url, canvasRef, fillKeys, pret, vitesse } — GIF joué AVANT le titre, dans son propre
- * canvas, sur la même horloge. S'il a ses fillKeys, c'est lui qui pilote le remplissage (ex. la page
- * se remplit pendant que la potion se vide) ; sinon le remplissage suit le titre (FILL_KEYS).
- * Le titre démarre en même temps que le prélude ; le prélude reste sur sa dernière image (vide pour le gobelin : la lumière s'éteint).
- * La fin (boutons) arrive quand les deux sont finis.
- * pret = false : on attend (ex. le canvas n'est pas encore monté dans le header).
- * vitesse : 1 = vitesse du GIF, 1.25 = 25 % plus rapide (le remplissage suit).
- */
+// Le GIF et le remplissage orangé tournent sur la MÊME boucle requestAnimationFrame : ils ne peuvent pas se décaler,
+// même si le navigateur rame ou si l'onglet passe en arrière-plan (un <img> GIF a sa propre horloge et dérive).
+// prelude : un 2e GIF (la potion) joué en même temps que le titre, dans son canvas. S'il a ses fillKeys c'est lui qui
+// pilote le remplissage (la page se remplit pendant que la potion se vide), sinon c'est le titre (FILL_KEYS).
+// Il reste bloqué sur sa dernière image. Les boutons arrivent quand les deux sont finis.
+// pret = false : on attend (le canvas n'est pas encore monté). vitesse : 1.25 = 25 % plus rapide, le remplissage suit.
 export function useIntroTimeline(gifUrl, { rootRef, gifBoxRef, canvasRef, prelude = null, onStart = null }) {
   const [fill, setFill] = useState(EMPTY);
   const [done, setDone] = useState(false);
@@ -99,11 +91,7 @@ export function useIntroTimeline(gifUrl, { rootRef, gifBoxRef, canvasRef, prelud
 
   // Chargement + décodage, puis lecture
   useEffect(() => {
-    if (reduced) {
-      setFill(FULL);
-      setDone(true);
-      return undefined;
-    }
+    if (reduced) return undefined; // état final affiché directement (voir le return)
     if (preludeAttend) return undefined; // on attend que le prélude soit prêt
     let cancelled = false;
     const charger = (url) => fetch(url).then((r) => {
@@ -138,5 +126,5 @@ export function useIntroTimeline(gifUrl, { rootRef, gifBoxRef, canvasRef, prelud
   }, [gifUrl, reduced, canvasRef, play, preludeUrl, preludeCanvasRef, preludeFillKeys, preludeAttend]);
 
   // staticFinal : afficher l'image finale fixe (animations réduites ou GIF indisponible)
-  return { fill, done, staticFinal: reduced || failed, replay: play };
+  return { fill: reduced ? FULL : fill, done: reduced || done, staticFinal: reduced || failed, replay: play };
 }

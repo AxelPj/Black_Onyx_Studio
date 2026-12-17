@@ -1,8 +1,5 @@
-/**
- * Ronces dessinées en SVG : séparateurs entre les sections (voir SeparateurRonces.jsx).
- * Tirage pseudo-aléatoire à graine fixe : même dessin côté serveur et navigateur.
- * Toutes les mesures sont dans les unités du viewBox (≈ px à 1440 px de large).
- */
+// Ronces dessinées en SVG avec un tirage au hasard à graine fixe : le serveur et le navigateur dessinent
+// exactement la même ronce (sinon erreur d'hydratation). Les mesures sont en unités du viewBox (≈ px pour 1440 de large).
 
 // Générateur pseudo-aléatoire (mulberry32) : même graine = mêmes ronces.
 function aleatoire(graine) {
@@ -33,12 +30,8 @@ function epine(p, dir, side, w, rand) {
   return `M${pt(a)} Q${pt(c)} ${pt(tip)} L${pt(b)} Z`;
 }
 
-/**
- * Une branche : part de `depart` et suit `guide(x, t)` qui renvoie { y, pente }
- * (la ligne que la tige essaie de suivre). Elle s'en écarte en dérivant (biais), puis y revient.
- * Renvoie { chemins (tige + épines + brindilles), centre (points de la tige) }.
- *   effile  true = épaisse à la base, fine au bout ; false = épaisseur presque constante.
- */
+// Une branche essaie de suivre guide(x, t) → { y, pente } : elle s'en écarte en dérivant puis y revient.
+// effile : épaisse à la base et fine au bout (sinon épaisseur presque constante).
 function branche({ depart, longueur, guide, rand, largeur = 3.8, pas = 9, derive = 0.34, brindilles = true, effile = true, freqBrindilles = 0.16 }) {
   const points = [];
   let p = [...depart];
@@ -100,14 +93,8 @@ function branche({ depart, longueur, guide, rand, largeur = 3.8, pas = 9, derive
   return { chemins: [tige, ...epines, ...autres], centre: points.map(({ p: q }) => q) };
 }
 
-/**
- * Séparateur en ronces, dessiné pour un viewBox 1440 × hauteur, bord de la section en y = 0.
- * La couleur remplit tout ce qui est au-dessus de la ronce principale ; la ronce et ses épines
- * mordent dans la section voisine.
- *   ligne   points [x, y] de la ligne que suit la ronce (une ligne brisée = ronce en biais, avec un coude)
- *   graine  change-la pour tirer une autre forme
- * Renvoie { fond, chemins }.
- */
+// Le bord de la section est en y = 0 : la couleur remplit tout au-dessus de la ronce principale,
+// la ronce et ses épines mordent dans la section d'à côté.
 export function separateurRonces({ ligne, graine = 1, largeur = 5 }) {
   const rand = aleatoire(graine);
   const yLigne = (x) => {

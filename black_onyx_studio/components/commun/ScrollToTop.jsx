@@ -1,38 +1,25 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { useMotionValueEvent, useScroll } from 'motion/react';
+import { useI18n } from '@/lib/useI18n';
 import './ScrollToTop.css';
 
 // Flèche en ronces (détourée de « arrow up.jpg » : fond transparent, recadrée au plus près)
 const defaultArrow = '/commun/fleche-haut.webp';
 
-/**
- * Bouton « remonter en haut de la page », en bas à droite, visible après `threshold` px de défilement.
- *
- * Props
- *   threshold  défilement (px) à partir duquel le bouton apparaît
- *   iconSrc    image de la flèche
- *   alt        libellé du bouton (lecteurs d'écran)
- *   blendMode  true = mix-blend-mode: screen, pour une image sur fond noir (inutile avec la flèche détourée)
- */
 export default function ScrollToTop({
   threshold = 300,
   iconSrc = defaultArrow,
-  alt = 'Remonter en haut de la page',
+  alt = null,
   blendMode = false,
 }) {
   const [isVisible, setIsVisible] = useState(false);
+  const { t } = useI18n();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsVisible(window.scrollY > threshold);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [threshold]);
+  // motion partage un seul écouteur de défilement pour toute la page ; re-rendu seulement au passage du seuil
+  const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, 'change', (y) => setIsVisible(y > threshold));
 
   const scrollToTop = () => {
     const reduit = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -43,7 +30,7 @@ export default function ScrollToTop({
     <button
       type="button"
       onClick={scrollToTop}
-      aria-label={alt}
+      aria-label={alt ?? t.commun.remonter}
       className={`scroll-to-top ${isVisible ? 'scroll-to-top--visible' : ''}`}
     >
       <img

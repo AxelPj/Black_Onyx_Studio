@@ -1,0 +1,20 @@
+/* Page Mentions légales : texte long sur fond brun, lisible (colonne étroite, interligne large) */
+.ml { flex: 1; background: var(--fond-brun); color: #e6dccd; font-family: 'Chakra Petch', system-ui, sans-serif;
+  padding: clamp(40px, 6vw, 88px) 0 0; }
+.ml__contenu { padding: 0 24px clamp(48px, 6vw, 88px); }
+.ml__contenu { max-width: 760px; margin: 0 auto; font-size: 17px; line-height: 1.7; }
+.ml__titre { margin: 0; font-weight: 700; font-size: clamp(34px, 5vw, 52px); line-height: 1.1; text-transform: uppercase; letter-spacing: 1px; color: #d3a068; }
+.ml__maj { margin: 8px 0 32px; font-size: 14px; color: #b5a48f; }
+.ml__sommaire { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 16px 0; margin-bottom: 16px;
+  border-block: 1px solid rgba(211, 160, 104, .3); font-size: 15px; }
+.ml section { scroll-margin-top: calc(var(--hauteur-entete, 0px) + 24px); }
+.ml h2 { margin: 48px 0 12px; font-weight: 600; font-size: 24px; line-height: 1.3; color: #d3a068; }
+.ml p, .ml ul { margin: 0 0 16px; }
+.ml ul { padding-left: 1.2em; list-style: disc; }
+.ml li { margin-bottom: 6px; }
+.ml strong { color: #fff; }
+.ml a { color: #d3a068; text-decoration: underline; text-underline-offset: 3px; }
+.ml a:hover { color: #f0c491; }
+.ml code { font-size: .9em; padding: 1px 5px; border-radius: 4px; background: rgba(0, 0, 0, .3); }
+/* Informations à compléter : bien visibles tant qu'elles ne sont pas remplies */
+.ml__a-completer { padding: 0 4px; border-radius: 3px; background: #aa1c3d; color: #fff; }

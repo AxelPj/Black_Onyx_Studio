@@ -2,11 +2,8 @@
 
 import { useEffect } from 'react';
 
-/**
- * Au rechargement de la page (F5 / ⌘R) : retour tout en haut, et l'ancre (#dawnfall…) est retirée de l'adresse.
- * Sans ça, le navigateur revient sur l'ancre ou sur l'ancienne position, et on rate l'intro.
- * Les liens d'ancre (« Découvrir DawnFall ») continuent de fonctionner normalement au clic.
- */
+// Au rechargement (F5 / ⌘R) : on remonte tout en haut et on enlève l'ancre (#dawnfall…) de l'adresse,
+// sinon le navigateur revient direct sur l'ancre et on rate l'intro. Les liens d'ancre marchent toujours au clic.
 export default function HautDePageAuRechargement() {
   useEffect(() => {
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';

@@ -18,8 +18,6 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
 body {
@@ -35,16 +33,12 @@ body {
 .icone-reseau { display: block; width: 100%; height: 100%; background: currentColor;
   -webkit-mask: var(--icone) center / contain no-repeat; mask: var(--icone) center / contain no-repeat; }
 
-/* Ruban « Page en création » (accueil, page Jeux) : bande brun foncé à bouts fendus, liseré clair en haut et en bas */
-.ruban {
-  --ruban-encoche: 26px; /* profondeur des fentes aux deux bouts */
-  margin: 0; display: inline-block; padding: 14px calc(var(--ruban-encoche) + 34px);
-  font-size: 20px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; line-height: 1.2;
-  color: #eadfc8;
-  background: linear-gradient(to bottom, #7c7468 0 7px, #3b332c 7px calc(100% - 7px), #7c7468 calc(100% - 7px));
-  clip-path: polygon(0 0, 100% 0, calc(100% - var(--ruban-encoche)) 50%, 100% 100%, 0 100%, var(--ruban-encoche) 50%);
-}
-
 /* Des décors débordent volontairement de l'écran (héros, pétales, carrousel…) : pas de défilement horizontal.
    clip (et non hidden) : ne crée pas de conteneur de défilement, position: sticky continue de marcher */
 html, body { overflow-x: clip; }
+
+/* Arche noire en bas de page, juste au-dessus du footer (RingDivider className="arche-pied") : pages 404 et mentions légales.
+   Le bas de page devient noir autour du bloc du footer, comme sur les autres pages. */
+.arche-pied { position: relative; z-index: 1; line-height: 0; margin-bottom: -1px; }
+.arche-pied svg { display: block; width: 100%; height: auto; }
+body:has(.arche-pied) .pied-de-page { background: #000; padding-top: 24px; }

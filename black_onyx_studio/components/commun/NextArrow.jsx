@@ -3,21 +3,8 @@
 import { useRef } from 'react';
 import './NextArrow.css';
 
-/**
- * Bouton « vidéo suivante » dans le style des boutons contour du site : pas de fond, 4 coins arrondis autour
- * qui se resserrent au survol, pulsation au clic ; dedans, une flèche goofy qui part du haut et file vers la droite.
- * À mettre dans <HandDrawnFrame> : elle s'accroche toute seule au milieu de la diagonale du bas.
- * Ailleurs : à poser en bas à droite de la vidéo (le parent doit être en position: relative).
- *
- * Props
- *   onClick   action (passer à la vidéo suivante)
- *   label     texte pour les lecteurs d'écran ('Vidéo suivante')
- *   color     couleur des coins et de la pulsation (#141012)
- *   arrow     couleur de la flèche (#141012)
- *   bg        fond du bouton (aucun par défaut) ; avec un fond, les coins restent autour, comme les boutons pleins
- *   size      taille en px (56)
- *   className classes en plus (pour la placer autrement)
- */
+// Dans un <HandDrawnFrame> elle se cale toute seule au milieu de la diagonale du bas.
+// Ailleurs, pose-la en bas à droite de la vidéo (parent en position: relative).
 export default function NextArrow({ onClick, label = 'Vidéo suivante', color = '#141012', arrow = '#141012', bg = null, size = 56, className = '', ...rest }) {
   const ref = useRef(null);
 

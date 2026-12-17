@@ -1,20 +1,10 @@
 import { separateurRonces } from './ronces';
 
-/**
- * Séparateur entre deux sections : la couleur de la section voisine déborde dans celle-ci,
- * bordée par une ronce épineuse, posée en biais.
- * À placer dans une section en position: relative (et overflow: hidden).
- *
- * Props
- *   position  'haut' (la couleur descend depuis le haut) | 'bas' (elle monte depuis le bas)
- *   couleur   couleur de la section voisine
- *   ligne     points [x, y] (x de 0 à 1440, y = distance au bord) que suit la ronce :
- *             y différents = ronce en biais ; un point au milieu = un coude
- *   graine    change-la pour tirer une autre forme de ronce
- *   hauteur   hauteur du dessin pour 1440 de large (130 par défaut) ; doit dépasser le y le plus grand de `ligne`
- *   degrade   (optionnel) [[position 0–1, couleur], …] : dégradé de gauche à droite à la place de la couleur unie,
- *             pour continuer le bas d'une section en dégradé (ex. le fond du hero)
- */
+// À mettre dans une section en position: relative + overflow: hidden.
+// ligne : les points [x, y] que suit la ronce (x de 0 à 1440, y = distance au bord). Des y différents = ronce en biais,
+// un point au milieu = un coude. graine : change-la pour avoir une autre ronce.
+// hauteur : doit être plus grande que le plus grand y de ligne, sinon la ronce est coupée.
+// degrade : [[0–1, couleur], …] à la place de la couleur unie, pour continuer une section en dégradé (le bas du hero).
 export default function SeparateurRonces({
   position = 'haut',
   couleur = '#d3a068',
@@ -47,11 +37,8 @@ export default function SeparateurRonces({
   );
 }
 
-/**
- * Même ronce, en masque CSS (url de SVG) pour le haut d'une section qui remonte sous la précédente :
- * opaque sous la ronce et dans la ronce, transparent au-dessus. La section garde ainsi son propre fond
- * (ex. la bannière DawnFall) jusque dans les épines. Le bord des deux sections est en bas du dessin.
- */
+// La même ronce mais en masque CSS, pour une section qui remonte sous la précédente : comme ça elle garde
+// son propre fond (ex. la bannière DawnFall) jusque dans les épines. Le bord des deux sections est en bas du dessin.
 export function masqueRonces({ ligne, graine = 1, hauteur = 130 }) {
   const { fond, chemins } = separateurRonces({ ligne, graine });
   const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 ${hauteur}' preserveAspectRatio='xMidYMax slice'>`

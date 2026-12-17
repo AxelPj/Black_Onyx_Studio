@@ -13,16 +13,6 @@ const H = 270;
 const TOP = H * (1 - FLATTEN); // l'arc aplati commence plus bas : le viewBox démarre là
 const flatY = (y, h) => TOP + FLATTEN * (y + h / 2) - h / 2; // position d'une étoile (centre suivi sur l'arc)
 
-
-/**
- * Anneau noir de séparation, sur toute la largeur.
- * Le noir monte en arc ; les côtés restent transparents
- * (on voit le fond de la section du dessus, ex. la vidéo DawnFall).
- *
- * Props
- *   flip   true = arc retourné (le noir descend depuis le haut)
- *   color  couleur de l'arc (par défaut #000, comme la section du dessous)
- */
 export default function RingDivider({ flip = false, color = '#000', className = '' }) {
   return (
     <div className={`arche ${className}`} aria-hidden="true">

@@ -1,0 +1,108 @@
+{
+ "titre": "Mentions légales",
+ "maj": "Dernière mise à jour : 17 décembre 2026",
+ "sommaireAria": "Sommaire",
+ "sommaire": {
+  "editeur": "Éditeur",
+  "hebergeur": "Hébergeur",
+  "propriete": "Propriété intellectuelle",
+  "confidentialite": "Données personnelles",
+  "cookies": "Cookies"
+ },
+ "sections": [
+  {
+   "id": "editeur",
+   "titre": "1. Éditeur du site",
+   "blocs": [
+    "Le site **blackonyxstudio.com** (ci-après « le Site ») est édité par **Black Onyx Studio**, studio indépendant de création et de développement de jeux vidéo.",
+    {
+     "liste": [
+      "Forme juridique : [[SAS / SARL / association / entreprise individuelle…]] au capital de [[… €]]",
+      "Siège social : [[adresse complète]]",
+      "Immatriculation : [[RCS ville + numéro / SIREN]]",
+      "N° de TVA intracommunautaire : [[FR…]] (si assujetti)",
+      "Téléphone : [[numéro]]",
+      "E-mail : {email}",
+      "Directeur ou directrice de la publication : [[prénom et nom]], en qualité de [[fonction]]"
+     ]
+    },
+    "Conception et réalisation du Site : [Ourobos](https://ourobos.fr)."
+   ]
+  },
+  {
+   "id": "hebergeur",
+   "titre": "2. Hébergeur",
+   "blocs": [
+    {
+     "liste": [
+      "Nom : Cloudflare, Inc.",
+      "Adresse : 101 Townsend Street, San Francisco, CA 94107, États-Unis",
+      "Téléphone : +1 (650) 319-8930",
+      "Site : [www.cloudflare.com](https://www.cloudflare.com/fr-fr/)"
+     ]
+    },
+    "La mise en ligne, l'administration technique et la maintenance du Site sont assurées par [Ourobos](https://ourobos.fr), [[forme juridique, siège social, SIREN]]."
+   ]
+  },
+  {
+   "id": "propriete",
+   "titre": "3. Propriété intellectuelle",
+   "blocs": [
+    "Le Site et l'ensemble de son contenu sont protégés par le Code de la propriété intellectuelle et les conventions internationales relatives au droit d'auteur. Cela comprend notamment :",
+    {
+     "liste": [
+      "les illustrations, personnages, décors, cartes, pixel art, animations et logos ;",
+      "les vidéos, musiques, sons et captures du jeu ;",
+      "les textes, l'univers, les noms de personnages et la mise en page du Site."
+     ]
+    },
+    "Toutes les illustrations présentées sur le Site sont des **œuvres originales créées par des artistes**, pour le compte de Black Onyx Studio ou cédées à celui-ci. **Elles ne sont pas libres de droits.** Ces contenus sont la propriété exclusive de Black Onyx Studio ou de leurs auteurs respectifs, et tous les droits de reproduction et de représentation sont réservés. Les noms « Black Onyx Studio » et « DawnFall », ainsi que leurs logos, sont la propriété de Black Onyx Studio.",
+    "Sauf autorisation écrite et préalable de Black Onyx Studio, il est interdit de reproduire, représenter, modifier, adapter, traduire, diffuser, vendre ou exploiter de quelque manière que ce soit, en tout ou en partie, les contenus du Site, sur quelque support que ce soit. Cette interdiction couvre notamment :",
+    {
+     "liste": [
+      "la réutilisation des illustrations sur un autre site, un réseau social, un produit ou un support imprimé ;",
+      "toute utilisation commerciale (vente, impression, marchandise, NFT, publicité…) ;",
+      "la modification, le recadrage, la retouche ou la suppression d'une signature ou d'une mention d'auteur ;",
+      "l'utilisation des contenus pour entraîner, alimenter ou tester un système d'intelligence artificielle."
+     ]
+    },
+    "Ces interdictions s'appliquent sous réserve des exceptions prévues par l'article L. 122-5 du Code de la propriété intellectuelle (par exemple la copie strictement privée ou la courte citation, avec mention de l'auteur et de la source). Toute exploitation non autorisée constitue une contrefaçon, sanctionnée notamment par les articles L. 335-2 et suivants du Code de la propriété intellectuelle.",
+    "**Fouille de textes et de données.** Conformément à l'article L. 122-5-3 du Code de la propriété intellectuelle, Black Onyx Studio s'oppose expressément à toute opération de fouille de textes et de données (« text and data mining ») et de moissonnage automatisé portant sur le Site et ses contenus, y compris en vue de l'entraînement de modèles d'intelligence artificielle. Cette opposition est aussi exprimée dans un format lisible par machine (balise `tdm-reservation` et fichier `/.well-known/tdmrep.json`).",
+    "Pour toute demande d'autorisation (presse, partenariat, création de contenu), écrivez-nous à {email}."
+   ]
+  },
+  {
+   "id": "confidentialite",
+   "titre": "4. Données personnelles",
+   "blocs": [
+    "Le Site ne comporte ni compte utilisateur, ni formulaire, ni outil de mesure d'audience, ni publicité. Black Onyx Studio ne collecte donc aucune donnée personnelle lors de votre simple navigation.",
+    "**Si vous nous écrivez par e-mail**, Black Onyx Studio, responsable du traitement, utilise votre adresse et le contenu de votre message uniquement pour vous répondre (base légale : intérêt légitime à traiter les demandes reçues, article 6.1.f du RGPD). Ces échanges sont conservés le temps nécessaire au traitement de votre demande, puis au maximum 3 ans après notre dernier échange. Ils ne sont ni vendus ni cédés à des tiers.",
+    "**Hébergement.** Comme pour tout site internet, l'hébergeur Cloudflare traite des données techniques de connexion (adresse IP, date et heure, page demandée, navigateur) pour acheminer les pages, assurer la sécurité du Site et le protéger contre les attaques. Cloudflare est établi aux États-Unis et adhère au cadre de protection des données UE–États-Unis (Data Privacy Framework) ; ces données sont traitées selon sa [politique de confidentialité](https://www.cloudflare.com/fr-fr/privacypolicy/).",
+    "**Vos droits.** Conformément au Règlement général sur la protection des données (RGPD) et à la loi « Informatique et Libertés » du 6 janvier 1978 modifiée, vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité de vos données. Pour les exercer, écrivez à {email}. Si vous estimez, après nous avoir contactés, que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL ([www.cnil.fr](https://www.cnil.fr))."
+   ]
+  },
+  {
+   "id": "cookies",
+   "titre": "5. Cookies",
+   "blocs": [
+    "**Le Site n'utilise aucun cookie** ni aucun autre traceur (mesure d'audience, publicité, réseaux sociaux). Rien n'est déposé ni lu sur votre appareil. Les polices et les vidéos sont servies par le Site lui-même, sans service tiers. C'est pourquoi aucun bandeau de consentement ne s'affiche.",
+    "Seule exception possible : si notre hébergeur Cloudflare détecte un trafic suspect, il peut déposer un cookie technique de sécurité (par exemple pour la vérification « êtes-vous humain ? »). Ce cookie est strictement nécessaire à la protection du Site, ne sert à aucun suivi et n'a pas besoin de votre consentement.",
+    "Les liens vers nos réseaux sociaux, Discord, Steam ou Kickstarter vous mènent vers des sites tiers, qui ont leurs propres politiques en matière de cookies et de données personnelles. Black Onyx Studio n'est pas responsable du contenu de ces sites."
+   ]
+  },
+  {
+   "id": "responsabilite",
+   "titre": "6. Responsabilité",
+   "blocs": [
+    "Black Onyx Studio s'efforce de fournir des informations exactes et à jour, notamment sur ses jeux en développement. Ces informations (contenus, plateformes, dates de sortie) sont données à titre indicatif et peuvent évoluer. Black Onyx Studio ne saurait être tenu responsable d'une interruption du Site, d'un défaut d'accès ou d'une erreur qui s'y serait glissée."
+   ]
+  },
+  {
+   "id": "droit",
+   "titre": "7. Droit applicable",
+   "blocs": [
+    "Les présentes mentions légales sont régies par le droit français. En cas de litige, et à défaut d'accord amiable, les tribunaux français sont compétents, sous réserve des règles impératives protégeant les consommateurs."
+   ]
+  }
+ ]
+}

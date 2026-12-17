@@ -1,11 +1,7 @@
 // Petits sons du site (fichiers dans public/audio).
 const cache = new Map();
 
-/**
- * Joue un son depuis le début (un nouveau clic relance le son).
- * Renvoie la promesse de lecture : elle échoue si le navigateur bloque le son
- * (lecture automatique avant toute interaction de l'utilisateur).
- */
+// La promesse échoue si le navigateur bloque le son (tant que l'utilisateur n'a pas cliqué sur la page).
 export function jouerSon(src, volume = 1) {
   if (typeof window === 'undefined') return Promise.resolve();
   let audio = cache.get(src);

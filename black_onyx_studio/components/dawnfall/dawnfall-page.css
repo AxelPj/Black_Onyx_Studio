@@ -33,8 +33,9 @@
   -webkit-mask: radial-gradient(ellipse 100% 50% at 100% 50%, #000 40%, transparent 100%);
           mask: radial-gradient(ellipse 100% 50% at 100% 50%, #000 40%, transparent 100%); }
 .df-apropos__contenu { position: relative; max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center; }
-/* Emblème au-dessus du titre (embleme-histoire.svg, 634 × 834) : collé au titre */
-.df-apropos__embleme { width: 96px; height: auto; margin-bottom: -8px; }
+/* Emblème au-dessus des titres en cadre : livre rouge (« Histoire »), rose (« Personnages ») */
+.df-embleme { display: block; width: 96px; height: auto; margin: 0 auto -8px; }
+.bo-chars > .df-embleme { margin-bottom: 24px; } /* même écart que dans « Histoire » (gap 32px − 8px) */
 /* Titre dans le cadre parchemin (cadre-titre.png, 438 × 93, pixel art), pour « Histoire » et « Personnages ».
    Partie lisse du parchemin : x 17 % → 92 %, y 32 % → 81 % ; le texte y est centré (padding-top en hauteur du cadre) */
 .df-cadre-titre { --l: min(600px, 92vw); width: var(--l); aspect-ratio: 438 / 93; box-sizing: border-box;
@@ -43,28 +44,30 @@
   background: url(/dawnfall/cadre-titre.png) center / 100% 100% no-repeat; image-rendering: pixelated;
   font: 700 calc(var(--l) * .062) / 1 'Chakra Petch', system-ui, sans-serif; letter-spacing: 1px; text-transform: uppercase; color: #3b2414; }
 .df-apropos__titre { margin-top: 0; margin-bottom: 0; }
+/* Titre long (« Soutiens DawnFall ») : police plus petite pour tenir dans la partie lisse du parchemin */
+.df-cadre-titre--long { font-size: calc(var(--l) * .046); }
 .df-apropos__texte { margin: 0; font-size: 21px; line-height: 1.7; letter-spacing: .3px; color: #dcdfe4; }
 .df-apropos__infos { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 56px; }
 .df-apropos__infos dt { font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #d3a068; }
 .df-apropos__infos dd { margin: 4px 0 0; font-size: 22px; font-weight: 700; }
 @media (max-width: 700px) {
-  .df-apropos__embleme { width: 72px; }
+  .df-embleme { width: 72px; }
   .df-apropos__texte { font-size: 18px; }
   .df-apropos__perso { opacity: .25; }
   .df-apropos__carte { opacity: .22; } /* passe sous le texte : plus discret */
 }
-/* Personnages (CharacterCarousel.jsx) : bas agrandi pour l'arche, qui remonte de 160 px ;
-   isolation : les z-index des cartes (jusqu'à 100) restent dans le carrousel, l'arche passe devant */
+/* Personnages (CharacterCarousel.jsx) :
+   isolation : les z-index des cartes (jusqu'à 100) restent dans le carrousel */
 /* Personnages : haut découpé en ronce (comme « Histoire »), remonte de --df-sep-h sur le bas de « Histoire » */
 .df-page__persos { position: relative; z-index: 2; margin-top: calc(-1 * var(--df-sep-h));
   -webkit-mask: var(--masque-ronces) top / 100% var(--df-sep-h) no-repeat, linear-gradient(#000, #000) 0 calc(var(--df-sep-h) - 1px) / 100% 100% no-repeat;
           mask: var(--masque-ronces) top / 100% var(--df-sep-h) no-repeat, linear-gradient(#000, #000) 0 calc(var(--df-sep-h) - 1px) / 100% 100% no-repeat; }
 .df-page__persos .bo-chars { padding-top: calc(var(--df-sep-h) + clamp(32px, 6vw, 80px)); }
-.df-page .bo-chars { isolation: isolate; padding-bottom: calc(clamp(40px, 6vw, 80px) + 160px); }
-/* Arche noire : remonte sur le bas des personnages */
+.df-page .bo-chars { isolation: isolate; }
+/* Arche noire : remonte sur le bas de la section finale (WishlistFinale) */
 .df-page__arche { position: relative; z-index: 3; line-height: 0; margin-top: -160px; margin-bottom: -1px; }
 .df-page__arche svg { display: block; width: 100%; height: auto; }
-.df-page .communaute { position: relative; z-index: 1; }
+.df-page .communaute { position: relative; z-index: 3; } /* après l'arche dans le DOM : passe devant elle */
 body:has(.df-page) .pied-de-page { background: #000; padding-top: 24px; }
 /* Hero DawnFall (GameHero.jsx) : la page remonte sous le header ; la bannière commence sous lui
    pour que Proxima, en haut, ne soit pas caché. Bord haut fondu dans le noir. */

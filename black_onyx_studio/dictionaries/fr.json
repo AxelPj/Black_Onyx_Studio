@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "titre": "Black Onyx Studio",
+    "description": "Black Onyx Studio, studio indépendant de jeux vidéo fondé en France, crée DawnFall, un JRPG de fantasy sombre.",
+    "studio": "Notre histoire",
+    "jeux": "DawnFall",
+    "mentions": "Mentions légales",
+    "mentionsDescription": "Mentions légales, propriété intellectuelle, données personnelles et cookies du site Black Onyx Studio."
+  },
+  "commun": {
+    "accueilAria": "Black Onyx Studio — accueil",
+    "remonter": "Remonter en haut de la page",
+    "chargement": "Chargement…",
+    "videoSuivante": "Vidéo suivante"
+  },
+  "entete": {
+    "liens": {
+      "accueil": "accueil",
+      "studio": "notre studio",
+      "jeux": "jeux"
+    },
+    "navAria": "Navigation principale",
+    "menu": "Menu",
+    "fermer": "Fermer"
+  },
+  "pied": {
+    "liens": {
+      "accueil": "Accueil",
+      "jeux": "Jeux",
+      "studio": "notre studio"
+    },
+    "navAria": "Pied de page",
+    "reseauxAria": "Réseaux sociaux",
+    "droits": "Black Onyx Studio. Tous droits réservés.",
+    "legalAria": "Informations légales",
+    "mentions": "Mentions légales",
+    "credit": "Site distillé par"
+  },
+  "accueil": {
+    "introAria": "Introduction",
+    "titreAnimeAria": "Black Onyx Studio : le titre se vide et la page se remplit d’orangé",
+    "decouvrirDawnfall": "Découvrir DawnFall",
+    "leStudio": "Le studio",
+    "studioTitre": [
+      "Le",
+      "Studio"
+    ],
+    "studioTexte": "Black Onyx est un studio indépendant international fondé en France, qui rassemble aussi bien des professionnels chevronnés passionnés que des nouveaux venus, afin de mettre nos talents et notre vision artistique au service d’une narration brute et humaine qui invite les joueurs à réfléchir à leur propre place dans le monde.",
+    "photoAlt": "L’équipe de Black Onyx Studio",
+    "photoAVenir": "Photo du studio à venir",
+    "decouvrirStudio": "Découvrir le studio",
+    "reseauxTitre": "Suivez-nous sur les réseaux",
+    "dawnfallPitch": "Un JRPG sombre où la folie divine se heurte à la résilience humaine. Traversez un monde en déclin et battez-vous pour quelque chose de bien plus grand.",
+    "ecouterProxima": "Écouter Proxima",
+    "videos": [
+      "Extrait de DawnFall : le héros face à une géante couronnée dans une forêt sous la pluie",
+      "DawnFall : une combattante entre en scène face au héros sur un chemin de montagne",
+      "DawnFall : combat entre deux personnages sur un chemin de montagne",
+      "DawnFall : le héros, poings sur les hanches, sur un chemin face à une vallée et des montagnes",
+      "DawnFall : le menu principal, un champ de tulipes et un moulin sous un ciel bleu"
+    ]
+  },
+  "communaute": {
+    "titre": "Suivez l’aventure avec nous",
+    "texte": "Rejoignez la communauté pour échanger avec l’équipe et ne rien manquer de nos projets.",
+    "discord": "Rejoindre le Discord",
+    "artisteTitre": "Vous êtes artiste ?",
+    "artisteTexte": "Vous êtes spécialisés dans la création de monstres ou dans les univers fantastiques ?\nVous avez une bonne maîtrise du semi-réalisme / du style manga / de l'univers grimdark ?\nContactez-nous"
+  },
+  "studio": {
+    "titre": [
+      "Notre",
+      "histoire"
+    ],
+    "etapes": [
+      {
+        "date": "DÉCEMBRE 2025",
+        "title": "PREMIÈRES IDÉES ET PROTOTYPE DU JEU",
+        "text": "Mettre sur papier mes 15 ans d'expérience en tant que maître du jeu dans les jeux de rôle Pathfinder et Donjons et Dragons, et mon amour pour le plaisir des joueurs, la narration et l'univers fantasy, dans un studio et un jeu vidéo.",
+        "author": "Quentin Dominois, créateur du studio"
+      },
+      {
+        "date": "FÉVRIER 2026",
+        "title": "PREMIER MEMBRE DE L'ÉQUIPE",
+        "text": "Klaran"
+      },
+      {
+        "date": "MI-FÉVRIER 2026",
+        "title": "L'ÉQUIPE S'AGRANDIT",
+        "text": "Première fois que l'équipe est composée d'un artiste, un dev, un écrivain, un CM, un musicien."
+      },
+      {
+        "date": "MARS 2026",
+        "title": "PROFESSIONNALISATION DU STUDIO",
+        "text": "Plus de 10 membres dans l'équipe."
+      },
+      {
+        "date": "AVRIL 2026",
+        "title": "PREMIERS ARTWORKS ET VISUELS EN JEU"
+      },
+      {
+        "date": "MAI 2026",
+        "title": "PLUS DE 20 MEMBRES DANS L'ÉQUIPE",
+        "text": "Musique et premiers investisseurs."
+      },
+      {
+        "date": "JUIN 2026",
+        "title": "RECONNAISSANCE SUR LES RÉSEAUX",
+        "text": "Intérêt pour le jeu, pitch deck et nouveaux investisseurs."
+      },
+      {
+        "date": "AOÛT 2026",
+        "title": "REFONTE GRAPHIQUE DE CERTAINS ÉLÉMENTS",
+        "text": "Fin de l'écriture du prologue, du post-prologue et de l'acte 1."
+      },
+      {
+        "date": "SEPTEMBRE 2026",
+        "title": "CONFIANCE ET PRÊTS BANCAIRES",
+        "text": "Amélioration globale de la qualité du studio."
+      },
+      {
+        "date": "NOVEMBRE 2026",
+        "title": "PLUS DE 40 MEMBRES DANS L'ÉQUIPE",
+        "text": "Préparation de la démo, du Kickstarter et de la page Steam."
+      }
+    ]
+  },
+  "jeux": {
+    "michaelAlt": "Michael, le héros de DawnFall",
+    "histoireTitre": "Histoire",
+    "histoireTexte": [
+      "Affrontez un monde abandonné par les divinités dans ce RPG de fantasy noire axé sur l'histoire. Explorez des contrées oubliées des prières, combattez des horreurs difformes et tissez des liens avec des compagnons qui partagent votre lutte désespérée.",
+      "Alors que les nations sombrent dans la guerre et la famine, les prières de l’humanité adressées aux Dieux Primordiaux restent sans réponse.",
+      "De plus, les Hérauts des Primordiaux ont renié les idéaux qu’ils incarnaient autrefois, ralliant les masses et conduisant l’humanité vers un destin sinistre.",
+      "Lorsque l’impensable s’abat sur le village autrefois idyllique de notre héros, Michael, celui-ci doit lui aussi se jeter dans la bataille. Pris entre les atrocités commises par les hommes et les machinations des Hérauts, ce simple fleuriste se retrouve entraîné dans une lutte pour le sens même de l’existence humaine.",
+      "Le salut peut-il encore s’épanouir au milieu des fleurs et des épines ?"
+    ],
+    "infos": {
+      "genre": "Genre",
+      "plateforme": "Plateforme",
+      "sortie": "Sortie"
+    },
+    "personnagesTitre": "Personnages",
+    "carrousel": "carrousel",
+    "precedent": "Personnage précédent",
+    "suivant": "Personnage suivant",
+    "soutiens": [
+      "SOUTIENS",
+      "DAWNFALL"
+    ],
+    "liensAria": "Liens DawnFall",
+    "kickstarter": "Soutenir sur Kickstarter",
+    "wishlist": "Wishlist Steam",
+    "pageSteam": "Page Steam"
+  },
+  "erreur": {
+    "titre": "tu veux aller ou coquinou ?",
+    "texte": "Cette page n’existe pas (ou plus). Allez, on te ramène sur le droit chemin.",
+    "retour": "Retour à l’accueil"
+  }
+}

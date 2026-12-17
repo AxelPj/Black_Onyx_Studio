@@ -2,9 +2,11 @@
 
 import DawnfallVideos from './DawnfallVideos';
 import RingDivider from './RingDivider';
+import Button from '../commun/Button';
 import TexteEnLignes from '../commun/TexteEnLignes';
 import { masqueRonces } from './SeparateurRonces';
 import { jouerSon } from '../commun/son';
+import { useI18n } from '@/lib/useI18n';
 
 // Haut de la section découpé en ronce : elle remonte sous le bas du Studio, la bannière remplit la ronce jusqu'aux épines
 const RONCE = masqueRonces({ ligne: [[0, 14], [540, 26], [1440, 46]], graine: 11 });
@@ -22,18 +24,9 @@ const sonProxima = '/audio/proxima.m4a';
 // Le cri de Proxima est enregistré bien plus fort que les autres sons : joué à 30 % du volume
 const VOLUME_PROXIMA = 0.3;
 
-/**
- * Section 3 — DawnFall.
- * Fond : vidéo du menu teintée orangé. Logo centré en haut, texte à gauche,
- * extraits vidéo à droite (cadre tracé à la main, flèche « vidéo suivante »),
- * la géante derrière l'anneau noir qui fait la transition vers la section suivante.
- */
-export default function DawnfallSection({
-  pitch = "Un JRPG sombre où la folie divine se heurte à la résilience humaine. Traversez un monde en déclin et battez-vous pour quelque chose de bien plus grand.",
-  meta = 'PC · 2031',
-  primary = { label: 'Page en création', href: '#' },
-  secondary = { label: 'Liste de souhaits', href: '#' },
-}) {
+export default function DawnfallSection() {
+  const { t, lien } = useI18n();
+  const pitch = t.accueil.dawnfallPitch;
   return (
     <div id="dawnfall" className="dawnfall" style={{ '--masque-ronces': RONCE }} /* ancre du bouton « Découvrir DawnFall » : le haut de la section (ronces comprises) */>
       <div className="dawnfall__fond" aria-hidden="true">
@@ -43,7 +36,7 @@ export default function DawnfallSection({
         <div className="dawnfall__voile" />
         <div className="dawnfall__degrade" />
       </div>
-      <button type="button" className="dawnfall__proxima apparition apparition--surgit" onClick={() => jouerSon(sonProxima, VOLUME_PROXIMA).catch(() => {})} aria-label="Écouter Proxima">
+      <button type="button" className="dawnfall__proxima apparition apparition--surgit" onClick={() => jouerSon(sonProxima, VOLUME_PROXIMA).catch(() => {})} aria-label={t.accueil.ecouterProxima}>
         <img className="pixel-net" src={boss} alt="" />
       </button>
 
@@ -58,8 +51,7 @@ export default function DawnfallSection({
           <div className="dawnfall__texte">
             <TexteEnLignes className="dawnfall__pitch">{pitch}</TexteEnLignes>
             <div className="dawnfall__boutons apparition" style={{ '--delai': '250ms' }}>
-              {/* Ruban (pas un bouton) : le site du jeu n'existe pas encore */}
-              <p className="ruban">{primary.label}</p>
+              <Button variant="dark" href={lien('/jeux')}>{t.accueil.decouvrirDawnfall}</Button>
             </div>
           </div>
           <DawnfallVideos className="dawnfall__video apparition apparition--droite" />

@@ -179,8 +179,11 @@
   font-weight: 600;
   color: var(--entete-couleur-cadre);
   opacity: .9;
-  cursor: default;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity .2s;
 }
+.entete__langue:hover { opacity: 1; }
 .entete__langue span:not(.est-active) { opacity: .45; }
 .entete__langue:focus-visible { outline: 2px solid #f4efe6; outline-offset: 2px; }
 
