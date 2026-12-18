@@ -16,6 +16,8 @@ const livre = '/accueil/icone-livre.webp';
 // Bouquets de roses des coins bas (diapo « Design Pillars », détourés)
 const rosesGauche = '/accueil/roses-gauche.webp';
 const rosesDroite = '/accueil/roses-droite.webp';
+// Personnages de DawnFall en pixel art, en fond du cadre tant qu'il n'y a pas de photo
+const persos = '/accueil/personnages-studio.webp';
 
 export default function StudioSection({ photo = null }) {
   const { t, lien } = useI18n();
@@ -27,7 +29,12 @@ export default function StudioSection({ photo = null }) {
       <div ref={cadreRef} className="studio__photo apparition apparition--gauche">
         {photo
           ? <motion.img loading="lazy" src={photo} alt={photoAlt} style={{ y: photoY }} />
-          : <motion.div className="studio__photo-vide" style={{ y: photoY }}><span>{t.accueil.photoAVenir}</span></motion.div>}
+          : (
+            <motion.div className="studio__photo-vide" style={{ y: photoY }}>
+              <img loading="lazy" className="studio__persos pixel-net" src={persos} alt="" aria-hidden="true" />
+              <span>{t.accueil.photoAVenir}</span>
+            </motion.div>
+          )}
       </div>
       <img loading="lazy" className="studio__rose" src={rose} alt="" aria-hidden="true" />
       <img loading="lazy" className="studio__roses studio__roses--gauche" src={rosesGauche} alt="" aria-hidden="true" />

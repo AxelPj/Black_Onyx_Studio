@@ -71,19 +71,20 @@ body:has(.histoire) .pied-de-page { background: #000; padding-top: 24px; positio
 .histoire .communaute { position: relative; z-index: 1; } /* section Communauté au-dessus du fond en bandes */
 /* Fond en bandes (StudioHistoire.jsx) : derrière le titre et la frise */
 .histoire { position: relative; }
-.histoire__fond { position: absolute; inset: 0; z-index: 0; display: flex; flex-direction: column; overflow: hidden; pointer-events: none; }
+/* --hero-h : hauteur de la bannière (StudioHero) ; le fond en bandes commence sous elle, sa 1re ronce mord son bas */
+.histoire { --histoire-intro: 2vh; } /* espace entre la bannière et le haut de la tige */
+/* frise étroite (< 1100 px, mise en page de BloomTimeline.jsx) : la 1re carte monte au-dessus du pot, on laisse sa place */
+@media (max-width: 1099px) { .histoire { --histoire-intro: clamp(40px, (1100px - 100vw) * .25, 170px); } } /* téléphone : carte plus haute */
+.histoire { --hero-h: clamp(460px, 56.25vw, 100svh); --histoire-sep: max(110px, calc(100vw * 240 / 1440 * 1.12)); }
+.histoire__fond { position: absolute; inset: calc(var(--hero-h) - var(--histoire-sep)) 0 0; z-index: 0; display: flex; flex-direction: column; overflow: hidden; pointer-events: none; }
 .histoire__bande { position: relative; flex: 1; }
 .histoire__bande--brun { background: var(--fond-brun); }
 .histoire__bande--beige { background: var(--fond-parchemin); }
-.histoire__fond { --sep-h: max(110px, calc(100vw * 240 / 1440 * 1.12)); }
 /* chaque bande continue sous le haut de la suivante, découpée en forme de ronce (StudioHistoire.jsx) */
-.histoire__bande:not(:last-child) { margin-bottom: calc(-1 * var(--sep-h)); }
+.histoire__bande:not(:last-child) { margin-bottom: calc(-1 * var(--histoire-sep)); }
 .histoire__bande--decoupee {
-  -webkit-mask: var(--masque-ronce) top / 100% var(--sep-h) no-repeat, linear-gradient(#000, #000);
+  -webkit-mask: var(--masque-ronce) top / 100% var(--histoire-sep) no-repeat, linear-gradient(#000, #000);
   -webkit-mask-composite: xor;
-          mask: var(--masque-ronce) top / 100% var(--sep-h) no-repeat exclude, linear-gradient(#000, #000);
+          mask: var(--masque-ronce) top / 100% var(--histoire-sep) no-repeat exclude, linear-gradient(#000, #000);
 }
-.histoire__entete, .histoire .bo-tl { position: relative; z-index: 1; }
-.histoire__entete { height: 45vh; display: grid; place-items: center; }
-.histoire__titre { margin: 0; font: 700 clamp(40px, 5vw, 64px) 'Chakra Petch', sans-serif; color: #fff; text-transform: uppercase; }
-.histoire__titre span { color: #cf9f66; }
+.histoire .bo-tl { position: relative; z-index: 1; }

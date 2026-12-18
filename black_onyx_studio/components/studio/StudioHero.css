@@ -1,0 +1,27 @@
+/* Bannière du haut de la page « Notre histoire » (StudioHero.jsx) : paysage en pixel art (fond.webp, 480 × 270),
+   3 rangées de personnages et le titre. Elle remonte sous le header ; le bas est recouvert par la ronce
+   de la 1re bande brune de la page (voir .histoire__fond dans BloomTimeline.css). */
+.studio-hero {
+  position: relative; z-index: 0; height: var(--hero-h); margin-top: calc(-1 * var(--hauteur-entete, 0px));
+  overflow: hidden; container-type: size; background: #6f9bc0;
+}
+/* --px : taille d'un pixel du paysage à l'écran (image en cover), les personnages suivent la même échelle */
+.studio-hero > * { --px: max(100cqw / 480, 100cqh / 270); }
+.studio-hero img { image-rendering: pixelated; pointer-events: none; user-select: none; }
+
+/* paysage : un peu plus grand que la bannière pour que le suivi de la souris ne montre jamais ses bords */
+.studio-hero__fond { position: absolute; inset: -3%; }
+.studio-hero__fond img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+
+.studio-hero__titre-boite { position: absolute; left: 0; right: 0; top: calc(var(--hauteur-entete, 0px) + 9%); display: grid; place-items: center; }
+.studio-hero__titre {
+  margin: 0; font: 700 clamp(40px, 5.2vw, 72px) 'Chakra Petch', sans-serif; color: #fff; text-transform: uppercase; text-align: center;
+  text-shadow: 0 3px 0 #2b1d14, 0 0 24px rgba(20, 12, 8, .55);
+}
+.studio-hero__titre span { color: #f0c27e; }
+
+/* personnages posés sur le chemin, à l'échelle du paysage (largeurs natives : 129, 186, 182 px) */
+.studio-hero__persos { position: absolute; left: 50%; height: auto; margin-left: calc(var(--w) * var(--px) / -2); width: calc(var(--w) * var(--px)); }
+.studio-hero__persos.is-fond { --w: 129; bottom: 34%; margin-left: calc(var(--w) * var(--px) / -2 - 14 * var(--px)); }
+.studio-hero__persos.is-milieu { --w: 186; bottom: 24%; margin-left: calc(var(--w) * var(--px) / -2 + 10 * var(--px)); }
+.studio-hero__persos.is-devant { --w: 182; bottom: 13%; }
