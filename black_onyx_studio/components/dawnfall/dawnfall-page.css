@@ -36,12 +36,14 @@
 /* Emblème au-dessus des titres en cadre : livre rouge (« Histoire »), rose (« Personnages ») */
 .df-embleme { display: block; width: 96px; height: auto; margin: 0 auto -8px; }
 .bo-chars > .df-embleme { margin-bottom: 24px; } /* même écart que dans « Histoire » (gap 32px − 8px) */
-/* Titre dans le cadre parchemin (cadre-titre.png, 438 × 93, pixel art), pour « Histoire » et « Personnages ».
+/* Titre dans le cadre parchemin (cadre-titre.png, pixel art), pour « Histoire » et « Personnages ».
+   L'image fait 484 × 274 mais le cadre n'en occupe que 444 × 93 (à x 23, y 179) : seule cette zone est affichée.
+   Échelle : var(--l) / 444 par pixel de l'image.
    Partie lisse du parchemin : x 17 % → 92 %, y 32 % → 81 % ; le texte y est centré (padding-top en hauteur du cadre) */
-.df-cadre-titre { --l: min(600px, 92vw); width: var(--l); aspect-ratio: 438 / 93; box-sizing: border-box;
-  padding: calc(var(--l) * 93 / 438 * .13) calc(var(--l) * .1) 0 calc(var(--l) * .19); /* % du cadre, pas du parent */ margin-inline: auto;
+.df-cadre-titre { --l: min(600px, 92vw); width: var(--l); aspect-ratio: 444 / 93; box-sizing: border-box;
+  padding: calc(var(--l) * 93 / 444 * .13) calc(var(--l) * .1) 0 calc(var(--l) * .19); /* % du cadre, pas du parent */ margin-inline: auto;
   display: flex; align-items: center; justify-content: center;
-  background: url(/dawnfall/cadre-titre.png) center / 100% 100% no-repeat; image-rendering: pixelated;
+  background: url(/dawnfall/cadre-titre.png) calc(var(--l) * -23 / 444) calc(var(--l) * -179 / 444) / calc(var(--l) * 484 / 444) auto no-repeat; image-rendering: pixelated;
   font: 700 calc(var(--l) * .062) / 1 'Chakra Petch', system-ui, sans-serif; letter-spacing: 1px; text-transform: uppercase; color: #3b2414; }
 .df-apropos__titre { margin-top: 0; margin-bottom: 0; }
 /* Titre long (« Soutiens DawnFall ») : police plus petite pour tenir dans la partie lisse du parchemin */
