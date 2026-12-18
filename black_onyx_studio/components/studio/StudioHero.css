@@ -7,11 +7,11 @@
 }
 .studio-hero img { image-rendering: pixelated; pointer-events: none; user-select: none; }
 
-/* paysage : un peu plus grand que la bannière pour que le suivi de la souris ne montre jamais ses bords */
+/* paysage : un peu plus grand que la bannière (3 % de chaque côté) ; les places des personnages en tiennent compte (--s) */
 .studio-hero__fond { position: absolute; inset: -3%; }
 .studio-hero__fond img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
 
-.studio-hero__titre-boite { position: absolute; left: 0; right: 0; top: calc(var(--hauteur-entete, 0px) + 9%); display: grid; place-items: center; }
+.studio-hero__titre-boite { position: absolute; z-index: 2; left: 0; right: 0; top: calc(var(--hauteur-entete, 0px) + 9%); display: grid; place-items: center; }
 .studio-hero__titre {
   margin: 0; font: 700 clamp(40px, 5.2vw, 72px) 'Chakra Petch', sans-serif; color: #fff; text-transform: uppercase; text-align: center;
   text-shadow: 0 3px 0 #2b1d14, 0 0 24px rgba(20, 12, 8, .55);

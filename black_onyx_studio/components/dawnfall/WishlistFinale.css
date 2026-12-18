@@ -3,8 +3,8 @@
 .bo-wish__stage { position: relative; height: 100%; overflow: hidden; container-type: size; }
 
 /* fond : un petit morceau de la forêt qui grossit jusqu'au plein écran et reste affiché */
-.bo-wish__window { position: absolute; inset: 0; overflow: hidden; will-change: clip-path, opacity; }
-.bo-wish__bg { position: absolute; inset: 0; will-change: transform, filter; transform-origin: 50% 50%; }
+.bo-wish__window { position: absolute; inset: 0; overflow: hidden; }
+.bo-wish__bg { position: absolute; inset: 0; transform-origin: 50% 50%; }
 .bo-wish__bg img {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; object-position: 50% 60%;

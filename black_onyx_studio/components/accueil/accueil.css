@@ -34,21 +34,25 @@
    découpées à la forme du titre (masque = image finale du titre, fond transparent). Les bandes dérivent lentement.
    Apparaît en fondu en même temps que les boutons et le fond (HeroBackground). */
 .intro__lumiere {
-  position: absolute; inset: 0; pointer-events: none;
-  background: repeating-linear-gradient(60deg,
-    #fff1da 0%, #fff1da 7%, #d2bcc2 17%, #d2bcc2 24%, #fff1da 34%) 0 0 / 200% 100%;
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
   mix-blend-mode: multiply;
   -webkit-mask: url('/intro/intro-final.webp') 0 0 / 100% 100% no-repeat;
           mask: url('/intro/intro-final.webp') 0 0 / 100% 100% no-repeat;
   opacity: 0;
 }
+/* Les bandes sont sur un calque deux fois plus large qui glisse (transform : géré par la carte graphique, sans redessiner) */
+.intro__lumiere::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 200%; height: 100%; transform: translateX(-50%);
+  background: repeating-linear-gradient(60deg,
+    #fff1da 0%, #fff1da 7%, #d2bcc2 17%, #d2bcc2 24%, #fff1da 34%);
+}
 .intro__lumiere.est-visible {
   opacity: 1;
   transition: opacity 2.4s ease-in-out;
-  animation: intro-lumiere 14s linear infinite alternate;
 }
-@keyframes intro-lumiere { from { background-position: 100% 0; } to { background-position: 0 0; } }
-@media (prefers-reduced-motion: reduce) { .intro__lumiere.est-visible { transition: none; animation: none; } }
+.intro__lumiere.est-visible::before { animation: intro-lumiere 14s linear infinite alternate; }
+@keyframes intro-lumiere { to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) { .intro__lumiere.est-visible { transition: none; } .intro__lumiere.est-visible::before { animation: none; } }
 .intro__titre-anime img, .intro__titre-anime canvas { display: block; width: 100%; height: 100%; }
 /* Apparition des boutons comme la pousse des ronces du fond (HeroBackground : 2,4 s, front en fondu, ralentit à la fin) :
    un masque à bord flou glisse en diagonale du bas gauche vers le haut droit. Masque 300 % : au départ le bloc est

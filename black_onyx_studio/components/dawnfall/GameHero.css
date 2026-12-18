@@ -5,7 +5,7 @@
 /* 1. Fond : bannière floue, calée en haut, zoom lent */
 .bo-game-hero__bgwrap { position: absolute; inset: 0 -4% -6%; }
 .bo-game-hero__bg { position: absolute; inset: 0; background: var(--bo-gh-bg) 50% 0 / cover; transform-origin: 50% 0;
-  filter: blur(2px) brightness(.5) saturate(.9); transform: scale(1.04);
+  transform: scale(1.04); /* flou et assombrissement déjà dans l'image (banniere-dawnfall-fond-floue.webp) */
   animation: bo-gh-zoom 30s ease-in-out infinite alternate; }
 @keyframes bo-gh-zoom { to { transform: scale(1.1); } }
 .bo-game-hero__vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(5,2,3,.65)); }
