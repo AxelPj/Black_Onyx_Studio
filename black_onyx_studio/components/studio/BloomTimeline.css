@@ -87,4 +87,9 @@ body:has(.histoire) .pied-de-page { background: #000; padding-top: 24px; positio
   -webkit-mask-composite: xor;
           mask: var(--masque-ronce) top / 100% var(--histoire-sep) no-repeat exclude, linear-gradient(#000, #000);
 }
+/* 1re bande (sous la bannière) : la ronce est brune, elle fait partie de la bande et ses épines montent sur la bannière */
+.histoire__bande--ronce-brune {
+  -webkit-mask: var(--masque-ronce) top / 100% var(--histoire-sep) no-repeat, linear-gradient(#000, #000) 0 calc(var(--histoire-sep) - 1px) / 100% 100% no-repeat;
+          mask: var(--masque-ronce) top / 100% var(--histoire-sep) no-repeat, linear-gradient(#000, #000) 0 calc(var(--histoire-sep) - 1px) / 100% 100% no-repeat;
+}
 .histoire .bo-tl { position: relative; z-index: 1; }

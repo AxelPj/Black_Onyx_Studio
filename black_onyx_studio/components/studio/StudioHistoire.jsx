@@ -4,6 +4,7 @@ import CommunauteSection from '../accueil/CommunauteSection';
 import Apparitions from '../commun/Apparitions';
 import StudioHero from './StudioHero';
 import { separateurRonces } from '../accueil/ronces';
+import { masqueRonces } from '../accueil/SeparateurRonces';
 import structure from '@/data/histoire-studio.json'; // côté de chaque étape (left / right) ; les textes sont dans les dictionnaires
 import { textes } from '@/lib/i18n';
 
@@ -13,8 +14,10 @@ import { textes } from '@/lib/i18n';
 // Nombre impair (≈ une bande pour deux étapes) : la 1re (titre, pot) et la dernière (au-dessus du footer) sont brunes.
 const NB_BANDES = Math.max(3, 2 * Math.floor(structure.length / 4) + 1);
 const LIGNES = [[[0, 16], [1440, 200]], [[0, 200], [1440, 16]]]; // biais alterné d'une coupure à l'autre
-// 1re bande : ronce presque à plat, qui mord juste le bas de la bannière (StudioHero) sans cacher les personnages
-const LIGNE_HERO = [[0, 178], [700, 168], [1440, 186]];
+// 1re bande : ronce presque à plat, qui mord juste le bas de la bannière (StudioHero) sans cacher les personnages.
+// Ronce brune : elle fait partie de la bande (ses épines montent sur la bannière), au lieu d'être un trou qui montre la bannière.
+// ligne : distance au bas du dessin (1440 × 240), comme masqueRonces de l'accueil.
+const MASQUE_HERO = masqueRonces({ ligne: [[0, 62], [700, 72], [1440, 54]], graine: 4, hauteur: 240 });
 
 // Chaque bande descend sous la suivante, qui est découpée en forme de ronce (masque) :
 // la ronce a donc la même texture que sa bande (brun ou parchemin), sans coupure.
@@ -38,8 +41,8 @@ export default function StudioHistoire({ lang = 'fr' }) {
         {Array.from({ length: NB_BANDES }, (_, i) => (
           <div
             key={i}
-            className={`histoire__bande histoire__bande--${i % 2 ? 'beige' : 'brun'} histoire__bande--decoupee`}
-            style={{ '--masque-ronce': masqueDecoupe(i ? LIGNES[i % 2] : LIGNE_HERO, i + 4) }}
+            className={`histoire__bande histoire__bande--${i % 2 ? 'beige' : 'brun'} histoire__bande--${i ? 'decoupee' : 'ronce-brune'}`}
+            style={{ '--masque-ronce': i ? masqueDecoupe(LIGNES[i % 2], i + 4) : MASQUE_HERO }}
           />
         ))}
       </div>
