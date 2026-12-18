@@ -155,7 +155,7 @@
   },
   "erreur": {
     "titre": "tu veux aller ou coquinou ?",
-    "texte": "Cette page n’existe pas (ou plus). Allez, on te ramène sur le droit chemin.",
+    "texte": "Cette page n’existe pas. Allez, on te ramène sur le droit chemin.",
     "retour": "Retour à l’accueil"
   }
 }
