@@ -1,5 +1,5 @@
 /* Page Mentions légales : texte long sur fond brun, lisible (colonne étroite, interligne large) */
-.ml { flex: 1; background: var(--fond-brun); color: #e6dccd; font-family: 'Chakra Petch', system-ui, sans-serif;
+.ml { flex: 1; background: var(--fond-brun); color: #e6dccd; font-family: var(--police-texte);
   padding: clamp(40px, 6vw, 88px) 0 0; }
 .ml__contenu { padding: 0 24px clamp(48px, 6vw, 88px); }
 .ml__contenu { max-width: 760px; margin: 0 auto; font-size: 17px; line-height: 1.7; }

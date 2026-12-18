@@ -12,7 +12,7 @@
   background: #0b0809;
   border: 1px solid #241e22;
   color: #f4efe6;
-  font-family: 'Chakra Petch', system-ui, sans-serif;
+  font-family: var(--police-texte);
 }
 
 /* Potion du gobelin en fond, en bas à droite */

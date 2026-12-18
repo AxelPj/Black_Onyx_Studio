@@ -13,7 +13,7 @@
 
 .studio-hero__titre-boite { position: absolute; z-index: 2; left: 0; right: 0; top: calc(var(--hauteur-entete, 0px) + 9%); display: grid; place-items: center; }
 .studio-hero__titre {
-  margin: 0; font: 700 clamp(40px, 5.2vw, 72px) 'Chakra Petch', sans-serif; color: #fff; text-transform: uppercase; text-align: center;
+  margin: 0; font: 700 clamp(40px, 5.2vw, 72px) var(--police-titre); color: #fff; text-transform: uppercase; text-align: center;
   text-shadow: 0 3px 0 #2b1d14, 0 0 24px rgba(20, 12, 8, .55);
 }
 .studio-hero__titre span { color: #f0c27e; }

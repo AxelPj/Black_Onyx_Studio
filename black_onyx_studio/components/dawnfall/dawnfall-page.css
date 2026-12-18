@@ -1,16 +1,5 @@
 /* Page Jeux (DawnfallPage.jsx) */
-/* Polices de la page Jeux : titres en Twboz, textes en Butler. Fichiers à déposer dans public/fonts/
-   en woff2 (le plus léger) : twboz.woff2, butler.woff2, butler-bold.woff2 ; en attendant : Chakra Petch */
-@font-face { font-family: 'Twboz'; font-display: swap;
-  src: local('Twboz'), url(/fonts/twboz.woff2) format('woff2'); }
-@font-face { font-family: 'Butler'; font-weight: 400; font-display: swap;
-  src: local('Butler'), url(/fonts/butler.woff2) format('woff2'); }
-@font-face { font-family: 'Butler'; font-weight: 700; font-display: swap;
-  src: local('Butler Bold'), url(/fonts/butler-bold.woff2) format('woff2'); }
-.df-page { --police-titre: 'Twboz', 'Chakra Petch', system-ui, sans-serif; --police-texte: 'Butler', 'Chakra Petch', Georgia, serif; }
-/* Textes puis titres (même spécificité : l'ordre fait gagner les titres pour leurs enfants) */
-.df-page :is(p, dl, dt, dd, li, span, a, button, label, blockquote, .df-apropos__texte) { font-family: var(--police-texte); }
-.df-page :is(h1, h2, h3, h4), .df-page :is(h1, h2, h3, h4) * { font-family: var(--police-titre); }
+/* Polices : celles du site (titres Helvers, textes Volkhov : app/globals.css) */
 /* La page remonte sous le header (comme l'accueil et la page Studio) : le fond passe derrière lui.
    --hauteur-entete est publiée par Header.jsx. */
 .df-page { --df-sep-h: max(52px, calc(100vw * 130 / 1440 * .7)); /* hauteur de la ronce de « Histoire » */
@@ -19,7 +8,7 @@
 .df-apropos {
   position: relative; z-index: 1; margin-top: calc(-1 * var(--df-sep-h));
   padding: calc(var(--df-sep-h) + 64px) 24px calc(var(--df-sep-h) + 96px);
-  background: var(--fond-brun); color: #f4efe6; font-family: 'Chakra Petch', system-ui, sans-serif;
+  background: var(--fond-brun); color: #f4efe6; font-family: var(--police-texte);
   -webkit-mask: var(--masque-ronces) top / 100% var(--df-sep-h) no-repeat, linear-gradient(#000, #000) 0 calc(var(--df-sep-h) - 1px) / 100% 100% no-repeat;
           mask: var(--masque-ronces) top / 100% var(--df-sep-h) no-repeat, linear-gradient(#000, #000) 0 calc(var(--df-sep-h) - 1px) / 100% 100% no-repeat;
 }
@@ -44,7 +33,7 @@
   padding: calc(var(--l) * 93 / 444 * .13) calc(var(--l) * .1) 0 calc(var(--l) * .19); /* % du cadre, pas du parent */ margin-inline: auto;
   display: flex; align-items: center; justify-content: center;
   background: url(/dawnfall/cadre-titre.png) calc(var(--l) * -23 / 444) calc(var(--l) * -179 / 444) / calc(var(--l) * 484 / 444) auto no-repeat; image-rendering: pixelated;
-  font: 700 calc(var(--l) * .062) / 1 'Chakra Petch', system-ui, sans-serif; letter-spacing: 1px; text-transform: uppercase; color: #3b2414; }
+  font: 700 calc(var(--l) * .062) / 1 var(--police-titre); letter-spacing: 1px; text-transform: uppercase; color: #3b2414; }
 .df-apropos__titre { margin-top: 0; margin-bottom: 0; }
 /* Titre long (« Soutiens DawnFall ») : police plus petite pour tenir dans la partie lisse du parchemin */
 .df-cadre-titre--long { font-size: calc(var(--l) * .046); }
@@ -55,7 +44,8 @@
 @media (max-width: 700px) {
   .df-embleme { width: 72px; }
   .df-apropos__texte { font-size: 18px; }
-  .df-apropos__perso { opacity: .25; }
+  /* téléphone : Michael en grand derrière le texte (toute la largeur), bord coupé toujours hors de l'écran à gauche */
+  .df-apropos__perso { width: 118vw; left: -10vw; opacity: .3; }
   .df-apropos__carte { opacity: .22; } /* passe sous le texte : plus discret */
 }
 /* Personnages (CharacterCarousel.jsx) :

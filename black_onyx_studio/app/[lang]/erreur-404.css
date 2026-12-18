@@ -12,7 +12,7 @@
   /* bas : place pour l'arche (hauteur = largeur × 175,5 / 1440) */
   padding: calc(var(--hauteur-entete, 0px) + 48px) 32px calc(100vw * 175.5 / 1440 + 24px);
   box-sizing: border-box;
-  font-family: 'Chakra Petch', system-ui, sans-serif;
+  font-family: var(--police-texte);
   color: #f4efe6;
   text-align: center;
 }

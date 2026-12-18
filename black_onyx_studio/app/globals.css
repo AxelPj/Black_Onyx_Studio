@@ -20,11 +20,19 @@
   --color-foreground: var(--foreground);
 }
 
+/* Polices du site (public/fonts) : titres en Helvers (Blankids Studio), textes en Volkhov (licence OFL : public/fonts/volkhov-OFL.txt).
+   Les boutons restent en Chakra Petch (Button.css), le menu en Pixelify Sans (header.css). */
+@font-face { font-family: 'Helvers'; font-display: swap; src: url(/fonts/helvers.woff2) format('woff2'); }
+@font-face { font-family: 'Volkhov'; font-weight: 400; font-display: swap; src: url(/fonts/volkhov.woff2) format('woff2'); }
+@font-face { font-family: 'Volkhov'; font-weight: 700; font-display: swap; src: url(/fonts/volkhov-bold.woff2) format('woff2'); }
+:root { --police-titre: 'Helvers', Georgia, serif; --police-texte: 'Volkhov', Georgia, serif; }
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--police-texte);
 }
+h1, h2, h3, h4 { font-family: var(--police-titre); }
 
 /* Effet « ombragé » du site (sépia de la diapo « Appendix ») : filtre SVG de components/commun/FiltreOmbre.jsx */
 .effet-ombre { filter: url(#filtre-ombre); }

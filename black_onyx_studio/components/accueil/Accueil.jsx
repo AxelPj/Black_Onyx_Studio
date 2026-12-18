@@ -1,4 +1,4 @@
-// La police Chakra Petch est chargée dans app/layout.tsx (utilisée aussi par le footer).
+// Polices : app/globals.css (titres Helvers, textes Volkhov) ; Chakra Petch (boutons) chargée dans app/layout.tsx.
 import './accueil.css';
 
 import HeroIntro from './HeroIntro';

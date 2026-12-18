@@ -74,8 +74,8 @@
 .bo-chars__arrow img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .bo-chars__arrow:hover { background: #e3b67e; }
 .bo-chars__name { margin: 0; min-width: 240px; text-align: center; }
-.bo-chars__name strong { display: block; font: 700 22px/1.2 'Chakra Petch', system-ui, sans-serif; letter-spacing: .04em; }
-.bo-chars__name span { display: block; margin-top: 2px; font: 600 12px/1.4 'Chakra Petch', system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #cf9f66; }
+.bo-chars__name strong { display: block; font: 700 22px/1.2 var(--police-titre); letter-spacing: .04em; }
+.bo-chars__name span { display: block; margin-top: 2px; font: 700 12px/1.4 var(--police-texte); letter-spacing: .22em; text-transform: uppercase; color: #cf9f66; }
 
 .bo-chars__dots { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
 .bo-chars__dots button {
