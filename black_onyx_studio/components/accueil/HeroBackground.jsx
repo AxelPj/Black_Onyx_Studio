@@ -37,34 +37,34 @@ function preparer(src, carte) {
   return { src, debut, ordre };
 }
 
-// croissance : carte de pousse en niveaux de gris, même taille que les ronces (sombre = pousse tôt, clair = tard).
-// Sans elle les ronces arrivent juste en fondu. À mettre en premier enfant du hero (position: relative).
-export default function HeroBackground({ play = false, done = false, ronces, croissance }) {
+// Une image qui pousse (ronces, dessin) : chaque pixel apparaît à son étape, lue dans la carte de pousse
+// (niveaux de gris, même taille que l'image : sombre = tôt, clair = tard). Sans carte : fondu simple (CSS).
+function Pousse({ className, src, carte, play, done }) {
   const canvasRef = useRef(null);
   const [donnees, setDonnees] = useState(null);
-  const pousse = Boolean(ronces && croissance) && !done;
+  const pousse = Boolean(src && carte) && !done;
 
   // Chargement de l'image et de la carte, puis tri des pixels par étape
   useEffect(() => {
     if (!pousse) return undefined;
     let annule = false;
-    Promise.all([chargerImage(ronces), chargerImage(croissance)])
+    Promise.all([chargerImage(src), chargerImage(carte)])
       .then(([r, c]) => { if (!annule) setDonnees(preparer(lirePixels(r), lirePixels(c))); })
       .catch(() => {});
     return () => { annule = true; };
-  }, [pousse, ronces, croissance]);
+  }, [pousse, src, carte]);
 
   // Pousse : à chaque image, on révèle les pixels des étapes atteintes ; ceux du front apparaissent en fondu
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!play || !donnees || !canvas) return undefined;
-    const { src, debut, ordre } = donnees;
-    const { width: w, height: h } = src;
+    const { src: px, debut, ordre } = donnees;
+    const { width: w, height: h } = px;
     canvas.width = w;
     canvas.height = h;
     const ctx = canvas.getContext('2d');
     const sortie = ctx.createImageData(w, h);
-    const s = src.data;
+    const s = px.data;
     const o = sortie.data;
     let plein = 0; // étapes déjà entièrement révélées
     let raf = 0;
@@ -91,15 +91,23 @@ export default function HeroBackground({ play = false, done = false, ronces, cro
     return () => cancelAnimationFrame(raf);
   }, [play, donnees]);
 
-  const cls = `bo-hbg${play ? ' is-playing' : ''}${done ? ' is-done' : ''}${pousse ? ' pousse' : ''}`;
+  return (
+    <div className={`bo-hbg__pousse ${className}${pousse ? ' pousse' : ''}`}>
+      {pousse ? <canvas ref={canvasRef} /> : <img src={src} alt="" />}
+    </div>
+  );
+}
+
+// ronces / croissance : les ronces de la moitié droite et leur carte de pousse (chacune depuis sa racine).
+// dessin / dessinCroissance : le dessin de la moitié gauche, qui se dessine du bas vers le haut en même temps.
+// À mettre en premier enfant du hero (position: relative).
+export default function HeroBackground({ play = false, done = false, ronces, croissance, dessin, dessinCroissance }) {
+  const cls = `bo-hbg${play ? ' is-playing' : ''}${done ? ' is-done' : ''}`;
   return (
     <div className={cls} aria-hidden="true">
       <div className="bo-hbg__real" />
-      {ronces && (
-        <div className="bo-hbg__ronces">
-          {pousse ? <canvas ref={canvasRef} /> : <img src={ronces} alt="" />}
-        </div>
-      )}
+      {ronces && <Pousse className="bo-hbg__ronces" src={ronces} carte={croissance} play={play} done={done} />}
+      {dessin && <Pousse className="bo-hbg__dessin" src={dessin} carte={dessinCroissance} play={play} done={done} />}
     </div>
   );
 }

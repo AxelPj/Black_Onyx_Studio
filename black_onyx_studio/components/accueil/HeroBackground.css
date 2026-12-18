@@ -19,6 +19,14 @@
 .bo-hbg__ronces img, .bo-hbg__ronces canvas {
   position: absolute; right: 0; bottom: 0; height: 80%; width: auto; max-width: none; aspect-ratio: 1402 / 969;
 }
+/* Dessin du personnage (dessin-hero.webp, 542 × 1300, sans cadre) : à gauche, en face des ronces.
+   Le dessin s'arrête net en bas (jambes coupées) : il descend sous le bas du hero, qui le coupe, pour que ça ne se voie pas. */
+.bo-hbg__dessin { position: absolute; inset: 0; }
+.bo-hbg__dessin img, .bo-hbg__dessin canvas {
+  position: absolute; left: max(16px, 6vw); bottom: -6%; height: 84%; width: auto; max-width: none; aspect-ratio: 542 / 1300;
+}
+/* Téléphone : pas de dessin (il passerait derrière le titre et les boutons) */
+@media (max-width: 800px) { .bo-hbg__dessin { display: none; } }
 
 
 /* ---------- Animation ----------
@@ -28,10 +36,10 @@
    0 → 2.4 s : les ronces poussent, chacune depuis sa racine (canvas, voir HeroBackground.jsx ;
                ordre de pousse = ronces-hero-croissance.png). Sans carte de pousse : fondu simple. */
 .bo-hbg:not(.is-playing):not(.is-done) .bo-hbg__real,
-.bo-hbg:not(.is-playing):not(.is-done) .bo-hbg__ronces { opacity: 0; }
+.bo-hbg:not(.is-playing):not(.is-done) .bo-hbg__pousse { opacity: 0; }
 
 .bo-hbg.is-playing .bo-hbg__real     { animation: bo-hbg-fade 2.4s ease-in-out both; }
-.bo-hbg.is-playing:not(.pousse) .bo-hbg__ronces { animation: bo-hbg-fade 2.4s ease-in-out both; }
+.bo-hbg.is-playing .bo-hbg__pousse:not(.pousse) img { animation: bo-hbg-fade 2.4s ease-in-out both; }
 
 @keyframes bo-hbg-fade       { from { opacity: 0; } to { opacity: 1; } }
 

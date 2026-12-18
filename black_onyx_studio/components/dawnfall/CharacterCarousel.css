@@ -1,6 +1,6 @@
 /* Section personnages : carrousel 3D */
 .bo-chars {
-  --w: min(560px, 78vw);
+  --w: min(760px, 86vw); /* largeur d'une carte (était min(560px, 78vw)) ; images 800 × 450 */
   position: relative;
   padding: clamp(48px, 8vw, 110px) 0 clamp(40px, 6vw, 80px);
   overflow: hidden;
