@@ -1,13 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { PERSOS, PLANCHE } from './persosSol';
+import { PERSOS, PLANCHE } from './persosPlaces';
 import './PersosSol.css';
 
 // Personnages de DawnFall animés, éparpillés sur le sol d'un décor 480 × 270 (paysage du Studio, forêt de Soutiens :
 // même scène, même chemin). À mettre dans le plan du décor ; le parent fixe --s, --ox et --oy (voir PersosSol.css).
 // Animations en pause quand le décor est hors de l'écran.
-// scene : 'soutiens' pour prendre les places propres à la section Soutiens quand un personnage en a (persosSol.js).
+// scene : 'soutiens' pour prendre les places propres à la section Soutiens quand un personnage en a (persosPlaces.js).
 export default function PersosSol({ className = '', scene = null }) {
   // du fond vers l'avant (y croissant) : ceux de devant passent par-dessus
   const persos = PERSOS.map((q) => {

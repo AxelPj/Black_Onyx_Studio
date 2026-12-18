@@ -1,4 +1,4 @@
-/* Personnages animés posés sur le sol d'un décor en pixel art 480 × 270 (PersosSol.jsx, places dans persosSol.js).
+/* Personnages animés posés sur le sol d'un décor en pixel art 480 × 270 (PersosSol.jsx, places dans persosPlaces.js).
    Le parent fixe le cadrage du décor : --s = taille d'un pixel du décor à l'écran (comme l'image en cover),
    --ox / --oy = son object-position (0,5 = centré, 1 = calé en bas). Un point (x, y) du décor est alors à
    ox × (100 % − 480 s) + x × s du bord gauche et à oy × (100 % − 270 s) + y × s du haut.

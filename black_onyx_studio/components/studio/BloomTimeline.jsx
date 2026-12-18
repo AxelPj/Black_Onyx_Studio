@@ -49,10 +49,12 @@ const IMG = {
 };
 
 // Mise en page selon la largeur : échelle des dessins, position de la tige, segments par étape.
-function calculer(largeur, introPx, nbEtapes, cotes, suitePx = 0) {
+// hauteurCarte : la plus haute des cartes (écran étroit : toutes les cartes sont dans la même colonne).
+function calculer(largeur, introPx, nbEtapes, cotes, hauteurCarte = 0, suitePx = 0) {
   const etroit = largeur < 1100;
   const k = etroit ? (largeur < 600 ? 0.075 : 0.11) : 0.2;
-  const parEtape = etroit ? 4 : 2; // segments entre deux étapes (téléphone : cartes plus hautes, plus de tige)
+  // segments entre deux étapes (téléphone : cartes plus hautes, plus de tige ; davantage si une carte est très longue)
+  const parEtape = etroit ? Math.max(4, Math.ceil((hauteurCarte + 32) / (ART.seg.periode * k))) : 2;
   const axeX = etroit ? (ART.axe - ART.pot.x) * k + 10 : largeur / 2; // étroit : le pot entier, collé au bord gauche
   const X = (ax) => axeX + (ax - ART.axe) * k;
   const Y = (ay) => introPx + (ay - ART.haut) * k;
@@ -100,7 +102,8 @@ export default function BloomTimeline({ events: all = [], intro = '32vh' }) {
     const maj = () => {
       const el = wrap.current;
       if (!el || !introRef.current) return; // page quittée (navigation) : rien à recalculer
-      const args = [el.clientWidth, introRef.current.offsetHeight, events.length, cotes];
+      const hauteurCarte = Math.max(0, ...[...el.querySelectorAll('.bo-tl__card--banniere')].map((c) => c.offsetHeight));
+      const args = [el.clientWidth, introRef.current.offsetHeight, events.length, cotes, hauteurCarte];
       // place entre le bas de la frise et le bas de la page (sans jamais allonger la page)
       const finPage = document.documentElement.scrollHeight;
       const basFrise = el.getBoundingClientRect().top + window.scrollY + calculer(...args).hauteur;
@@ -109,6 +112,7 @@ export default function BloomTimeline({ events: all = [], intro = '32vh' }) {
     maj();
     const ro = new ResizeObserver(maj);
     ro.observe(wrap.current);
+    wrap.current.querySelectorAll('.bo-tl__card--banniere').forEach((c) => ro.observe(c)); // hauteur des cartes (police chargée, texte)
     return () => ro.disconnect();
   }, [events.length, cleCotes]);
 

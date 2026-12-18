@@ -35,6 +35,9 @@
   transition: opacity .25s .2s, clip-path 1.1s .2s cubic-bezier(.33, .8, .3, 1);
 }
 .is-open .bo-tl__card--banniere { clip-path: inset(0); }
+/* Textes longs (dates comme « MID-FEBRUARY 2026 », mots longs) : passent à la ligne au lieu de sortir de la bannière */
+.bo-tl__card--banniere { overflow-wrap: anywhere; }
+.bo-tl__card--banniere .bo-tl__date { white-space: normal; text-wrap: balance; }
 .bo-tl__card--banniere > :not(.bo-tl__fond) { position: relative; z-index: 1; }
 .bo-tl__fond { position: absolute; inset: 0; display: flex; flex-direction: column; }
 .bo-tl__fond > * { flex: none; background: center / 100% 100% no-repeat; }

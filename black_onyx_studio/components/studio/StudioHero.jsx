@@ -4,7 +4,7 @@ import { preload } from 'react-dom';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import './StudioHero.css';
 import PersosSol from '../commun/PersosSol';
-import { PLANCHE } from '../commun/persosSol';
+import { PLANCHE } from '../commun/persosPlaces';
 
 const HERO = '/studio/hero';
 const fond = `${HERO}/fond.webp`;
