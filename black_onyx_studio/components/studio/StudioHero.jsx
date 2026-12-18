@@ -4,16 +4,11 @@ import { preload } from 'react-dom';
 import { useEffect } from 'react';
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import './StudioHero.css';
+import PersosSol from '../commun/PersosSol';
+import { PLANCHE } from '../commun/persosSol';
 
 const HERO = '/studio/hero';
 const fond = `${HERO}/fond.webp`;
-// Les 3 rangées de la planche de personnages, du fond vers l'avant (pixel art à l'échelle 1, comme le paysage ;
-// tailles et places dans StudioHero.css). d : suit plus la souris ; vitesse : reste plus en arrière au défilement
-const RANGEES = [
-  { src: `${HERO}/persos-1.webp`, d: 0.35, vitesse: 0.22, cls: 'is-fond' },
-  { src: `${HERO}/persos-2.webp`, d: 0.6, vitesse: 0.12, cls: 'is-milieu' },
-  { src: `${HERO}/persos-3.webp`, d: 0.9, vitesse: 0.04, cls: 'is-devant' },
-];
 const RESSORT = { stiffness: 50, damping: 20 };
 
 // Un plan : suit la souris selon sa profondeur d (comme le hero de la page Jeux) et descend moins vite que la page
@@ -25,9 +20,10 @@ function Plan({ d, vitesse, souris, scrollY, as = 'div', ...props }) {
   return <Balise style={{ x, y }} {...props} />;
 }
 
-// Bannière du haut de la page « Notre histoire » : paysage de DawnFall, personnages en 3 rangées et titre, en parallaxe.
+// Bannière du haut de la page « Notre histoire » : paysage de DawnFall, personnages animés sur le sol et titre, en parallaxe.
 export default function StudioHero({ titre }) {
   preload(fond, { as: 'image', fetchPriority: 'high' });
+  preload(PLANCHE.src, { as: 'image' });
   const reduit = useReducedMotion();
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -48,16 +44,14 @@ export default function StudioHero({ titre }) {
     <section className="studio-hero" aria-labelledby="studio-hero-t">
       <Plan {...p} d={0.12} vitesse={0.4} className="studio-hero__fond">
         <img src={fond} alt="" aria-hidden="true" />
+        {/* Personnages animés, posés sur le sol du paysage (dans le même plan : ils bougent avec lui) */}
+        <PersosSol />
       </Plan>
       <motion.div className="studio-hero__titre-boite" style={{ opacity: opaciteTitre }}>
         <Plan {...p} d={0.25} vitesse={0.5} as="h1" id="studio-hero-t" className="studio-hero__titre">
           {titre[0]} <span>{titre[1]}</span>
         </Plan>
       </motion.div>
-      {RANGEES.map((r) => (
-        <Plan key={r.src} {...p} d={r.d} vitesse={r.vitesse} as="img" src={r.src} alt="" aria-hidden="true"
-          className={`studio-hero__persos ${r.cls}`} />
-      ))}
     </section>
   );
 }

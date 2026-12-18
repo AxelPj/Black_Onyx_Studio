@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import { motion, useInView, useReducedMotion } from 'motion/react';
 import Button from '../commun/Button';   // bouton Black Onyx du site (mêmes coins dorés)
+import PersosSol from '../commun/PersosSol'; // personnages animés sur le chemin de la forêt
 import './WishlistFinale.css';
 import { useI18n } from '@/lib/useI18n';
 
@@ -44,6 +45,7 @@ export default function WishlistFinale({ embleme = null /* image au-dessus du ti
           <motion.div className="bo-wish__bg"
             initial={{ scale: 1.25 }} animate={on ? { scale: 1 } : undefined} transition={tWin}>
             <img loading="lazy" src={foret} alt="" />
+            <PersosSol className="bo-wish__persos" scene="soutiens" />
             <div className="bo-wish__rain" />
           </motion.div>
           {/* voile sombre pour lire le titre et les boutons */}

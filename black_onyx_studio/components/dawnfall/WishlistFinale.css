@@ -1,6 +1,6 @@
 /* Dernière section de la page jeu (juste avant l'arche du footer) : zoom automatique à l'arrivée + boutons */
 .bo-wish { position: relative; height: 100vh; background: #07060b; color: #f3e3cc; }
-.bo-wish__stage { position: relative; height: 100%; overflow: hidden; }
+.bo-wish__stage { position: relative; height: 100%; overflow: hidden; container-type: size; }
 
 /* fond : un petit morceau de la forêt qui grossit jusqu'au plein écran et reste affiché */
 .bo-wish__window { position: absolute; inset: 0; overflow: hidden; will-change: clip-path, opacity; }
@@ -10,6 +10,10 @@
   object-fit: cover; object-position: 50% 60%;
   image-rendering: pixelated;
 }
+/* Personnages sur le chemin (PersosSol) : même cadrage que l'image (cover, object-position 50 % 60 %).
+   Un peu assombris et bleutés pour la nuit sous la pluie. */
+.bo-wish__bg { --s: max(100cqw / 480, 100cqh / 270); --ox: .5; --oy: .6; }
+.bo-wish__persos { filter: brightness(.72) saturate(.75) hue-rotate(-8deg); }
 /* pluie légère en CSS */
 .bo-wish__rain {
   position: absolute; inset: -20% 0 0; opacity: .35; pointer-events: none;
@@ -38,7 +42,7 @@
   padding: 0 6vw; text-align: center;
 }
 /* titre + balance remontés, les boutons restent où ils sont */
-.bo-wish__content > .df-embleme, .bo-wish__heading { translate: 0 clamp(-64px, -7vh, -32px); }
+.bo-wish__content > .df-embleme, .bo-wish__heading { translate: 0 clamp(-112px, -12vh, -56px); } /* était clamp(-64px, -7vh, -32px) */
 .bo-wish__heading { margin: 0; filter: drop-shadow(0 6px 20px rgba(0, 0, 0, .6)); } /* cadre parchemin : .df-cadre-titre (dawnfall-page.css) */
 .bo-wish__heading span { margin-left: .25em; color: #aa1c3d; } /* DAWNFALL en rouge du site sur le parchemin */
 .bo-wish__links { display: grid; justify-items: center; gap: 40px; }
@@ -49,6 +53,7 @@
 
 @media (max-width: 760px) {
   .bo-wish__bg img { object-position: 40% 60%; }
+  .bo-wish__bg { --ox: .4; }
 }
 @media (prefers-reduced-motion: reduce) {
   .bo-wish__rain { animation: none; }
