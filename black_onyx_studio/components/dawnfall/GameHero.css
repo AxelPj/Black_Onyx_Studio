@@ -45,7 +45,8 @@
 @media (max-width: 700px) {
   .bo-game-hero { --gh-logo: 76vw; --gh-h: 48vh; }
   /* pas de souris sur mobile : pas de parallaxe, les premiers plans peuvent remonter (leur bas reste sous la ronce de « Histoire ») */
-  .bo-game-hero__fg.is-left { width: 54vw; bottom: 0; }
-  .bo-game-hero__fg.is-right { width: 54vw; bottom: 0; } /* 2 × 54vw moins les débords (-3vw, -4vw) ≈ 100vw : chacun sa moitié */
+  /* plus grands, mais poussés vers l'extérieur : la partie visible de chacun s'arrête au milieu de l'écran (ils ne se croisent pas) */
+  .bo-game-hero__fg.is-left { width: 100vw; left: -44vw; bottom: 0; }
+  .bo-game-hero__fg.is-right { width: 108vw; right: -52vw; bottom: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .bo-game-hero__bg, .bo-game-hero__logo, .bo-game-hero__petals img { animation: none; } }
