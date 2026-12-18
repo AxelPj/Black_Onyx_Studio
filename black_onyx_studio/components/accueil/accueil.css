@@ -216,8 +216,8 @@
 }
 /* Téléphone : vidéo de fond du bas de DawnFall encore moins zoomée (40 % de la hauteur au lieu de 65 %) */
 @media (max-width: 600px) {
-  /* remontée de 12 % : le bas se fond aussi dans l'orangé */
-  .dawnfall__fond video { height: 40%; bottom: 10%;
+  /* remontée de 4 % : le bas se fond aussi dans l'orangé */
+  .dawnfall__fond video { height: 40%; bottom: 4%;
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
             mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent); }
 }
