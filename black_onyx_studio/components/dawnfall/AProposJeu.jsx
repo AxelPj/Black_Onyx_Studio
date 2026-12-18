@@ -14,7 +14,6 @@ export default function AProposJeu() {
   const infos = [
     { label: t.infos.genre, valeur: 'JRPG' },
     { label: t.infos.plateforme, valeur: 'PC' },
-    { label: t.infos.sortie, valeur: '2031' },
   ];
   return (
     <section className="df-apropos" aria-labelledby="df-apropos-t" style={{ '--masque-ronces': RONCE }}>
