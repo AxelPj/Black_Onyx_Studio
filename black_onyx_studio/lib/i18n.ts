@@ -13,7 +13,7 @@ export const estLangue = (l: string): l is Langue => (LANGUES as readonly string
 export const textes = (l: Langue): Textes => TEXTES[l];
 
 // Enlève la langue de l'adresse : /en/studio → /studio. Marche aussi avec /fr/… : côté serveur,
-// usePathname renvoie l'adresse réécrite par le proxy (/fr/jeux), alors que le navigateur voit /jeux
+// usePathname renvoie l'adresse réécrite par le proxy (/fr/dawnfall), alors que le navigateur voit /dawnfall
 export const sansLangue = (chemin: string) => chemin.replace(/^\/(en|fr)(?=\/|$)/, '') || '/';
 
 export const lien = (chemin: string, l: Langue) =>

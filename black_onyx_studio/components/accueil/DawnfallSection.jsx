@@ -52,7 +52,7 @@ export default function DawnfallSection() {
           <div className="dawnfall__texte">
             <TexteEnLignes className="dawnfall__pitch">{pitch}</TexteEnLignes>
             <div className="dawnfall__boutons apparition" style={{ '--delai': '250ms' }}>
-              <Button variant="dark" href={lien('/jeux')}>{t.accueil.decouvrirDawnfall}</Button>
+              <Button variant="dark" href={lien('/dawnfall')}>{t.accueil.decouvrirDawnfall}</Button>
             </div>
           </div>
           <DawnfallVideos className="dawnfall__video apparition apparition--droite" />

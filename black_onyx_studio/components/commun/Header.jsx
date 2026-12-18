@@ -17,7 +17,7 @@ const MENU_MAX_PX = 18;
 const MENU_MIN_PX = 13;
 
 // Pages du menu (libellés : entete.liens des dictionnaires)
-const PAGES = [['accueil', '/'], ['studio', '/studio'], ['jeux', '/jeux']];
+const PAGES = [['accueil', '/'], ['studio', '/studio'], ['jeux', '/dawnfall']];
 // Bouton de langue : libellé écrit dans la langue proposée (pas traduit)
 const AUTRE_LANGUE = { fr: { code: 'en', aria: 'Read this page in English' }, en: { code: 'fr', aria: 'Lire cette page en français' } };
 

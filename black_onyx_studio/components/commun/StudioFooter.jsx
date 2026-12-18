@@ -9,7 +9,7 @@ const icon = '/logo/icon.webp';
 const potion = '/intro/potion.webp';
 
 // Pages du pied de page (libellés : pied.liens des dictionnaires) ; confidentialité et cookies sont des sections des mentions légales
-const PAGES = [['accueil', '/'], ['jeux', '/jeux'], ['studio', '/studio']];
+const PAGES = [['accueil', '/'], ['jeux', '/dawnfall'], ['studio', '/studio']];
 
 // Année du copyright. Avec Cache Components, Next refuse `new Date()` pendant le prérendu :
 // on met la valeur en cache, recalculée chaque jour (la page reste statique).
