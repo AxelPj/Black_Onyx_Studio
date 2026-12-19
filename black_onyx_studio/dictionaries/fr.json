@@ -45,12 +45,12 @@
       "Le",
       "Studio"
     ],
-    "studioTexte": "Black Onyx est un studio indépendant international fondé en France, qui rassemble aussi bien des professionnels chevronnés passionnés que des nouveaux venus, afin de mettre nos talents et notre vision artistique au service d’une narration brute et humaine qui invite les joueurs à réfléchir à leur propre place dans le monde.",
+    "studioTexte": "Black Onyx est un studio international indépendant fondé en France, qui rassemble aussi bien des professionnels passionnés que des nouveaux venus afin de créer des jeux vidéo aux récits captivants et aux graphismes riches.\n\nDans un secteur en constante évolution où l’IA générative devient la norme, nous prenons les choses en main et concevons des jeux vidéo avec beaucoup d’amour et de soin. Nous mettons toute notre émotion, notre créativité et notre enthousiasme dans chaque aspect de notre travail, en nous efforçant d’offrir des expériences uniques et de grande qualité à un prix abordable, pour le plaisir de tous.",
     "photoAlt": "L’équipe de Black Onyx Studio",
     "photoAVenir": "Photo du studio à venir",
     "decouvrirStudio": "Découvrir le studio",
     "reseauxTitre": "Suivez-nous sur les réseaux",
-    "dawnfallPitch": "Un JRPG sombre où la folie divine se heurte à la résilience humaine. Traversez un monde en déclin et battez-vous pour quelque chose de bien plus grand.",
+    "dawnfallPitch": "Un JRPG sombre où la folie divine s'oppose à la résilience humaine. Parcourez un monde en voie de disparition et battez-vous pour quelque chose de bien plus grand encore : votre propre humanité.",
     "ecouterProxima": "Écouter Proxima",
     "videos": [
       "Extrait de DawnFall : le héros face à une géante couronnée dans une forêt sous la pluie",
@@ -65,7 +65,7 @@
     "texte": "Rejoignez la communauté pour échanger avec l’équipe et ne rien manquer de nos projets.",
     "discord": "Rejoindre le Discord",
     "artisteTitre": "Vous êtes artiste ?",
-    "artisteTexte": "Vous êtes spécialisés dans la création de monstres ou dans les univers fantastiques ?\nVous avez une bonne maîtrise du semi-réalisme / du style manga / de l'univers grimdark ?\nContactez-nous"
+    "artisteTexte": "Vous êtes un artiste, un programmeur ou un conteur passionné qui s'appuie sur sa propre créativité et ses mains pour créer quelque chose qui vient du fond du cœur ? N'hésitez pas à nous contacter. \n Nous examinons chaque candidature avec soin et beaucoup d'attention."
   },
   "studio": {
     "titre": [

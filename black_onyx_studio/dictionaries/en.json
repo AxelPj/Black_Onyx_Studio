@@ -34,7 +34,7 @@
     "droits": "Black Onyx Studio. All rights reserved.",
     "legalAria": "Legal Information",
     "mentions": "Legal Disclaimers",
-    "credit": "Site powered by"
+    "credit": "Site distils by"
   },
   "accueil": {
     "introAria": "Introduction",
@@ -45,12 +45,12 @@
       "The",
       "Studio"
     ],
-    "studioTexte": "Black Onyx is an international independent studio founded in France, bringing together both seasoned, passionate professionals and newcomers to put our talents and artistic vision to work in creating raw, human storytelling that invites players to reflect on their own place in the world.",
+    "studioTexte": "Black Onyx is an independent international studio founded in France, bringing together passionate professionals and newcomers alike to create video games with compelling narratives and rich visuals. In an ever-changing industry where generative AI is becoming the norm, we are taking matters into our own hands, crafting video games with utmost love and care. We pour our emotions, creativity, and enthusiasm into every aspect of our work, striving to deliver unique, high-quality experiences at an affordable price for everyone to enjoy.",
     "photoAlt": "The Black Onyx Studio team",
     "photoAVenir": "Studio photo coming soon",
     "decouvrirStudio": "Discover the studio",
     "reseauxTitre": "Follow us on social media",
-    "dawnfallPitch": "A dark JRPG where divine madness clashes with human resilience. Journey through a world in decline and fight for something much greater.",
+    "dawnfallPitch": "A dark JRPG where divine madness clashes with human resilience. Journey through a dying world and fight for something much greater : Your own humanity.",
     "ecouterProxima": "Listen to Proxima",
     "videos": [
       "DawnFall clip: the hero facing a crowned giant in a rainy forest",
@@ -65,7 +65,7 @@
     "texte": "Join the community to interact with the team and stay up to date on our projects.",
     "discord": "Join Discord",
     "artisteTitre": "Are you an artist?",
-    "artisteTexte": "Do you specialize in creating monsters or fantasy worlds?\nAre you skilled in semi-realism, manga style, or the grimdark genre?\nContact us"
+    "artisteTexte": "Are you a passionate artist, programmer, or storyteller who relies on your own creativity and hands to craft something straight from your heart? \nDon’t hesitate to contact us. We review every application carefully and with lots of love."
   },
   "studio": {
     "titre": [
