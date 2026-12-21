@@ -45,11 +45,15 @@
 .bo-wish__content > .df-embleme, .bo-wish__heading { translate: 0 clamp(-112px, -12vh, -56px); } /* était clamp(-64px, -7vh, -32px) */
 .bo-wish__heading { margin: 0; filter: drop-shadow(0 6px 20px rgba(0, 0, 0, .6)); } /* cadre parchemin : .df-cadre-titre (dawnfall-page.css) */
 .bo-wish__heading span { margin-left: .25em; color: #aa1c3d; } /* DAWNFALL en rouge du site sur le parchemin */
-.bo-wish__links { display: grid; justify-items: center; gap: 40px; }
-.bo-wish__secondary { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; }
-/* boutons contour : petit fond sombre pour rester lisibles sur la forêt */
-.bo-wish__secondary .bouton { background: rgba(12, 9, 16, .5); }
-.bo-wish__secondary .bouton:hover { background: rgba(211, 160, 104, .15); }
+/* bandeau « bientôt disponible » (pas un bouton : rien à cliquer tant que Kickstarter et Steam ne sont pas ouverts) */
+.bo-wish__bandeau {
+  margin: 0; display: grid; gap: 6px; padding: 16px clamp(32px, 8vw, 96px);
+  background: linear-gradient(90deg, transparent, rgba(12, 9, 16, .78) 18%, rgba(12, 9, 16, .78) 82%, transparent);
+  border-block: 1px solid rgba(211, 160, 104, .7);
+  text-transform: uppercase; letter-spacing: .14em;
+}
+.bo-wish__bandeau-titre { font-size: clamp(18px, 2.2vw, 26px); font-weight: 700; color: #d3a068; }
+.bo-wish__bandeau-plateformes { font-size: clamp(13px, 1.3vw, 16px); color: var(--couleur-parchemin); }
 
 @media (max-width: 760px) {
   .bo-wish__bg img { object-position: 40% 60%; }

@@ -2,7 +2,6 @@
 
 import { useRef } from 'react';
 import { motion, useInView, useReducedMotion } from 'motion/react';
-import Button from '../commun/Button';   // bouton Black Onyx du site (mêmes coins dorés)
 import PersosSol from '../commun/PersosSol'; // personnages animés sur le chemin de la forêt
 import './WishlistFinale.css';
 import { useI18n } from '@/lib/useI18n';
@@ -10,17 +9,12 @@ import { useI18n } from '@/lib/useI18n';
 // décor du jeu (pixel art 480 × 270, agrandi en CSS)
 const foret = '/dawnfall/foret.webp';
 
-/* Liens : remplace les href par les vrais liens */
-const KICKSTARTER = 'https://www.kickstarter.com/';
-const STEAM = 'https://store.steampowered.com/';
-const STEAM_WISHLIST = 'https://store.steampowered.com/';
+// Kickstarter et Steam pas encore ouverts : bandeau « bientôt disponible » à la place des boutons (remettre des Button avec les vrais liens à l'ouverture)
 
 // Inspiré du « Scroll Zoom Hero » de motion.dev mais en automatique : dès que la section arrive à l'écran,
 // le petit bout de forêt du milieu grossit jusqu'au plein écran, puis le titre et les boutons apparaissent par-dessus.
 export default function WishlistFinale({ embleme = null /* image au-dessus du titre (ex. la balance) */ }) {
   const t = useI18n().t.jeux;
-  const primary = { label: t.kickstarter, href: KICKSTARTER };
-  const links = [{ label: t.wishlist, href: STEAM_WISHLIST }, { label: t.pageSteam, href: STEAM }];
   const ref = useRef(null);
   const reduce = useReducedMotion();
 
@@ -53,25 +47,17 @@ export default function WishlistFinale({ embleme = null /* image au-dessus du ti
             initial={{ opacity: 0 }} animate={on ? { opacity: 1 } : undefined} transition={tEnd(1.4)} />
         </motion.div>
 
-        {/* fin : titre et boutons par-dessus la forêt */}
+        {/* fin : titre et bandeau par-dessus la forêt */}
         <motion.div className="bo-wish__content"
           initial={{ opacity: 0, y: 30 }} animate={on ? { opacity: 1, y: 0 } : undefined} transition={tEnd(1.6)}
           style={{ pointerEvents: on ? 'auto' : 'none' }}>
           {embleme && <img loading="lazy" className="df-embleme" src={embleme} alt="" aria-hidden="true" />}
           {/* Titre dans le cadre parchemin, comme « Histoire » et « Personnages » */}
           <h2 className="bo-wish__heading df-cadre-titre df-cadre-titre--long">{t.soutiens[0]}<span>{t.soutiens[1]}</span></h2>
-          <div className="bo-wish__links">
-            <Button variant="gold" href={primary.href} target="_blank" rel="noopener noreferrer">{primary.label}</Button>
-            {links.length > 0 && (
-              <div className="bo-wish__secondary">
-                {links.map((l) => (
-                  <Button key={l.label} variant="ghost-gold" size="sm" href={l.href} target="_blank" rel="noopener noreferrer">
-                    {l.label}
-                  </Button>
-                ))}
-              </div>
-            )}
-          </div>
+          <p className="bo-wish__bandeau">
+            <span className="bo-wish__bandeau-titre">{t.bientot}</span>
+            <span className="bo-wish__bandeau-plateformes">{t.plateformes}</span>
+          </p>
         </motion.div>
       </div>
     </section>
