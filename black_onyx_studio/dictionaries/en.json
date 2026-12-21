@@ -1,9 +1,12 @@
 {
   "meta": {
     "titre": "Black Onyx Studio",
+    "titreAccueil": "Black Onyx Studio – DawnFall, a Dark Fantasy JRPG",
+    "dawnfallDescription": "DawnFall – Flowers & Thorns, the dark fantasy JRPG by Black Onyx Studio. Discover the story, the characters and the gameplay, coming soon to Kickstarter and Steam.",
+    "studioDescription": "The story of Black Onyx Studio, an independent video game studio founded in France, and of the making of DawnFall, its dark fantasy JRPG.",
     "description": "Black Onyx Studio, an independent video game studio founded in France, is developing DawnFall, a dark fantasy JRPG.",
     "studio": "Our Story",
-    "jeux": "DawnFall",
+    "jeux": "DawnFall – Dark Fantasy JRPG",
     "mentions": "Legal Notices",
     "mentionsDescription": "Legal notices, intellectual property, personal data, and cookies for the Black Onyx Studio website."
   },

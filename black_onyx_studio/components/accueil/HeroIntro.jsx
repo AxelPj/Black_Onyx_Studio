@@ -71,6 +71,8 @@ export default function HeroIntro() {
       {/* La ronce vers la section Studio est la découpe du haut de cette section (StudioSection.jsx) */}
 
       <section className="intro__contenu" aria-label={t.accueil.introAria}>
+        {/* le titre animé est un canvas : le nom du studio en texte pour les moteurs de recherche */}
+        <h1 className="sr-only">Black Onyx Studio</h1>
         <div ref={gifBoxRef} className="intro__titre-anime">
           {staticFinal ? (
             <img className="pixel-net" src={finalFrame} alt="Black Onyx Studio" />

@@ -104,8 +104,10 @@ export default function BloomTimeline({ events: all = [], intro = '32vh' }) {
       if (!el || !introRef.current) return; // page quittée (navigation) : rien à recalculer
       const hauteurCarte = Math.max(0, ...[...el.querySelectorAll('.bo-tl__card--banniere')].map((c) => c.offsetHeight));
       const args = [el.clientWidth, introRef.current.offsetHeight, events.length, cotes, hauteurCarte];
-      // place entre le bas de la frise et le bas de la page (sans jamais allonger la page)
-      const finPage = document.documentElement.scrollHeight;
+      // place entre le bas de la frise et le bas de la page (sans jamais allonger la page).
+      // Hauteur du body et pas scrollHeight : scrollHeight compte la tige déjà posée, qui dépasse ; si la frise
+      // raccourcit (cartes recalculées en mise en page étroite), la tige gardait son ancienne longueur, sous le footer.
+      const finPage = document.body.offsetHeight;
       const basFrise = el.getBoundingClientRect().top + window.scrollY + calculer(...args).hauteur;
       setGeo(calculer(...args, Math.max(0, finPage - basFrise - 2)));
     };

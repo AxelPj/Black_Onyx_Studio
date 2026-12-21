@@ -56,7 +56,7 @@ export default function GameHero() {
         <img src={`${HERO}/michael.webp`} alt={t.jeux.michaelAlt} />
       </Plan>
       <Plan {...plan} d={0.45} vitesse={0.22} className="bo-game-hero__logo-wrap">
-        <img className="bo-game-hero__logo" src={logo} alt="DawnFall — Flowers & Thorns" />
+        <h1><img className="bo-game-hero__logo" src={logo} alt="DawnFall — Flowers & Thorns" /></h1>
       </Plan>
       <Plan {...plan} d={1} as="img" className="bo-game-hero__fg is-left" src={`${HERO}/premier-plan-tulipes.webp`} alt="" aria-hidden="true" />
       <Plan {...plan} d={1.2} as="img" className="bo-game-hero__fg is-right" src={`${HERO}/premier-plan-ronces.webp`} alt="" aria-hidden="true" />

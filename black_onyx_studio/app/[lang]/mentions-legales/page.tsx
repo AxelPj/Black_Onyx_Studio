@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import RingDivider from "@/components/accueil/RingDivider";
 import { estLangue, textes, type Langue } from "@/lib/i18n";
+import { alternates } from "@/lib/seo";
 import fr from "@/dictionaries/mentions/fr.json";
 import en from "@/dictionaries/mentions/en.json";
 import "./mentions-legales.css";
@@ -13,8 +14,9 @@ const EMAIL = "Team@blackonyxstudio.com"; // contact du studio (le même que la 
 const langue = (l: string): Langue => (estLangue(l) ? l : "fr");
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/mentions-legales">): Promise<Metadata> {
-  const t = textes(langue((await params).lang)).meta;
-  return { title: t.mentions, description: t.mentionsDescription };
+  const l = langue((await params).lang);
+  const t = textes(l).meta;
+  return { title: t.mentions, description: t.mentionsDescription, alternates: alternates("/mentions-legales", l) };
 }
 
 // Petit balisage dans les textes du dico (DeepL le garde tel quel) :
