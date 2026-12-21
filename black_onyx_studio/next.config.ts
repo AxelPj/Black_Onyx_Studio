@@ -5,8 +5,8 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+  // cacheComponents (et partialPrefetching, qui en dépend) désactivés : pas encore pris en charge par OpenNext
+  // sur Cloudflare, toutes les pages y répondaient 500. À réactiver quand OpenNext le gérera.
   turbopack: {
     rules: {
       "*.css": {

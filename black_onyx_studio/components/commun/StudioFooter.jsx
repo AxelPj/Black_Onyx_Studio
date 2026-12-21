@@ -1,4 +1,3 @@
-import { cacheLife } from 'next/cache';
 import Link from 'next/link';
 import { lien, textes } from '@/lib/i18n';
 import './StudioFooter.css';
@@ -11,13 +10,8 @@ const potion = '/intro/potion.webp';
 // Pages du pied de page (libellés : pied.liens des dictionnaires) ; confidentialité et cookies sont des sections des mentions légales
 const PAGES = [['accueil', '/'], ['jeux', '/dawnfall'], ['studio', '/studio']];
 
-// Année du copyright. Avec Cache Components, Next refuse `new Date()` pendant le prérendu :
-// on met la valeur en cache, recalculée chaque jour (la page reste statique).
-async function CurrentYear() {
-  'use cache';
-  cacheLife('days');
-  return new Date().getFullYear();
-}
+// Année du copyright, figée au build (pages statiques) : un nouveau déploiement la met à jour.
+const annee = new Date().getFullYear();
 
 export default function StudioFooter({ lang = 'fr', socials = RESEAUX }) {
   const t = textes(lang).pied;
@@ -51,7 +45,7 @@ export default function StudioFooter({ lang = 'fr', socials = RESEAUX }) {
           </ul>
 
           <div className="pied-de-page__bas">
-            <span>© <CurrentYear /> {t.droits}</span>
+            <span>© {annee} {t.droits}</span>
             <nav className="pied-de-page__mentions" aria-label={t.legalAria}>
               {legal.map((l) => (
                 <Link key={l.href} className="pied-de-page__lien pied-de-page__lien--petit" href={l.href}>{l.label}</Link>
