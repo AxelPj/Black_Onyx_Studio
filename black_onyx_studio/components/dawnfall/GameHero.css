@@ -45,8 +45,11 @@
 @media (max-width: 700px) {
   .bo-game-hero { --gh-logo: 76vw; --gh-h: 48vh; }
   /* pas de souris sur mobile : pas de parallaxe, les premiers plans peuvent remonter (leur bas reste sous la ronce de « Histoire ») */
-  /* plus grands, mais poussés vers l'extérieur : la partie visible de chacun s'arrête au milieu de l'écran (ils ne se croisent pas) */
-  .bo-game-hero__fg.is-left { width: 100vw; left: -44vw; bottom: 0; }
-  .bo-game-hero__fg.is-right { width: 108vw; right: -52vw; bottom: 0; }
+  /* étirés en hauteur (pas en largeur) depuis leur bas pour monter plus haut ; écartés vers les bords pour ne pas se chevaucher */
+  .bo-game-hero__fg { scale: 1 1.4; transform-origin: 50% 100%; }
+  .bo-game-hero__fg.is-left { width: 100vw; left: -35vw; bottom: 0; }
+  .bo-game-hero__fg.is-right { width: 108vw; right: -40vw; bottom: 0; }
+  .bo-game-hero__petals { width: 130vw; left: -15vw; } /* un peu plus grands que sur ordinateur (110vw) */
 }
+.bo-game-hero.est-cache :is(.bo-game-hero__bg, .bo-game-hero__logo), .bo-game-hero__calque-petales.est-cache img { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .bo-game-hero__bg, .bo-game-hero__logo, .bo-game-hero__petals img { animation: none; } }

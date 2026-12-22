@@ -1,8 +1,8 @@
 'use client';
 
 import { preload } from 'react-dom';
-import { useEffect } from 'react';
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
+import { useRef } from 'react';
+import { motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import './GameHero.css';
 import { useI18n } from '@/lib/useI18n';
 
@@ -32,6 +32,8 @@ export default function GameHero() {
   preload(banner, { as: 'image', fetchPriority: 'high' });
   const { t } = useI18n();
   const reduit = useReducedMotion();
+  const ref = useRef(null);
+  const visible = useInView(ref); // hors écran : animations en pause
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const sx = useSpring(mx, RESSORT);
@@ -39,17 +41,15 @@ export default function GameHero() {
   const { scrollY } = useScroll();
   const defil = useTransform(scrollY, (s) => (reduit ? 0 : Math.min(s, 1200))); // au-delà, le hero est sorti de l'écran
 
-  useEffect(() => {
-    if (reduit) return undefined;
-    const suivre = (e) => { mx.set(e.clientX / innerWidth - 0.5); my.set(e.clientY / innerHeight - 0.5); };
-    addEventListener('mousemove', suivre);
-    return () => removeEventListener('mousemove', suivre);
-  }, [reduit, mx, my]);
+  // suit la souris seulement au-dessus du hero ; en sortant, les plans reviennent doucement au centre
+  const suivre = (e) => { if (!reduit) { mx.set(e.clientX / innerWidth - 0.5); my.set(e.clientY / innerHeight - 0.5); } };
+  const recentrer = () => { mx.set(0); my.set(0); };
 
   const plan = { sx, sy, defil };
   return (
     <>
-    <section className="bo-game-hero" style={{ '--bo-gh-bg': `url(${banner})` }}>
+    <section ref={ref} className={`bo-game-hero${visible ? '' : ' est-cache'}`} style={{ '--bo-gh-bg': `url(${banner})` }}
+      onMouseMove={suivre} onMouseLeave={recentrer}>
       <Plan {...plan} d={0.15} vitesse={0.45} className="bo-game-hero__bgwrap"><div className="bo-game-hero__bg" /></Plan>
       <div className="bo-game-hero__vignette" />
       <Plan {...plan} d={0.3} vitesse={0.32} className="bo-game-hero__michael">
@@ -62,7 +62,7 @@ export default function GameHero() {
       <Plan {...plan} d={1.2} as="img" className="bo-game-hero__fg is-right" src={`${HERO}/premier-plan-ronces.webp`} alt="" aria-hidden="true" />
     </section>
     {/* Pétales hors de la section : calque à part, au-dessus du header (voir .bo-game-hero__calque-petales) */}
-    <div className="bo-game-hero__calque-petales" aria-hidden="true">
+    <div className={`bo-game-hero__calque-petales${visible ? '' : ' est-cache'}`} aria-hidden="true">
       <Plan {...plan} d={1.5} className="bo-game-hero__petals">
         <img src={`${HERO}/petales.webp`} alt="" />
       </Plan>

@@ -93,6 +93,7 @@ export default function CharacterCarousel({ characters = CHARACTERS, heading = n
                 zIndex: 100 - a,
                 '--delay': approaching ? '.32s' : '0s',
                 opacity: a > 3 ? 0 : 1,
+                visibility: a > 3 ? 'hidden' : 'visible', // cachée : plus dessinée du tout
                 pointerEvents: a > 3 ? 'none' : 'auto',
               }}>
               <img loading={proche ? 'eager' : 'lazy'} src={c.src} alt="" draggable="false" />

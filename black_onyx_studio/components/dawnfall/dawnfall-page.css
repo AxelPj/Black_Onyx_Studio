@@ -51,10 +51,13 @@
 /* Personnages (CharacterCarousel.jsx) :
    isolation : les z-index des cartes (jusqu'à 100) restent dans le carrousel */
 /* Personnages : haut découpé en ronce (comme « Histoire »), remonte de --df-sep-h sur le bas de « Histoire » */
-.df-page__persos { position: relative; z-index: 2; margin-top: calc(-1 * var(--df-sep-h));
+/* Masque et fond sur un ::before : un masque sur le parent des cartes animées faisait recalculer toute la section à chaque image */
+.df-page__persos { position: relative; z-index: 2; margin-top: calc(-1 * var(--df-sep-h)); }
+.df-page__persos::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 55%, #2a1418, #050505 70%); /* fond de .bo-chars */
   -webkit-mask: var(--masque-ronces) top / 100% var(--df-sep-h) no-repeat, linear-gradient(#000, #000) 0 calc(var(--df-sep-h) - 1px) / 100% 100% no-repeat;
           mask: var(--masque-ronces) top / 100% var(--df-sep-h) no-repeat, linear-gradient(#000, #000) 0 calc(var(--df-sep-h) - 1px) / 100% 100% no-repeat; }
-.df-page__persos .bo-chars { padding-top: calc(var(--df-sep-h) + clamp(32px, 6vw, 80px)); }
+.df-page__persos .bo-chars { background: none; padding-top: calc(var(--df-sep-h) + clamp(32px, 6vw, 80px)); }
 .df-page .bo-chars { isolation: isolate; }
 /* Arche noire : remonte sur le bas de la section finale (WishlistFinale) */
 .df-page__arche { position: relative; z-index: 3; line-height: 0; margin-top: -160px; margin-bottom: -1px; }

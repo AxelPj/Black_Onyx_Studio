@@ -21,6 +21,7 @@ export default function WishlistFinale({ embleme = null /* image au-dessus du ti
   // l'animation se lance toute seule quand la section est presque entièrement à l'écran (80 %, une seule fois)
   const inView = useInView(ref, { once: true, amount: 0.8 });
   const on = inView || reduce;
+  const visible = useInView(ref); // pluie en pause hors écran
   const ease = [0.22, 1, 0.36, 1];
 
   /* 1. on arrive : on ne voit qu'un petit morceau de la forêt, au centre
@@ -30,7 +31,7 @@ export default function WishlistFinale({ embleme = null /* image au-dessus du ti
   const tEnd = (d) => (reduce ? { duration: 0 } : { duration: 0.8, ease, delay: d });
 
   return (
-    <section ref={ref} className="bo-wish" aria-label={t.liensAria}>
+    <section ref={ref} className={`bo-wish${visible ? '' : ' est-cache'}`} aria-label={t.liensAria}>
       <div className="bo-wish__stage">
         <motion.div className="bo-wish__window" aria-hidden="true"
           initial={{ clipPath: 'inset(36% 36% 36% 36% round 14px)' }}

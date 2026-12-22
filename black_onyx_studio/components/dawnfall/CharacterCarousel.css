@@ -43,8 +43,8 @@
   transition:
     transform .55s cubic-bezier(.3, .1, .2, 1) var(--delay, 0s),
     opacity .45s,
+    visibility .45s,
     z-index 0s .3s;
-  -webkit-box-reflect: below 6px linear-gradient(transparent 55%, rgba(0, 0, 0, .22));
 }
 /* Cartes du fond assombries par un voile noir (opacité animée par la carte graphique) et pas par filter: brightness(),
    qui faisait redessiner les 13 cartes, leur reflet et leur ombre à chaque image : ~17 images/s au lieu de 60 sur ordinateur. */
@@ -98,6 +98,6 @@
   .bo-chars__heading { font-size: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bo-chars__card { transition: opacity .3s, z-index 0s; }
+  .bo-chars__card { transition: opacity .3s, visibility .3s, z-index 0s; }
   .bo-chars__card::after { transition: none; }
 }

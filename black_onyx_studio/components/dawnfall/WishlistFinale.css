@@ -13,7 +13,8 @@
 /* Personnages sur le chemin (PersosSol) : même cadrage que l'image (cover, object-position 50 % 60 %).
    Un peu assombris et bleutés pour la nuit sous la pluie. */
 .bo-wish__bg { --s: max(100cqw / 480, 100cqh / 270); --ox: .5; --oy: .6; }
-.bo-wish__persos { filter: brightness(.72) saturate(.75) hue-rotate(-8deg); }
+/* sur chaque personnage et pas sur le calque plein écran : sinon tout l'écran est refiltré à chaque image d'un personnage */
+.bo-wish__persos .persos-sol__perso { filter: brightness(.72) saturate(.75) hue-rotate(-8deg); }
 /* pluie légère en CSS */
 .bo-wish__rain {
   position: absolute; inset: -20% 0 0; opacity: .35; pointer-events: none;
@@ -25,6 +26,7 @@
           mask-image: repeating-linear-gradient(180deg, #000 0 26px, transparent 26px 70px);
   animation: bo-wish-rain .55s linear infinite;
 }
+.bo-wish.est-cache .bo-wish__rain { animation-play-state: paused; }
 @keyframes bo-wish-rain { to { transform: translate(-30px, 20%); } }
 
 /* grand titre posé sur la carte au départ */
