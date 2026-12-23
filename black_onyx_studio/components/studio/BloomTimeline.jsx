@@ -108,8 +108,9 @@ export default function BloomTimeline({ events: all = [], intro = '32vh' }) {
       // Hauteur du body et pas scrollHeight : scrollHeight compte la tige déjà posée, qui dépasse ; si la frise
       // raccourcit (cartes recalculées en mise en page étroite), la tige gardait son ancienne longueur, sous le footer.
       const finPage = document.body.offsetHeight;
-      const basFrise = el.getBoundingClientRect().top + window.scrollY + calculer(...args).hauteur;
-      setGeo(calculer(...args, Math.max(0, finPage - basFrise - 2)));
+      const haut = el.getBoundingClientRect().top + window.scrollY; // haut de la frise dans la page : mesuré ici, pas à chaque image
+      const basFrise = haut + calculer(...args).hauteur;
+      setGeo({ ...calculer(...args, Math.max(0, finPage - basFrise - 2)), haut });
     };
     maj();
     const ro = new ResizeObserver(maj);
@@ -130,16 +131,21 @@ export default function BloomTimeline({ events: all = [], intro = '32vh' }) {
     if (!geo) return 0;
     if (reduit) return geo.hauteurTige;
     if (y < arcPx) return 0;
-    const pointe = window.innerHeight * geo.pointe - wrap.current.getBoundingClientRect().top - (scrollY.get() - y);
+    const pointe = window.innerHeight * geo.pointe - geo.haut + y; // y : défilement (moins le retard pour la tige fine)
     return Math.max(0, Math.min(pointe, geo.Y(ART.finDebut) + (y - arcPx) * geo.rattrapage, geo.hauteurTige));
   };
   const clipArcGrosse = useTransform(scrollY, (y) => clipArc(sortie(y)));
   const clipArcFine = useTransform(scrollY, (y) => clipArc(sortie(y - retard)));
   const bas = useTransform(() => descente(scrollY.get()));
   const basFine = useTransform(() => descente(scrollY.get() - retard));
-  // Bout de la tige en fondu plutôt qu'en coupe nette
-  const fondu = (b) => `linear-gradient(#000 ${b - FONDU * (geo?.k ?? 0)}px, transparent ${b}px)`;
-  const masques = { grosse: useTransform(bas, fondu), fine: useTransform(basFine, fondu) };
+  // Pousse sans redessiner : le cadre (bas calé sur le bout de la tige) monte de H − bas, la tige à l'intérieur redescend
+  // d'autant et ne bouge donc pas à l'écran. Seuls des déplacements changent ; le fondu du bout est un masque fixe du cadre.
+  // (Avant : un masque en dégradé recalculé à chaque image, qui faisait redessiner deux calques hauts comme la page.)
+  const H = geo?.hauteurTige ?? 0;
+  const decalages = {
+    grosse: [useTransform(bas, (b) => b - H), useTransform(bas, (b) => H - b)],
+    fine: [useTransform(basFine, (b) => b - H), useTransform(basFine, (b) => H - b)],
+  };
 
   // Roses : elles éclosent sur les boutons, qui sont sur la tige fine : celles que son bout a dépassées
   useEffect(() => {
@@ -164,11 +170,13 @@ export default function BloomTimeline({ events: all = [], intro = '32vh' }) {
         <div className="bo-tl__plante" aria-hidden="true">
           {/* descente (grosse, puis la fine en retard), puis le pot, puis l'arc qui sort du pot */}
           {['grosse', 'fine'].map((couche) => (
-            <motion.div key={couche} className="bo-tl__descente" style={{ height: g.hauteurTige, maskImage: masques[couche], WebkitMaskImage: masques[couche] }}>
-              {g.segments.map((sg, i) => (
-                <img loading="lazy" key={i} className="bo-tl__img" src={IMG[sg.type][couche]} alt=""
-                  style={boite({ x: ART.seg.x, y: sg.haut, w: ART.seg.w, h: ART.seg.h })} />
-              ))}
+            <motion.div key={couche} className="bo-tl__descente" style={{ height: g.hauteurTige, y: decalages[couche][0], '--fondu': `${FONDU * g.k}px` }}>
+              <motion.div className="bo-tl__tige" style={{ y: decalages[couche][1] }}>
+                {g.segments.map((sg, i) => (
+                  <img loading="lazy" key={i} className="bo-tl__img" src={IMG[sg.type][couche]} alt=""
+                    style={boite({ x: ART.seg.x, y: sg.haut, w: ART.seg.w, h: ART.seg.h })} />
+                ))}
+              </motion.div>
             </motion.div>
           ))}
           <img className="bo-tl__img" src={IMG.pot} alt="" style={boite(ART.pot)} />

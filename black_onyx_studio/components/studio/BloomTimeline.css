@@ -3,7 +3,10 @@
 
 /* Plante (BloomTimeline.jsx) : images placées en JS, à l'échelle des dessins d'origine */
 .bo-tl__plante { position: absolute; inset: 0; pointer-events: none; }
-.bo-tl__descente { position: absolute; left: 0; right: 0; top: 0; overflow: hidden; } /* hauteur posée en JS : jusqu'en bas de la page */
+.bo-tl__descente { position: absolute; left: 0; right: 0; top: 0; overflow: hidden; /* hauteur posée en JS : jusqu'en bas de la page */
+  -webkit-mask-image: linear-gradient(#000 calc(100% - var(--fondu)), transparent);
+          mask-image: linear-gradient(#000 calc(100% - var(--fondu)), transparent); } /* bout de la tige en fondu */
+.bo-tl__tige { position: absolute; inset: 0; }
 .bo-tl__img { position: absolute; display: block; max-width: none; }
 .bo-tl__rose {
   position: absolute; height: auto; max-width: none; z-index: 2; translate: -50% -50%;
