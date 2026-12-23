@@ -5,7 +5,7 @@ import RingDivider from '@/components/accueil/RingDivider';
 import './erreur-404.css';
 import { useI18n } from '@/lib/useI18n';
 
-const illustration = '/erreur/404.webp'; // « image test.png », réduite à 1920 px
+const illustration = '/erreur/404.webp';
 
 export default function PageIntrouvable() {
   const { t, lien } = useI18n();

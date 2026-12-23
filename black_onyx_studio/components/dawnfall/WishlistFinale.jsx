@@ -2,11 +2,10 @@
 
 import { useRef } from 'react';
 import { motion, useInView, useReducedMotion } from 'motion/react';
-import PersosSol from '../commun/PersosSol'; // personnages animés sur le chemin de la forêt
+import PersosSol from '../commun/PersosSol';
 import './WishlistFinale.css';
 import { useI18n } from '@/lib/useI18n';
 
-// décor du jeu (pixel art 480 × 270, agrandi en CSS)
 const foret = '/dawnfall/foret.webp';
 const COURBE = [0.22, 1, 0.36, 1];
 
@@ -14,10 +13,7 @@ const COURBE = [0.22, 1, 0.36, 1];
 
 // Inspiré du « Scroll Zoom Hero » de motion.dev mais en automatique : dès que la section arrive à l'écran,
 // le petit bout de forêt du milieu grossit jusqu'au plein écran, puis le titre et les boutons apparaissent par-dessus.
-//   1. on arrive : on ne voit qu'un petit morceau de la forêt, au centre
-//   2. la fenêtre grossit de tous les côtés jusqu'au plein écran (1,8 s)
-//   3. la forêt reste : un voile sombre arrive et le titre et les boutons apparaissent
-export default function WishlistFinale({ embleme = null /* image au-dessus du titre (ex. la balance) */ }) {
+export default function WishlistFinale({ embleme = null }) {
   const t = useI18n().t.jeux;
   const refSection = useRef(null);
   const reduit = useReducedMotion();
@@ -54,14 +50,12 @@ function Fenetre({ actif, reduit }) {
         <PersosSol className="bo-wish__persos" scene="soutiens" />
         <div className="bo-wish__rain" />
       </motion.div>
-      {/* voile sombre pour lire le titre et les boutons */}
       <motion.div className="bo-wish__veil"
         initial={{ opacity: 0 }} animate={actif ? { opacity: 1 } : undefined} transition={transitionFin(reduit, 1.4)} />
     </motion.div>
   );
 }
 
-// fin : titre et bandeau par-dessus la forêt
 function Contenu({ actif, reduit, embleme }) {
   const t = useI18n().t.jeux;
 
@@ -70,7 +64,6 @@ function Contenu({ actif, reduit, embleme }) {
       initial={{ opacity: 0, y: 30 }} animate={actif ? { opacity: 1, y: 0 } : undefined} transition={transitionFin(reduit, 1.6)}
       style={{ pointerEvents: actif ? 'auto' : 'none' }}>
       {embleme && <img loading="lazy" className="df-embleme" src={embleme} alt="" aria-hidden="true" />}
-      {/* Titre dans le cadre parchemin, comme « Histoire » et « Personnages » */}
       <h2 className="bo-wish__heading df-cadre-titre df-cadre-titre--long">{t.soutiens[0]}<span>{t.soutiens[1]}</span></h2>
       <p className="bo-wish__bandeau">
         <span className="bo-wish__bandeau-titre">{t.bientot}</span>

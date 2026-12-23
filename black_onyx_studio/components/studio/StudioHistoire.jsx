@@ -5,15 +5,12 @@ import Apparitions from '../commun/Apparitions';
 import StudioHero from './StudioHero';
 import { separateurRonces } from '../accueil/ronces';
 import { masqueRonces } from '../accueil/SeparateurRonces';
-import structure from '@/data/histoire-studio.json'; // côté de chaque étape (left / right) ; les textes sont dans les dictionnaires
+import structure from '@/data/histoire-studio.json';
 import { textes } from '@/lib/i18n';
 
-// Les textes des étapes sont dans les dicos (studio.etapes), le côté gauche / droite dans data/histoire-studio.json.
-// La 1re étape c'est celle du pot.
-// Fond de la page : bandes brun / beige empilées, séparées en diagonale par une ronce (comme l'accueil).
 // Nombre impair (≈ une bande pour deux étapes) : la 1re (titre, pot) et la dernière (au-dessus du footer) sont brunes.
 const NB_BANDES = Math.max(3, 2 * Math.floor(structure.length / 4) + 1);
-const LIGNES = [[[0, 16], [1440, 200]], [[0, 200], [1440, 16]]]; // biais alterné d'une coupure à l'autre
+const LIGNES = [[[0, 16], [1440, 200]], [[0, 200], [1440, 16]]];
 // 1re bande : ronce presque à plat, qui mord juste le bas de la bannière (StudioHero) sans cacher les personnages.
 // Ronce brune : elle fait partie de la bande (ses épines montent sur la bannière), au lieu d'être un trou qui montre la bannière.
 // ligne : distance au bas du dessin (1440 × 240), comme masqueRonces de l'accueil.
@@ -40,8 +37,7 @@ export default function StudioHistoire({ langue = 'fr' }) {
       {/* Bannière avant le fond en bandes dans le code : la 1re bande, peinte après, la recouvre avec sa ronce */}
       <StudioHero titre={t.titre} />
       <FondEnBandes />
-      <BloomTimeline etapes={etapes} intro="var(--histoire-intro)" /* espace avant le haut de la tige (BloomTimeline.css) */ />
-      {/* Arche noire et section Communauté de l'accueil : coupent la page avant le footer ; tout le bas est noir, sauf le bloc du footer */}
+      <BloomTimeline etapes={etapes} intro="var(--histoire-intro)" />
       <RingDivider className="histoire__arche" />
       <CommunauteSection />
       <Apparitions />

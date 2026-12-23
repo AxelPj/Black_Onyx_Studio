@@ -1,4 +1,3 @@
-// Polices : app/globals.css (titres Helvers, textes Volkhov) ; Chakra Petch (boutons) chargée dans app/layout.tsx.
 import './accueil.css';
 
 import HeroIntro from './HeroIntro';

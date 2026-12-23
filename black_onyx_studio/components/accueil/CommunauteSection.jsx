@@ -7,8 +7,8 @@ import { RESEAUX } from '../commun/reseaux';
 import { useI18n } from '@/lib/useI18n';
 
 export default function CommunauteSection({
-  discord = RESEAUX.find((r) => r.reseau === 'discord').adresse, // lien Discord : dans components/commun/reseaux.jsx
-  email = 'Team@blackonyxstudio.com', // bouton sous le texte : ouvre l'envoi d'un mail
+  discord = RESEAUX.find((r) => r.reseau === 'discord').adresse,
+  email = 'Team@blackonyxstudio.com',
 }) {
   const t = useI18n().t.communaute;
 

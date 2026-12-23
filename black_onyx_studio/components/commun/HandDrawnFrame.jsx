@@ -6,9 +6,8 @@ import VideoAuto from './VideoAuto';
 const MARGE_MASQUE = 0.05;
 // Le contour est calculé pour 1000 px de large : tremblement, rayon et coupes sont dans cette unité.
 const LARGEUR = 1000;
-const PAS = 6; // écart entre deux points du contour
+const PAS = 6;
 
-// tremblement, rayon et coupe sont en px pour 1000 px de large.
 // masque : une image PNG de la forme remplace le tracé (donne aussi son ratio).
 // ancre : [x, y] en fractions du cadre pour le centre de la flèche (par défaut le milieu du coin bas droit coupé).
 export default function HandDrawnFrame({
@@ -34,7 +33,6 @@ export default function HandDrawnFrame({
           ? <img key={src} className={classeMedia} src={src} alt={alt} {...reste} />
           : <VideoAuto key={src} className={classeMedia} src={src} aria-label={alt || undefined} {...reste} />}
       </div>
-      {/* Le trait, posé sur le bord de la découpe (pas de trait avec une forme en image) */}
       {!masque && <Trait trace={trace} couleur={couleur} epaisseur={epaisseur} />}
       {children}
     </div>
@@ -70,7 +68,7 @@ function ancreParDefaut(ratio, coupeBasDroite) {
   return [1 - largeurCoupe / 2 / LARGEUR, 1 - hauteurCoupe / 2 / hauteur];
 }
 
-/* Petit générateur pseudo-aléatoire : même graine = même tracé à chaque rendu. */
+// même graine = même tracé à chaque rendu
 function aleatoire(graine) {
   let etat = graine >>> 0 || 1;
 
@@ -129,7 +127,6 @@ function pointsContour(H, r, [coupeL, coupeH], [basL, basH]) {
   return points;
 }
 
-// Quart de cercle (coin arrondi) de centre (cx, cy), à partir de l'angle depart
 function pointsArc(cx, cy, depart, r) {
   const n = Math.max(3, Math.round((Math.PI / 2) * r / PAS));
   const points = [];

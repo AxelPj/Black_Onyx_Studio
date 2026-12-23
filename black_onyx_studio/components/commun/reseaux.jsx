@@ -1,6 +1,3 @@
-// Réseaux sociaux du studio : liens et icônes, partagés par le footer (StudioFooter.jsx)
-// et le bloc « Suivez-nous » en bas de la section Studio de l'accueil (BandeReseaux.jsx).
-
 // Réseaux du studio (Discord : lien d'invitation permanent, repris aussi par le bouton « Rejoindre le Discord »).
 export const RESEAUX = [
   { reseau: 'discord', libelle: 'Discord', adresse: 'https://discord.gg/bCmrN3KVEE' },

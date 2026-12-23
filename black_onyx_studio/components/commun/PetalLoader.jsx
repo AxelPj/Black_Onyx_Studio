@@ -5,9 +5,8 @@ import './PetalLoader.css';
 import { useI18n } from '@/lib/useI18n';
 
 const logo = '/commun/loader/logo.webp';
-const petales = '/commun/loader/petales.webp'; // le calque de pétales du hero du jeu
+const petales = '/commun/loader/petales.webp';
 
-// Écran de chargement : logo qui respire, barre dorée, pétales qui entrent par le haut et le bas puis dérivent.
 // visible = true → fondu d'entrée (0,45 s, même durée que FONDU dans ChargementPage) ; false → fondu de sortie
 export default function PetalLoader({ visible, libelle = 'Black Onyx Studio' }) {
   const [monte, setMonte] = useState(visible); // reste monté pendant le fondu de sortie
@@ -28,7 +27,6 @@ export default function PetalLoader({ visible, libelle = 'Black Onyx Studio' }) 
   return <Ecran actif={actif} visible={visible} libelle={libelle} />;
 }
 
-// Entrée : is-on une image après le montage. Sortie : démonté après le fondu.
 function suivreFondu(visible, setActif, setMonte) {
   if (visible) {
     const image = requestAnimationFrame(() => requestAnimationFrame(() => setActif(true)));

@@ -5,10 +5,8 @@ import './CharacterCarousel.css';
 import { useI18n } from '@/lib/useI18n';
 
 const CARTES = '/dawnfall/personnages';
-// Flèche en ronces du bouton « remonter en haut » (ScrollToTop), tournée vers la gauche / la droite
 const FLECHE = '/commun/fleche-haut.webp';
 
-/* Ordre d'affichage = ordre de ce tableau */
 export const PERSONNAGES = [
   { nom: 'Michael', titre: 'The Protagonist', src: `${CARTES}/michael.webp` },
   { nom: 'Lily & Pierre', titre: 'The Florists', src: `${CARTES}/lily-pierre.webp` },
@@ -138,7 +136,7 @@ function auClavier(e, { suivant, precedent }) {
   }
 }
 
-// Position courante, position précédente (pour séquencer l'animation) et défilement automatique (delai en ms, 0 = arrêté)
+// ancien : position précédente, pour séquencer l'animation ; delai en ms (0 = pas de défilement automatique)
 function useCarrousel(total, delai) {
   const [courant, setCourant] = useState(0);
   const [suivi, setSuivi] = useState({ courant: 0, ancien: 0 });

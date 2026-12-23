@@ -12,14 +12,10 @@ import { useI18n } from '@/lib/useI18n';
 // Haut de la section découpé en ronce : elle remonte sous le bas du Studio, la bannière remplit la ronce jusqu'aux épines
 const RONCE = masqueRonces({ ligne: [[0, 14], [540, 26], [1440, 46]], graine: 11 });
 
-// Fond : boucle de 10,6 s tirée de Main_Menu_Animation_AfterEffect_v02 (2:01–2:13), fondu de 1,5 s au raccord
 const videoMenu = '/dawnfall/dawnfall-menu-boucle.mp4';
-// Illustration en bandeau derrière le logo (banner.png réduite à 2880 px de large)
 const banniere = '/dawnfall/banner.webp';
 const logo = '/dawnfall/dawnfall-logo.webp';
-// Proxima animée (WebP animé, 480 × 270 px natifs, fond transparent)
 const boss = '/dawnfall/proxima.webp';
-// Sons au clic : intro DawnFall (logo) et cri de Proxima
 const sonLogo = '/audio/dawnfall-logo.m4a';
 const sonProxima = '/audio/proxima.m4a';
 // Le cri de Proxima est enregistré bien plus fort que les autres sons : joué à 30 % du volume
@@ -29,7 +25,7 @@ export default function DawnfallSection() {
   const { t } = useI18n();
 
   return (
-    <div id="dawnfall" className="dawnfall" style={{ '--masque-ronces': RONCE }} /* ancre du bouton « Découvrir DawnFall » : le haut de la section (ronces comprises) */>
+    <div id="dawnfall" className="dawnfall" style={{ '--masque-ronces': RONCE }}>
       <FondDawnfall />
       <button type="button" className="dawnfall__proxima apparition apparition--surgit" onClick={() => jouerSon(sonProxima, VOLUME_PROXIMA).catch(() => {})} aria-label={t.accueil.ecouterProxima}>
         <img loading="lazy" className="pixel-net" src={boss} alt="" />

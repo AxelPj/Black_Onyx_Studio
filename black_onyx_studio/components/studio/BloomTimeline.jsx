@@ -37,7 +37,7 @@ const IMG = {
   debut: { grosse: '/studio/tige-debut-grosse.webp', fine: '/studio/tige-debut-fine.webp' },
   a: { grosse: '/studio/tige-a-grosse.webp', fine: '/studio/tige-a-fine.webp' },
   b: { grosse: '/studio/tige-b-grosse.webp', fine: '/studio/tige-b-fine.webp' },
-  roses: { a: '/studio/rose-gauche.webp', b: '/studio/rose-droite.webp' }, // Rose_left / Rose_right : rose de gauche ou de droite de la tige
+  roses: { a: '/studio/rose-gauche.webp', b: '/studio/rose-droite.webp' },
 };
 
 export default function BloomTimeline({ etapes: toutes = [], intro = '32vh' }) {
@@ -47,7 +47,7 @@ export default function BloomTimeline({ etapes: toutes = [], intro = '32vh' }) {
   const cotes = etapes.map((etape, i) => etape.cote ?? (i % 2 ? 'right' : 'left'));
   const geo = useMiseEnPage(refCadre, refIntro, etapes.length, cotes.join());
   const pousse = usePousse(geo);
-  const ouvertes = useRosesOuvertes(geo, pousse.basFine); // roses (et bannières) ouvertes
+  const ouvertes = useRosesOuvertes(geo, pousse.basFine);
 
   return (
     <div
@@ -65,7 +65,6 @@ export default function BloomTimeline({ etapes: toutes = [], intro = '32vh' }) {
   );
 }
 
-// descente (grosse, puis la fine en retard), puis le pot, puis l'arc qui sort du pot
 function Plante({ geo, pousse, ouvertes }) {
   return (
     <div className="bo-tl__plante" aria-hidden="true">
@@ -98,7 +97,6 @@ function Descente({ couche, geo, decalages }) {
   );
 }
 
-// Place d'un dessin (coordonnées d'origine) à l'écran
 function boite(dessin, geo) {
   return { left: geo.X(dessin.x), top: geo.Y(dessin.y), width: dessin.w * geo.k, height: dessin.h * geo.k };
 }
@@ -149,7 +147,6 @@ function Carte({ etape }) {
   );
 }
 
-// Mise en page (au chargement et quand la largeur ou la hauteur d'une carte change)
 function useMiseEnPage(refCadre, refIntro, nbEtapes, cleCotes) {
   const [geo, setGeo] = useState(null);
 
@@ -202,8 +199,8 @@ function calculer(largeur, introPx, nbEtapes, cotes, hauteurCarte = 0, suitePx =
     // pousse : défilement de la sortie du pot, pointe (part de l'écran), vitesse de rattrapage. Téléphone : plus doux
     arcPx: etroit ? 320 : ARC_PX, pointe: etroit ? 0.8 : 0.95, rattrapage: etroit ? 2 : 3.5,
     hauteur: Y(basArt) + 80,
-    hauteurTige: Y(basArt) + 80 + suitePx, // la tige déborde de la frise jusqu'en bas de la page
-    xCartes: X(ART.bordDroit) + 12, // mode étroit : début des cartes, à droite des roses
+    hauteurTige: Y(basArt) + 80 + suitePx,
+    xCartes: X(ART.bordDroit) + 12,
   };
 }
 
@@ -234,9 +231,9 @@ function placerSegments(nbEtapes, parEtape, nbSuite, cotes, X, Y) {
 function usePousse(geo) {
   const reduit = useReducedMotion();
   const { scrollY } = useScroll();
-  const retard = geo ? RETARD_FINE * geo.k : 0; // en px de défilement, proportionnel à la taille de la liane
+  const retard = geo ? RETARD_FINE * geo.k : 0;
   const arcPx = geo?.arcPx ?? ARC_PX;
-  const sortie = (y) => (reduit ? 1 : Math.min(1, Math.max(0, y / arcPx))); // 1) arc
+  const sortie = (y) => (reduit ? 1 : Math.min(1, Math.max(0, y / arcPx)));
   const descente = (y) => calculerDescente(geo, reduit, arcPx, y);
   const clipArcGrosse = useTransform(scrollY, (y) => clipArc(sortie(y)));
   const clipArcFine = useTransform(scrollY, (y) => clipArc(sortie(y - retard)));
@@ -262,7 +259,6 @@ function clipArc(t) {
 }
 
 // 2) descente : part du bas de l'arc et rattrape la pointe (bas de l'écran).
-// y : défilement (moins le retard pour la tige fine)
 function calculerDescente(geo, reduit, arcPx, y) {
   if (!geo) {
     return 0;

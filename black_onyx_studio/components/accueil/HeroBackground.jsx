@@ -28,7 +28,6 @@ function Pousse({ className, src, carte, joue, fini }) {
   const [donnees, setDonnees] = useState(null);
   const pousse = Boolean(src && carte) && !fini;
 
-  // Chargement de l'image et de la carte, puis tri des pixels par étape
   useEffect(() => (pousse ? chargerDonnees(src, carte, setDonnees) : undefined), [pousse, src, carte]);
   useEffect(() => {
     const canevas = refCanevas.current;
@@ -58,7 +57,6 @@ function chargerDonnees(src, carte, setDonnees) {
   };
 }
 
-// Pousse : à chaque image, on révèle les pixels des étapes atteintes ; ceux du front apparaissent en fondu
 function animerPousse(canevas, donnees) {
   const { width: largeur, height: hauteur } = donnees.src;
   const contexte = canevas.getContext('2d');
@@ -84,7 +82,6 @@ function animerPousse(canevas, donnees) {
   return () => cancelAnimationFrame(etat.image);
 }
 
-// Copie les pixels des étapes plein → t dans la sortie, avec l'opacité du front
 function revelerEtapes({ src, debut, ordre }, sortie, plein, t) {
   const pixels = src.data;
   const fin = Math.min(255, Math.floor(t));

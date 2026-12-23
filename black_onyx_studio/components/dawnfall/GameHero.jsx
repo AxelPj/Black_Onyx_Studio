@@ -6,17 +6,14 @@ import { motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpri
 import './GameHero.css';
 import { useI18n } from '@/lib/useI18n';
 
-// Plans du hero (public/dawnfall/hero) et logo du site
 const HERO = '/dawnfall/hero';
 // déjà floutée et assombrie (blur 2px, luminosité 0,5, saturation 0,9) : pas de flou CSS recalculé à chaque image du zoom
 const banniere = `${HERO}/banniere-dawnfall-fond-floue.webp`;
 const logo = '/dawnfall/dawnfall-logo.webp';
 
-// Lissage du suivi de la souris (équivalent de l'ancien rattrapage de 6 % par image)
 const RESSORT = { stiffness: 50, damping: 20 };
 
 // Plans du fond vers l'avant : bannière floue → Michael → logo → tulipes et ronces → pétales (par-dessus le header).
-// Recalculé seulement quand la souris bouge ou que la page défile, rien si les animations sont réduites.
 export default function GameHero() {
   const refSection = useRef(null);
   const visible = useInView(refSection); // hors écran : animations en pause

@@ -5,7 +5,6 @@ import { useMotionValueEvent, useScroll } from 'motion/react';
 import { useI18n } from '@/lib/useI18n';
 import './ScrollToTop.css';
 
-// Flèche en ronces (détourée de « arrow up.jpg » : fond transparent, recadrée au plus près)
 const FLECHE = '/commun/fleche-haut.webp';
 
 export default function ScrollToTop({ seuil = 300, icone = FLECHE, texteAlternatif = null, fusion = false }) {

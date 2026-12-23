@@ -10,12 +10,9 @@ import { useI18n } from '@/lib/useI18n';
 const gifTitre = '/intro/intro-titre.gif';
 const imageFinaleTitre = '/intro/intro-final.webp';
 const ronces = '/accueil/ronces-hero.webp';
-// Ordre de pousse des ronces (chacune depuis sa racine, avec son propre départ)
 const croissance = '/accueil/ronces-hero-croissance.png';
-// Dessin du personnage à gauche, et son ordre de pousse (les traits se dessinent du bas vers le haut)
 const dessin = '/accueil/dessin-hero.webp';
 const dessinCroissance = '/accueil/dessin-hero-croissance.png';
-// Son du logo liquide, lancé avec l'animation du titre
 const sonLogo = '/audio/intro-logo.m4a';
 const EVENEMENTS = ['pointerdown', 'keydown', 'touchstart'];
 
@@ -80,7 +77,6 @@ function TitreAnime({ refBoite, refCanevas, imageFinale, fini }) {
       {imageFinale
         ? <img className="pixel-net" src={imageFinaleTitre} alt="Black Onyx Studio" />
         : <canvas ref={refCanevas} className="pixel-net" role="img" aria-label={t.accueil.titreAnimeAria} />}
-      {/* Effet de lumière sur le titre (bandes crème / lavande), avec le fond et les boutons */}
       <div className={`intro__lumiere ${fini ? 'est-visible' : ''}`} aria-hidden="true" />
     </div>
   );
@@ -89,7 +85,7 @@ function TitreAnime({ refBoite, refCanevas, imageFinale, fini }) {
 // Le navigateur bloque souvent le son avant toute interaction : dans ce cas, le son part
 // au premier clic / toucher / touche, tant que l'animation n'est pas finie.
 function useSonLogo() {
-  const refAttente = useRef(null); // écouteur posé si le navigateur a bloqué le son
+  const refAttente = useRef(null);
   const arreterAttente = useCallback(() => {
     const ecouteur = refAttente.current;
 

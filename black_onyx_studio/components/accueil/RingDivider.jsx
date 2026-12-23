@@ -5,7 +5,7 @@ const etoileCentre = '/accueil/anneau-etoile-centre.webp';
 // H : hauteur de l'arche ; si tu la changes, mets à jour 175.5 dans .communaute__contenu (communaute.css).
 const W = 1440;
 const H = 175.5;
-const RETRAIT = 56; // écart entre l'arche et les bords de l'écran
+const RETRAIT = 56;
 const R = 36;       // arrondi des coins du haut
 const FORME = `M${RETRAIT} ${H + 1} V${R} Q${RETRAIT} 0 ${RETRAIT + R} 0 H${W - RETRAIT - R} Q${W - RETRAIT} 0 ${W - RETRAIT} ${R} V${H + 1} Z`;
 
@@ -26,7 +26,6 @@ export default function RingDivider({ retourne = false, couleur = '#000', classN
         <path d={FORME} fill={couleur} />
         <path d={trait(196, 652)} fill={COULEUR_TRAITS} />
         <path d={trait(788, 1244)} fill={COULEUR_TRAITS} />
-        {/* étoiles droites : au centre (entre les traits) et, plus petites, au bout de chaque trait */}
         <image href={etoileCentre} x={W / 2 - 25.25} y={Y_TRAITS - 34.85} width="50.5" height="69.7" />
         <image href={etoileCentre} x={158 - 16} y={Y_TRAITS - 22} width="32" height="44" />
         <image href={etoileCentre} x={W - 158 - 16} y={Y_TRAITS - 22} width="32" height="44" />

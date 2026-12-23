@@ -7,7 +7,6 @@ const logo = '/logo/logo-white.webp';
 const icone = '/logo/icon.webp';
 const potion = '/intro/potion.webp';
 
-// Pages du pied de page (libellés : pied.liens des dictionnaires) ; confidentialité et cookies sont des sections des mentions légales
 const PAGES = [['accueil', '/'], ['jeux', '/dawnfall'], ['studio', '/studio']];
 
 // Année du copyright, figée au build (pages statiques) : un nouveau déploiement la met à jour.

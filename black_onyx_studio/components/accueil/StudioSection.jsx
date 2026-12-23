@@ -12,12 +12,9 @@ import { useI18n } from '@/lib/useI18n';
 // la ronce a ainsi la texture brune de la section, sans coupure.
 const RONCE = masqueRonces({ ligne: [[0, 4], [900, 24], [1440, 200]], graine: 3, hauteur: 240 });
 const rose = '/accueil/rose.webp';
-// Icône livre (diapo « Design Pillars », détourée) à gauche du titre
 const livre = '/accueil/icone-livre.webp';
-// Bouquets de roses des coins bas (diapo « Design Pillars », détourés)
 const rosesGauche = '/accueil/roses-gauche.webp';
 const rosesDroite = '/accueil/roses-droite.webp';
-// Personnages de DawnFall en pixel art, en fond du cadre tant qu'il n'y a pas de photo
 const persos = '/accueil/personnages-studio.webp';
 
 export default function StudioSection({ photo = null }) {
@@ -29,7 +26,6 @@ export default function StudioSection({ photo = null }) {
       <img loading="lazy" className="studio__roses studio__roses--droite" src={rosesDroite} alt="" aria-hidden="true" />
       <ContenuStudio />
 
-      {/* Fin de section : « Suivez-nous sur les réseaux », sur toute la largeur */}
       <BandeReseaux />
 
       {/* La ronce du bas est le haut découpé de la section DawnFall, qui remonte ici (voir DawnfallSection.jsx).

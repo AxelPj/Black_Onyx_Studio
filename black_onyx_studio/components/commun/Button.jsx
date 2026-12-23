@@ -30,7 +30,6 @@ export default function Button({ variante = 'sombre', taille = 'moyen', href, cl
   return <a href={href} {...proprietes}>{children}</a>;
 }
 
-// Pulsation au clic (boutons, flèche des vidéos, liens du header) : relancée à chaque clic
 export function pulser(element) {
   if (!element) {
     return;

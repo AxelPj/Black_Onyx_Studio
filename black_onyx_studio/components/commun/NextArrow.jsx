@@ -41,9 +41,7 @@ function styleFleche(couleur, pointe, fond, taille) {
 function IconeFleche() {
   return (
     <svg viewBox="0 0 26 24" aria-hidden="true" focusable="false">
-      {/* tige dodue, un peu bosselée : descend du haut, gros virage tout rond, part vers la droite */}
       <path d="M6.2 2.6c-.5 2.2.4 3.6.1 6-.3 2.4.2 4.3 1.6 5.7 1.6 1.6 3.9 2 6.6 1.8h2.4" fill="none" stroke="currentColor" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" />
-      {/* grosse pointe ronde comme un bonbon */}
       <path transform="translate(2.4 0)" d="M13.2 9.6c0-1.3 1.5-2 2.5-1.2l5.6 5.1c.8.7.8 1.9 0 2.6l-5.6 4.9c-1 .9-2.5.2-2.5-1.1Z" fill="currentColor" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
     </svg>
   );

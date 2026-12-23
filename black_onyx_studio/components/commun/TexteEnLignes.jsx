@@ -22,7 +22,7 @@ export default function TexteEnLignes({ balise: Balise = 'p', className = '', de
   );
 }
 
-// Adresse e-mail → lien mailto (la ponctuation collée à la fin reste hors du lien)
+// la ponctuation collée à la fin reste hors du lien
 function lienEmail(mot) {
   const correspondance = mot.match(EMAIL);
 

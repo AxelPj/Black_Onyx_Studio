@@ -16,16 +16,13 @@ const VIDEOS = [
     src: '/dawnfall/dawnfall-gameplay.mp4',
   },
   {
-    // entrance_sword_1-recadre.mp4 : entrée en scène avant le combat (1,8 s, en boucle)
     src: '/dawnfall/entrance-combat.mp4',
   },
   {
-    // 002_Alexander-young-COMBAT.gif, réduit à sa taille native (228 × 185) en WebP animé : pixels nets
     src: '/dawnfall/combat.webp',
     type: 'image',
   },
   {
-    // Sprite-0004.gif (1440 × 810, pixels ×3), réduit à sa taille native (480 × 270) en WebP animé : pixels nets
     src: '/dawnfall/route.webp',
     type: 'image',
   },
@@ -43,16 +40,14 @@ export default function DawnfallVideos({ className = '' }) {
   return (
     <HandDrawnFrame
       className={className}
-      /* Forme peinte du cadre (DevlogBox.png, 1237 × 712) : la vidéo prend ses bords déchirés */
       masque={CADRE}
       ratio={1237 / 712}
-      ancre={[0.93, 0.9]} /* flèche sur le coin bas droit */
+      ancre={[0.93, 0.9]}
       src={video.src}
       type={video.type ?? 'video'}
       pixelise={video.pixelise ?? true}
-      alt={t.accueil.videos[indice]} /* textes alternatifs : dictionaries/*.json, dans l'ordre de VIDEOS */
+      alt={t.accueil.videos[indice]}
     >
-      {/* Bouton plein noir, flèche blanche, coins sombres autour */}
       <NextArrow libelle={t.commun.videoSuivante} taille={48} fond="#141012" pointe="#f4efe6" onClick={suivante} />
     </HandDrawnFrame>
   );

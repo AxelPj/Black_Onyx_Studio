@@ -17,9 +17,7 @@ const ICONE = '/logo/icon.webp';
 const MENU_MAX_PX = 18;
 const MENU_MIN_PX = 13;
 
-// Pages du menu (libellés : entete.liens des dictionnaires)
 const PAGES = [['accueil', '/'], ['studio', '/studio'], ['jeux', '/dawnfall']];
-// Bouton de langue : libellé écrit dans la langue proposée (pas traduit)
 const AUTRE_LANGUE = { fr: { code: 'en', aria: 'Read this page in English' }, en: { code: 'fr', aria: 'Lire cette page en français' } };
 
 export default function RpgCursorHeader({ liens: liensFournis = null, lienActif = undefined, logo = LOGO_BLANC, icone = ICONE, couleurCadre = '#D3A068' }) {
@@ -89,7 +87,6 @@ function BoutonMenu({ ouvert, basculer }) {
   );
 }
 
-// Langue : la même page dans l'autre langue (français sans préfixe, anglais sous /en)
 function BoutonLangue({ refLangue, page }) {
   const { langue } = useI18n();
   const autre = AUTRE_LANGUE[langue];
@@ -146,7 +143,6 @@ function LienMenu({ lien, selectionne, courant, survoler, fermer }) {
   );
 }
 
-// Copies invisibles des libellés à 10 px et 110 px, pour mesurer leur largeur
 function Mesures({ refPetite, refGrande, liens }) {
   return (
     <div className="entete__boite-mesure">
@@ -172,14 +168,12 @@ function LigneMesure({ refLigne, liens, taille }) {
 function CurseurPixel() {
   return (
     <svg className="entete__curseur" width="20" height="18" viewBox="0 0 386.92 349.41" fill="currentColor" aria-hidden="true">
-      {/* Losange + chevron : la flèche du studio, couleur posée en CSS */}
       <polygon points="130.53 0 130.53 102.25 236.86 174.7 130.53 247.16 130.53 349.41 386.92 174.7 130.53 0" />
       <polygon points="79.82 236.3 0 174.7 79.82 113.11 159.65 174.7 79.82 236.3" />
     </svg>
   );
 }
 
-// Pulsation au clic (même effet que les boutons de la page, aux couleurs du header)
 function pulserLibelle(e) {
   pulser(e.currentTarget.querySelector('.entete__libelle'));
 }
