@@ -48,14 +48,22 @@
 .bo-tl__fond > :nth-child(2) { flex: 1; margin: -1px 0; background-image: url(/studio/banniere-milieu.svg); } /* chevauche d'1 px : pas de jour entre les morceaux */
 .bo-tl__fond > :nth-child(3), .bo-tl__pied { aspect-ratio: 831.77 / 221.97; }
 .bo-tl__fond > :nth-child(3) { background-image: url(/studio/banniere-bas.svg); }
+/* Bannière claire (Asset 79), sur les bandes brunes : texte foncé pour rester lisible */
+.bo-tl__card--banniere.sur-brun { color: var(--couleur-brun); }
+.bo-tl__card--banniere.sur-brun .bo-tl__fond > :nth-child(1) { background-image: url(/studio/banniere-claire-haut.svg); }
+.bo-tl__card--banniere.sur-brun .bo-tl__fond > :nth-child(2) { background-image: url(/studio/banniere-claire-milieu.svg); }
+.bo-tl__card--banniere.sur-brun .bo-tl__fond > :nth-child(3) { background-image: url(/studio/banniere-claire-bas.svg); }
+.bo-tl__card--banniere.sur-brun .bo-tl__date { color: var(--couleur-rouge); }
+.bo-tl__card--banniere.sur-brun h3 { color: var(--couleur-brun); }
+.bo-tl__card--banniere.sur-brun p { opacity: 1; }
 .bo-tl__pied { display: block; margin: 8px calc(-1 * var(--pad-x)) 0; } /* réserve la place de la pointe et de l'emblème */
 
 @media (prefers-reduced-motion: reduce) { .bo-tl * { transition: none !important; animation: none !important; } }
 
 /* étape du pot : visible dès le départ, à gauche du pot (top, right et max-width posés en JS) */
-.bo-tl__card--pot { opacity: 1; transform: none; text-align: right; width: min(24vw, 330px); }
+.bo-tl__card--pot { opacity: 1; transform: none; width: min(24vw, 330px); }
+.bo-tl__card--pot.bo-tl__card--banniere { clip-path: none; } /* bannière déjà déroulée : pas de rose à faire éclore */
 .bo-tl__card--pot .bo-tl__date { white-space: normal; } /* carte étroite : la date passe à la ligne */
-.bo-tl__author { margin-top: 12px; font: 700 14px var(--police-texte); letter-spacing: .06em; color: #cf9f66; }
 
 /* écran étroit (classe posée en JS) : tige à gauche, cartes à droite */
 .bo-tl.is-etroit .bo-tl__card { left: var(--bo-tl-x); right: 16px; width: auto; max-width: 560px; text-align: left; }

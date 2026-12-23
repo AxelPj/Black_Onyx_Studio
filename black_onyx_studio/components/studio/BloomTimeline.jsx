@@ -48,6 +48,7 @@ export default function BloomTimeline({ etapes: toutes = [], intro = '32vh' }) {
   const geo = useMiseEnPage(refCadre, refIntro, etapes.length, cotes.join());
   const pousse = usePousse(geo);
   const ouvertes = useRosesOuvertes(geo, pousse.basFine);
+  const surBrun = useCartesSurBrun(refCadre, geo); // la carte du pot, puis celles des étapes
 
   return (
     <div
@@ -57,9 +58,9 @@ export default function BloomTimeline({ etapes: toutes = [], intro = '32vh' }) {
     >
       <div ref={refIntro} style={{ height: intro }} />
       {geo && <Plante geo={geo} pousse={pousse} ouvertes={ouvertes} />}
-      {etapePot && <CartePot etape={etapePot} geo={geo} />}
+      {etapePot && <CartePot etape={etapePot} geo={geo} surBrun={surBrun[0]} />}
       {etapes.map((etape, i) => (
-        <EtapeBanniere key={i} etape={etape} cote={cotes[i]} ouverte={i < ouvertes} haut={geo?.roses[i]?.y} />
+        <EtapeBanniere key={i} etape={etape} cote={cotes[i]} ouverte={i < ouvertes} haut={geo?.roses[i]?.y} surBrun={surBrun[i + 1]} />
       ))}
     </div>
   );
@@ -101,11 +102,10 @@ function boite(dessin, geo) {
   return { left: geo.X(dessin.x), top: geo.Y(dessin.y), width: dessin.w * geo.k, height: dessin.h * geo.k };
 }
 
-function CartePot({ etape, geo }) {
+function CartePot({ etape, geo, surBrun }) {
   return (
-    <article className="bo-tl__card bo-tl__card--pot" style={styleCartePot(geo)}>
-      <Carte etape={etape} />
-      {etape.author && <div className="bo-tl__author">— {etape.author}</div>}
+    <article className={`bo-tl__card bo-tl__card--pot bo-tl__card--banniere${surBrun ? ' sur-brun' : ''}`} style={styleCartePot(geo)}>
+      <ContenuBanniere etape={etape} />
     </article>
   );
 }
@@ -123,16 +123,24 @@ function styleCartePot(geo) {
   return { top: milieu, right: `calc(100% - ${geo.X(ART.pot.x) - 24}px)`, maxWidth: geo.X(ART.pot.x) - 48 };
 }
 
-function EtapeBanniere({ etape, cote, ouverte, haut }) {
+function EtapeBanniere({ etape, cote, ouverte, haut, surBrun }) {
   return (
     <div className={`bo-tl__item is-${cote} ${ouverte ? 'is-open' : ''}`} style={{ top: haut }}>
-      <article className="bo-tl__card bo-tl__card--banniere">
-        {/* bannière du studio en trois morceaux (public/studio/banniere-*.svg) : le milieu s'étire selon le texte */}
-        <div className="bo-tl__fond" aria-hidden="true"><i /><i /><i /></div>
-        <Carte etape={etape} />
-        <span className="bo-tl__pied" aria-hidden="true" />
+      <article className={`bo-tl__card bo-tl__card--banniere${surBrun ? ' sur-brun' : ''}`}>
+        <ContenuBanniere etape={etape} />
       </article>
     </div>
+  );
+}
+
+// bannière du studio en trois morceaux (public/studio/banniere-*.svg) : le milieu s'étire selon le texte
+function ContenuBanniere({ etape }) {
+  return (
+    <>
+      <div className="bo-tl__fond" aria-hidden="true"><i /><i /><i /></div>
+      <Carte etape={etape} />
+      <span className="bo-tl__pied" aria-hidden="true" />
+    </>
   );
 }
 
@@ -147,6 +155,36 @@ function Carte({ etape }) {
   );
 }
 
+// Sur une bande brune du fond (StudioHistoire), la bannière sombre se fond dans le décor : ces cartes prennent la claire.
+// Remesuré à chaque mise en page : la hauteur des bandes suit celle de la page.
+function useCartesSurBrun(refCadre, geo) {
+  const [surBrun, setSurBrun] = useState([]);
+
+  useEffect(() => {
+    const mettreAJour = () => setSurBrun(cartesSurBrun(refCadre.current));
+
+    if (geo) {
+      mettreAJour();
+    }
+  }, [refCadre, geo]);
+  return surBrun;
+}
+
+// Bande visible derrière le milieu de chaque carte : la dernière commencée (chacune recouvre la précédente),
+// en comptant sa ronce du haut (marge négative) à moitié
+function cartesSurBrun(cadre) {
+  const bandes = [...document.querySelectorAll('.histoire__bande')];
+  const ronce = bandes.length ? -parseFloat(getComputedStyle(bandes[0]).marginBottom) : 0;
+  const hauts = bandes.map((bande) => bande.getBoundingClientRect().top + ronce / 2);
+
+  return [...cadre.querySelectorAll('.bo-tl__card--banniere')].map((carte) => {
+    const place = carte.getBoundingClientRect();
+    const indice = hauts.findLastIndex((haut) => haut <= place.top + place.height / 2);
+
+    return indice >= 0 && bandes[indice].classList.contains('histoire__bande--brun');
+  });
+}
+
 function useMiseEnPage(refCadre, refIntro, nbEtapes, cleCotes) {
   const [geo, setGeo] = useState(null);
 
@@ -157,7 +195,7 @@ function useMiseEnPage(refCadre, refIntro, nbEtapes, cleCotes) {
     mettreAJour();
     observateur.observe(refCadre.current);
     // hauteur des cartes (police chargée, texte)
-    refCadre.current.querySelectorAll('.bo-tl__card--banniere').forEach((carte) => observateur.observe(carte));
+    refCadre.current.querySelectorAll('.bo-tl__item .bo-tl__card--banniere').forEach((carte) => observateur.observe(carte));
     return () => observateur.disconnect();
   }, [refCadre, refIntro, nbEtapes, cleCotes]);
   return geo;
@@ -170,7 +208,7 @@ function mesurer(cadre, intro, nbEtapes, cotes, setGeo) {
   if (!cadre || !intro) {
     return; // page quittée (navigation) : rien à recalculer
   }
-  const cartes = [...cadre.querySelectorAll('.bo-tl__card--banniere')];
+  const cartes = [...cadre.querySelectorAll('.bo-tl__item .bo-tl__card--banniere')];
   const args = [cadre.clientWidth, intro.offsetHeight, nbEtapes, cotes, Math.max(0, ...cartes.map((c) => c.offsetHeight))];
   const finPage = document.body.offsetHeight;
   const haut = cadre.getBoundingClientRect().top + window.scrollY; // haut de la frise dans la page : mesuré ici, pas à chaque image
