@@ -132,7 +132,7 @@
   },
   "jeux": {
     "michaelAlt": "Michael, the protagonist of Dawnfall",
-    "histoireTitre": "Michael’s Story",
+    "histoireTitre": "Dawnfall’s Story",
     "histoireTexte": [
       "As nations fall to war and famine, mankind’s prayers to the Primordial Gods are met with silence. Their Heralds have forsaken the ideals they once embodied, rallying the masses behind their twisted visions and steering humanity towards a grim fate.\n\nFar removed from the turmoil of a dying world lies Marigold’s Vale, a secluded village where a young florist named Michael leads a peaceful existence among his friends and grandparents.\n\nYet nowhere lies beyond the reach of a rising sun.\n\nThe dawn of a new age draws ever closer, carrying with it the ruin of all that once seemed eternal. As the years unfold and the familiar gives way to the unthinkable, Michael ventures into a civilisation devoured by its own ambitions.\n\nAnd as the sun approaches its zenith, one final question remains:\n\nAmidst flowers and thorns, can salvation bloom once more?"
     ],
@@ -141,7 +141,7 @@
       "plateforme": "Available on:",
       "sortie": "Release Date"
     },
-    "personnagesTitre": "Characters",
+    "personnagesTitre": "Main Cast",
     "carrousel": "Character carousel",
     "precedent": "Previous character",
     "suivant": "Next character",
