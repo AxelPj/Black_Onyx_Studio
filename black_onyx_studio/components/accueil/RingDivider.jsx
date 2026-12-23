@@ -11,17 +11,19 @@ const FORME = `M${RETRAIT} ${H + 1} V${R} Q${RETRAIT} 0 ${RETRAIT + R} 0 H${W - 
 
 // Traits clairs de part et d'autre de l'étoile du centre : droits, fins aux deux bouts, plus épais au milieu.
 const Y_TRAITS = 42; // hauteur des traits et des étoiles (milieu)
-const trait = (x1, x2) => {
-  const m = (x1 + x2) / 2;
-  return `M${x1} ${Y_TRAITS} Q${m} ${Y_TRAITS - 3.2} ${x2} ${Y_TRAITS} Q${m} ${Y_TRAITS + 3.2} ${x1} ${Y_TRAITS} Z`;
-};
 const COULEUR_TRAITS = '#f2ece2';
 
-export default function RingDivider({ flip = false, color = '#000', className = '' }) {
+function trait(x1, x2) {
+  const milieu = (x1 + x2) / 2;
+
+  return `M${x1} ${Y_TRAITS} Q${milieu} ${Y_TRAITS - 3.2} ${x2} ${Y_TRAITS} Q${milieu} ${Y_TRAITS + 3.2} ${x1} ${Y_TRAITS} Z`;
+}
+
+export default function RingDivider({ retourne = false, couleur = '#000', className = '' }) {
   return (
     <div className={`arche ${className}`} aria-hidden="true">
-      <svg viewBox={`0 0 ${W} ${H}`} style={flip ? { transform: 'scaleY(-1)' } : undefined}>
-        <path d={FORME} fill={color} />
+      <svg viewBox={`0 0 ${W} ${H}`} style={retourne ? { transform: 'scaleY(-1)' } : undefined}>
+        <path d={FORME} fill={couleur} />
         <path d={trait(196, 652)} fill={COULEUR_TRAITS} />
         <path d={trait(788, 1244)} fill={COULEUR_TRAITS} />
         {/* étoiles droites : au centre (entre les traits) et, plus petites, au bout de chaque trait */}

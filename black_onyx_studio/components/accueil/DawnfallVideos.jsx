@@ -10,7 +10,7 @@ const CADRE = '/dawnfall/cadre-video.png';
 
 // Médias qui défilent dans le cadre (la flèche passe au suivant, puis revient au premier).
 // Ajoute ici d'autres extraits : { src } pour une vidéo (et son texte alternatif dans accueil.videos des dictionnaires),
-// { src, type: 'image' } pour une image (GIF / WebP animé compris), pixelated: false pour une illustration lisse.
+// { src, type: 'image' } pour une image (GIF / WebP animé compris), pixelise: false pour une illustration lisse.
 const VIDEOS = [
   {
     src: '/dawnfall/dawnfall-gameplay.mp4',
@@ -35,24 +35,25 @@ const VIDEOS = [
 ];
 
 export default function DawnfallVideos({ className = '' }) {
-  const [i, setI] = useState(0);
-  const video = VIDEOS[i];
+  const [indice, setIndice] = useState(0);
   const { t } = useI18n();
+  const video = VIDEOS[indice];
+  const suivante = () => setIndice((n) => (n + 1) % VIDEOS.length);
 
   return (
     <HandDrawnFrame
       className={className}
       /* Forme peinte du cadre (DevlogBox.png, 1237 × 712) : la vidéo prend ses bords déchirés */
-      maskSrc={CADRE}
+      masque={CADRE}
       ratio={1237 / 712}
-      anchor={[0.93, 0.9]} /* flèche sur le coin bas droit */
+      ancre={[0.93, 0.9]} /* flèche sur le coin bas droit */
       src={video.src}
       type={video.type ?? 'video'}
-      pixelated={video.pixelated ?? true}
-      alt={t.accueil.videos[i]} /* textes alternatifs : dictionaries/*.json, dans l'ordre de VIDEOS */
+      pixelise={video.pixelise ?? true}
+      alt={t.accueil.videos[indice]} /* textes alternatifs : dictionaries/*.json, dans l'ordre de VIDEOS */
     >
       {/* Bouton plein noir, flèche blanche, coins sombres autour */}
-      <NextArrow label={t.commun.videoSuivante} size={48} bg="#141012" arrow="#f4efe6" onClick={() => setI((n) => (n + 1) % VIDEOS.length)} />
+      <NextArrow libelle={t.commun.videoSuivante} taille={48} fond="#141012" pointe="#f4efe6" onClick={suivante} />
     </HandDrawnFrame>
   );
 }

@@ -6,16 +6,11 @@ import { separateurRonces } from './ronces';
 // hauteur : doit être plus grande que le plus grand y de ligne, sinon la ronce est coupée.
 // degrade : [[0–1, couleur], …] à la place de la couleur unie, pour continuer une section en dégradé (le bas du hero).
 export default function SeparateurRonces({
-  position = 'haut',
-  couleur = '#d3a068',
-  ligne = [[0, 22], [1440, 60]],
-  graine = 1,
-  degrade = null,
-  hauteur = 130,
-  className = '',
+  position = 'haut', couleur = '#d3a068', ligne = [[0, 22], [1440, 60]], graine = 1, degrade = null, hauteur = 130, className = '',
 }) {
   const { fond, chemins } = separateurRonces({ ligne, graine });
   const idDegrade = `separateur-degrade-${graine}`;
+
   return (
     <div
       className={`separateur-ronces separateur-ronces--${position} ${className}`}
@@ -26,7 +21,7 @@ export default function SeparateurRonces({
         {degrade && (
           <defs>
             <linearGradient id={idDegrade} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0">
-              {degrade.map(([pos, c]) => <stop key={pos} offset={pos} stopColor={c} />)}
+              {degrade.map(([position, teinte]) => <stop key={position} offset={position} stopColor={teinte} />)}
             </linearGradient>
           </defs>
         )}
@@ -41,7 +36,9 @@ export default function SeparateurRonces({
 // son propre fond (ex. la bannière DawnFall) jusque dans les épines. Le bord des deux sections est en bas du dessin.
 export function masqueRonces({ ligne, graine = 1, hauteur = 130 }) {
   const { fond, chemins } = separateurRonces({ ligne, graine });
+  const chemin = [fond, ...chemins].map((d) => `<path d='${d}'/>`).join('');
   const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 ${hauteur}' preserveAspectRatio='xMidYMax slice'>`
-    + `<g transform='translate(0 ${hauteur}) scale(1 -1)'>${[fond, ...chemins].map((d) => `<path d='${d}'/>`).join('')}</g></svg>`;
+    + `<g transform='translate(0 ${hauteur}) scale(1 -1)'>${chemin}</g></svg>`;
+
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }

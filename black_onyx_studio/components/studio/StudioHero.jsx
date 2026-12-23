@@ -13,14 +13,14 @@ const fond = `${HERO}/fond.webp`;
 // Au défilement, le paysage descend moins vite que la page (0,4 × le défilement) : léger effet de profondeur.
 // Il ne suit pas la souris.
 export default function StudioHero({ titre }) {
-  preload(fond, { as: 'image', fetchPriority: 'high' });
-  preload(PLANCHE.src, { as: 'image' });
   const reduit = useReducedMotion();
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, (s) => (reduit ? 0 : Math.min(s, 1200) * 0.4));
   // Le titre s'efface en descendant (invisible après 400 px de défilement)
   const opaciteTitre = useTransform(scrollY, [0, 400], [1, reduit ? 1 : 0]);
 
+  preload(fond, { as: 'image', fetchPriority: 'high' });
+  preload(PLANCHE.src, { as: 'image' });
   return (
     <section className="studio-hero" aria-labelledby="studio-hero-t">
       <motion.div className="studio-hero__fond" style={{ y }}>

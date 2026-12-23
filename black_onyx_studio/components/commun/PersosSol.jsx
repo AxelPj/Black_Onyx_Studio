@@ -9,37 +9,45 @@ import './PersosSol.css';
 // Animations en pause quand le décor est hors de l'écran.
 // scene : 'soutiens' pour prendre les places propres à la section Soutiens quand un personnage en a (persosPlaces.js).
 export default function PersosSol({ className = '', scene = null }) {
-  // du fond vers l'avant (y croissant) : ceux de devant passent par-dessus
-  const persos = PERSOS.map((q) => {
-    const [x, y] = (scene && q[scene]) || [q.x, q.y];
-    return { ...q, x, y };
-  }).sort((a, b) => a.y - b.y);
-
-  const ref = useRef(null);
+  const persos = placerPersos(scene);
+  const refSol = useRef(null);
   const [cache, setCache] = useState(false);
+
   useEffect(() => {
-    const obs = new IntersectionObserver(([e]) => setCache(!e.isIntersecting));
-    obs.observe(ref.current);
-    return () => obs.disconnect();
+    const observateur = new IntersectionObserver(([entree]) => setCache(!entree.isIntersecting));
+
+    observateur.observe(refSol.current);
+    return () => observateur.disconnect();
   }, []);
 
   return (
     <div
-      ref={ref}
+      ref={refSol}
       className={`persos-sol${cache ? ' est-cache' : ''} ${className}`}
       aria-hidden="true"
       style={{ '--planche': `url(${PLANCHE.src})`, '--pl': PLANCHE.l, '--ph': PLANCHE.h }}
     >
-      {persos.map((q) => (
-        <span
-          key={q.nom}
-          className={`persos-sol__perso${q.nom === 'wonder' ? ' is-wonder' : ''}`}
-          style={{
-            '--x': q.x, '--y': q.y, '--l': q.l, '--h': q.h, '--centre': q.centre, '--fy': q.fy, '--n': q.n,
-            '--duree': `${q.duree}ms`, '--decalage': `-${q.decalage}ms`,
-          }}
-        />
+      {persos.map((perso) => (
+        <span key={perso.nom} className={`persos-sol__perso${perso.nom === 'wonder' ? ' is-wonder' : ''}`} style={stylePerso(perso)} />
       ))}
     </div>
   );
+}
+
+// du fond vers l'avant (y croissant) : ceux de devant passent par-dessus
+function placerPersos(scene) {
+  const persos = PERSOS.map((perso) => {
+    const [x, y] = (scene && perso[scene]) || [perso.x, perso.y];
+
+    return { ...perso, x, y };
+  });
+
+  return persos.sort((a, b) => a.y - b.y);
+}
+
+function stylePerso(perso) {
+  return {
+    '--x': perso.x, '--y': perso.y, '--l': perso.l, '--h': perso.h, '--centre': perso.centre, '--fy': perso.fy, '--n': perso.n,
+    '--duree': `${perso.duree}ms`, '--decalage': `-${perso.decalage}ms`,
+  };
 }

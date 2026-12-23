@@ -40,7 +40,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <HautDePageAuRechargement />
         <Header />
         {children}
-        <StudioFooter lang={lang} />
+        <StudioFooter langue={lang} />
         <ScrollToTop />
         <ChargementPage />
       </body>

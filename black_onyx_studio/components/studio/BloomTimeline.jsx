@@ -7,7 +7,7 @@ import './BloomTimeline.css';
 // La tige sort du pot, part en arc vers la droite (tige-debut) puis descend la page en enchaînant des bouts de tige
 // (tige-a : bouton à gauche, rose à droite ; tige-b : l'inverse). À chaque étape une rose s'ouvre du côté de sa carte
 // et la bannière se déroule ; quand tu remontes, tout se replie.
-// events[0] c'est le pot, affiché direct. intro = l'espace avant le haut de la tige.
+// etapes[0] c'est le pot, affiché direct. intro = l'espace avant le haut de la tige.
 
 // Coordonnées dans les dessins d'origine (calques de 2160 × 3840 px) : toutes les mesures ci-dessous en dépendent.
 const ART = {
@@ -28,14 +28,6 @@ const ART = {
 // puis le crochet de droite de haut en bas (sinon son bas apparaît avant le haut de l'arc).
 const ARC_COUPE = 0.6;  // hauteur (fraction de tige-debut) entre les deux phases
 const ARC_PHASE = 0.7;  // part de la sortie consacrée à la phase gauche → droite
-function clipArc(t) {
-  if (t < ARC_PHASE) {
-    const u = t / ARC_PHASE;
-    return `inset(0 ${(1 - u) * 100}% ${(1 - ARC_COUPE) * 100}% 0)`;
-  }
-  const v = (t - ARC_PHASE) / (1 - ARC_PHASE);
-  return `inset(0 0 ${(1 - ARC_COUPE) * (1 - v) * 100}% 0)`;
-}
 const ARC_PX = 220; // défilement (px) pendant lequel la tige sort du pot
 const RETARD_FINE = 500; // retard de la tige fine sur la grosse (coordonnées du dessin)
 const FONDU = 250;       // longueur du fondu au bout de la tige (coordonnées du dessin)
@@ -48,168 +40,100 @@ const IMG = {
   roses: { a: '/studio/rose-gauche.webp', b: '/studio/rose-droite.webp' }, // Rose_left / Rose_right : rose de gauche ou de droite de la tige
 };
 
-// Mise en page selon la largeur : échelle des dessins, position de la tige, segments par étape.
-// hauteurCarte : la plus haute des cartes (écran étroit : toutes les cartes sont dans la même colonne).
-function calculer(largeur, introPx, nbEtapes, cotes, hauteurCarte = 0, suitePx = 0) {
-  const etroit = largeur < 1100;
-  const k = etroit ? (largeur < 600 ? 0.075 : 0.11) : 0.2;
-  // segments entre deux étapes (téléphone : cartes plus hautes, plus de tige ; davantage si une carte est très longue)
-  const parEtape = etroit ? Math.max(4, Math.ceil((hauteurCarte + 32) / (ART.seg.periode * k))) : 2;
-  const axeX = etroit ? (ART.axe - ART.pot.x) * k + 10 : largeur / 2; // étroit : le pot entier, collé au bord gauche
-  const X = (ax) => axeX + (ax - ART.axe) * k;
-  const Y = (ay) => introPx + (ay - ART.haut) * k;
-
-  // Segments : l'étape i fleurit sur le dernier de ses segments ; son côté choisit le dessin (bouton à droite → b, à gauche → a)
-  const nbSeg = Math.max(1, nbEtapes * parEtape);
-  // Après la dernière étape, la tige continue jusqu'en bas de la page (derrière l'arche, la section Communauté et le footer)
-  const nbSuite = Math.ceil(suitePx / (ART.seg.periode * k)) + 1;
-  const segments = [];
-  const roses = [];
-  for (let s = 0; s < nbSeg + nbSuite; s++) {
-    if (s >= nbSeg) { segments.push({ type: s % 2 ? 'b' : 'a', haut: ART.seg.haut + s * ART.seg.periode }); continue; }
-    const etape = s % parEtape === parEtape - 1 ? (s - (parEtape - 1)) / parEtape : -1;
-    const type = etape >= 0 ? (cotes[etape] === 'right' ? 'b' : 'a') : (s % 2 ? 'b' : 'a');
-    const haut = ART.seg.haut + s * ART.seg.periode;
-    segments.push({ type, haut });
-    if (etape >= 0) {
-      const r = ART.roses[type];
-      roses.push({ art: haut + r.dy, x: X(r.x), y: Y(haut + r.dy), img: IMG.roses[type] });
-    }
-  }
-  const basArt = ART.seg.haut + (nbSeg - 1) * ART.seg.periode + ART.seg.h;
-  return {
-    k, etroit, X, Y, segments, roses,
-    // pousse : défilement de la sortie du pot, pointe (part de l'écran), vitesse de rattrapage. Téléphone : plus doux
-    arcPx: etroit ? 320 : ARC_PX, pointe: etroit ? 0.8 : 0.95, rattrapage: etroit ? 2 : 3.5,
-    hauteur: Y(basArt) + 80,
-    hauteurTige: Y(basArt) + 80 + suitePx, // la tige déborde de la frise jusqu'en bas de la page
-    xCartes: X(ART.bordDroit) + 12, // mode étroit : début des cartes, à droite des roses
-  };
-}
-
-export default function BloomTimeline({ events: all = [], intro = '32vh' }) {
-  const wrap = useRef(null);
-  const introRef = useRef(null);
-  const [geo, setGeo] = useState(null);
-  const [ouvertes, setOuvertes] = useState(0); // roses (et bannières) ouvertes
-  const [potEvent, ...events] = all;
-  const sides = events.map((e, i) => e.side ?? (i % 2 ? 'right' : 'left'));
-  const cleCotes = sides.join(); // dépendance stable de l'effet
-
-  // Mise en page (au chargement et quand la largeur change)
-  useEffect(() => {
-    const cotes = cleCotes.split(',');
-    const maj = () => {
-      const el = wrap.current;
-      if (!el || !introRef.current) return; // page quittée (navigation) : rien à recalculer
-      const hauteurCarte = Math.max(0, ...[...el.querySelectorAll('.bo-tl__card--banniere')].map((c) => c.offsetHeight));
-      const args = [el.clientWidth, introRef.current.offsetHeight, events.length, cotes, hauteurCarte];
-      // place entre le bas de la frise et le bas de la page (sans jamais allonger la page).
-      // Hauteur du body et pas scrollHeight : scrollHeight compte la tige déjà posée, qui dépasse ; si la frise
-      // raccourcit (cartes recalculées en mise en page étroite), la tige gardait son ancienne longueur, sous le footer.
-      const finPage = document.body.offsetHeight;
-      const haut = el.getBoundingClientRect().top + window.scrollY; // haut de la frise dans la page : mesuré ici, pas à chaque image
-      const basFrise = haut + calculer(...args).hauteur;
-      setGeo({ ...calculer(...args, Math.max(0, finPage - basFrise - 2)), haut });
-    };
-    maj();
-    const ro = new ResizeObserver(maj);
-    ro.observe(wrap.current);
-    wrap.current.querySelectorAll('.bo-tl__card--banniere').forEach((c) => ro.observe(c)); // hauteur des cartes (police chargée, texte)
-    return () => ro.disconnect();
-  }, [events.length, cleCotes]);
-
-  // Pousse au défilement (valeurs motion : pas de rendu React à chaque image).
-  // Chaque tige suit un seul trajet (arc qui sort du pot, puis descente) ; la fine refait le même trajet RETARD_FINE plus tard,
-  // pour que ses deux morceaux restent toujours raccordés.
-  const reduit = useReducedMotion();
-  const { scrollY } = useScroll();
-  const retard = geo ? RETARD_FINE * geo.k : 0; // en px de défilement, proportionnel à la taille de la liane
-  const arcPx = geo?.arcPx ?? ARC_PX;
-  const sortie = (y) => (reduit ? 1 : Math.min(1, Math.max(0, y / arcPx))); // 1) arc
-  const descente = (y) => { // 2) descente : part du bas de l'arc et rattrape la pointe (bas de l'écran)
-    if (!geo) return 0;
-    if (reduit) return geo.hauteurTige;
-    if (y < arcPx) return 0;
-    const pointe = window.innerHeight * geo.pointe - geo.haut + y; // y : défilement (moins le retard pour la tige fine)
-    return Math.max(0, Math.min(pointe, geo.Y(ART.finDebut) + (y - arcPx) * geo.rattrapage, geo.hauteurTige));
-  };
-  const clipArcGrosse = useTransform(scrollY, (y) => clipArc(sortie(y)));
-  const clipArcFine = useTransform(scrollY, (y) => clipArc(sortie(y - retard)));
-  const bas = useTransform(() => descente(scrollY.get()));
-  const basFine = useTransform(() => descente(scrollY.get() - retard));
-  // Pousse sans redessiner : le cadre (bas calé sur le bout de la tige) monte de H − bas, la tige à l'intérieur redescend
-  // d'autant et ne bouge donc pas à l'écran. Seuls des déplacements changent ; le fondu du bout est un masque fixe du cadre.
-  // (Avant : un masque en dégradé recalculé à chaque image, qui faisait redessiner deux calques hauts comme la page.)
-  const H = geo?.hauteurTige ?? 0;
-  const decalages = {
-    grosse: [useTransform(bas, (b) => b - H), useTransform(bas, (b) => H - b)],
-    fine: [useTransform(basFine, (b) => b - H), useTransform(basFine, (b) => H - b)],
-  };
-
-  // Roses : elles éclosent sur les boutons, qui sont sur la tige fine : celles que son bout a dépassées
-  useEffect(() => {
-    if (!geo) return undefined;
-    const maj = (b) => setOuvertes(geo.roses.filter((r) => r.art <= ART.haut + (b - geo.Y(ART.haut)) / geo.k).length);
-    maj(basFine.get());
-    return basFine.on('change', maj);
-  }, [geo, basFine]);
-
-  const g = geo;
-  const boite = (b) => g && ({ left: g.X(b.x), top: g.Y(b.y), width: b.w * g.k, height: b.h * g.k });
-  const potMilieu = g && g.Y(ART.pot.y + ART.pot.h / 2) - 50; // carte du pot : un peu au-dessus du milieu du pot (visible dès l'arrivée)
+export default function BloomTimeline({ etapes: toutes = [], intro = '32vh' }) {
+  const refCadre = useRef(null);
+  const refIntro = useRef(null);
+  const [etapePot, ...etapes] = toutes;
+  const cotes = etapes.map((etape, i) => etape.cote ?? (i % 2 ? 'right' : 'left'));
+  const geo = useMiseEnPage(refCadre, refIntro, etapes.length, cotes.join());
+  const pousse = usePousse(geo);
+  const ouvertes = useRosesOuvertes(geo, pousse.basFine); // roses (et bannières) ouvertes
 
   return (
     <div
-      ref={wrap}
-      className={`bo-tl ${g ? 'est-pret' : ''} ${g?.etroit ? 'is-etroit' : ''}`}
-      style={g ? { height: g.hauteur, '--bo-tl-x': `${g.xCartes}px` } : undefined}
+      ref={refCadre}
+      className={`bo-tl ${geo ? 'est-pret' : ''} ${geo?.etroit ? 'is-etroit' : ''}`}
+      style={geo ? { height: geo.hauteur, '--bo-tl-x': `${geo.xCartes}px` } : undefined}
     >
-      <div ref={introRef} style={{ height: intro }} />
-      {g && (
-        <div className="bo-tl__plante" aria-hidden="true">
-          {/* descente (grosse, puis la fine en retard), puis le pot, puis l'arc qui sort du pot */}
-          {['grosse', 'fine'].map((couche) => (
-            <motion.div key={couche} className="bo-tl__descente" style={{ height: g.hauteurTige, y: decalages[couche][0], '--fondu': `${FONDU * g.k}px` }}>
-              <motion.div className="bo-tl__tige" style={{ y: decalages[couche][1] }}>
-                {g.segments.map((sg, i) => (
-                  <img loading="lazy" key={i} className="bo-tl__img" src={IMG[sg.type][couche]} alt=""
-                    style={boite({ x: ART.seg.x, y: sg.haut, w: ART.seg.w, h: ART.seg.h })} />
-                ))}
-              </motion.div>
-            </motion.div>
-          ))}
-          <img className="bo-tl__img" src={IMG.pot} alt="" style={boite(ART.pot)} />
-          <motion.img className="bo-tl__img" src={IMG.debut.grosse} alt="" style={{ ...boite(ART.debut), clipPath: clipArcGrosse }} />
-          <motion.img className="bo-tl__img" src={IMG.debut.fine} alt="" style={{ ...boite(ART.debut), clipPath: clipArcFine }} />
-          {g.roses.map((r, i) => (
-            <img loading="lazy" key={i} className={`bo-tl__rose ${i < ouvertes ? 'is-open' : ''}`} src={r.img} alt=""
-              style={{ left: r.x, top: r.y, width: ART.rose * g.k, rotate: `${i % 2 ? 14 : -12}deg` }} />
-          ))}
-        </div>
-      )}
-      {potEvent && (
-        <article
-          className="bo-tl__card bo-tl__card--pot"
-          style={g ? (g.etroit
-            ? { top: potMilieu }
-            : { top: potMilieu, right: `calc(100% - ${g.X(ART.pot.x) - 24}px)`, maxWidth: g.X(ART.pot.x) - 48 }) : undefined}
-        >
-          <Carte etape={potEvent} />
-          {potEvent.author && <div className="bo-tl__author">— {potEvent.author}</div>}
-        </article>
-      )}
-      {events.map((ev, i) => (
-        <div key={i} className={`bo-tl__item is-${sides[i]} ${i < ouvertes ? 'is-open' : ''}`}
-          style={g ? { top: g.roses[i]?.y } : undefined}>
-          <article className="bo-tl__card bo-tl__card--banniere">
-            {/* bannière du studio en trois morceaux (public/studio/banniere-*.svg) : le milieu s'étire selon le texte */}
-            <div className="bo-tl__fond" aria-hidden="true"><i /><i /><i /></div>
-            <Carte etape={ev} />
-            <span className="bo-tl__pied" aria-hidden="true" />
-          </article>
-        </div>
+      <div ref={refIntro} style={{ height: intro }} />
+      {geo && <Plante geo={geo} pousse={pousse} ouvertes={ouvertes} />}
+      {etapePot && <CartePot etape={etapePot} geo={geo} />}
+      {etapes.map((etape, i) => (
+        <EtapeBanniere key={i} etape={etape} cote={cotes[i]} ouverte={i < ouvertes} haut={geo?.roses[i]?.y} />
       ))}
+    </div>
+  );
+}
+
+// descente (grosse, puis la fine en retard), puis le pot, puis l'arc qui sort du pot
+function Plante({ geo, pousse, ouvertes }) {
+  return (
+    <div className="bo-tl__plante" aria-hidden="true">
+      {['grosse', 'fine'].map((couche) => (
+        <Descente key={couche} couche={couche} geo={geo} decalages={pousse.decalages[couche]} />
+      ))}
+      <img className="bo-tl__img" src={IMG.pot} alt="" style={boite(ART.pot, geo)} />
+      <motion.img className="bo-tl__img" src={IMG.debut.grosse} alt="" style={{ ...boite(ART.debut, geo), clipPath: pousse.clipArcGrosse }} />
+      <motion.img className="bo-tl__img" src={IMG.debut.fine} alt="" style={{ ...boite(ART.debut, geo), clipPath: pousse.clipArcFine }} />
+      {geo.roses.map((rose, i) => (
+        <img loading="lazy" key={i} className={`bo-tl__rose ${i < ouvertes ? 'is-open' : ''}`} src={rose.img} alt=""
+          style={{ left: rose.x, top: rose.y, width: ART.rose * geo.k, rotate: `${i % 2 ? 14 : -12}deg` }} />
+      ))}
+    </div>
+  );
+}
+
+// Pousse sans redessiner : le cadre (bas calé sur le bout de la tige) monte de H − bas, la tige à l'intérieur redescend
+// d'autant et ne bouge donc pas à l'écran. Seuls des déplacements changent ; le fondu du bout est un masque fixe du cadre.
+function Descente({ couche, geo, decalages }) {
+  return (
+    <motion.div className="bo-tl__descente" style={{ height: geo.hauteurTige, y: decalages[0], '--fondu': `${FONDU * geo.k}px` }}>
+      <motion.div className="bo-tl__tige" style={{ y: decalages[1] }}>
+        {geo.segments.map((segment, i) => (
+          <img loading="lazy" key={i} className="bo-tl__img" src={IMG[segment.type][couche]} alt=""
+            style={boite({ x: ART.seg.x, y: segment.haut, w: ART.seg.w, h: ART.seg.h }, geo)} />
+        ))}
+      </motion.div>
+    </motion.div>
+  );
+}
+
+// Place d'un dessin (coordonnées d'origine) à l'écran
+function boite(dessin, geo) {
+  return { left: geo.X(dessin.x), top: geo.Y(dessin.y), width: dessin.w * geo.k, height: dessin.h * geo.k };
+}
+
+function CartePot({ etape, geo }) {
+  return (
+    <article className="bo-tl__card bo-tl__card--pot" style={styleCartePot(geo)}>
+      <Carte etape={etape} />
+      {etape.author && <div className="bo-tl__author">— {etape.author}</div>}
+    </article>
+  );
+}
+
+// carte du pot : un peu au-dessus du milieu du pot (visible dès l'arrivée)
+function styleCartePot(geo) {
+  const milieu = geo ? geo.Y(ART.pot.y + ART.pot.h / 2) - 50 : 0;
+
+  if (!geo) {
+    return undefined;
+  }
+  if (geo.etroit) {
+    return { top: milieu };
+  }
+  return { top: milieu, right: `calc(100% - ${geo.X(ART.pot.x) - 24}px)`, maxWidth: geo.X(ART.pot.x) - 48 };
+}
+
+function EtapeBanniere({ etape, cote, ouverte, haut }) {
+  return (
+    <div className={`bo-tl__item is-${cote} ${ouverte ? 'is-open' : ''}`} style={{ top: haut }}>
+      <article className="bo-tl__card bo-tl__card--banniere">
+        {/* bannière du studio en trois morceaux (public/studio/banniere-*.svg) : le milieu s'étire selon le texte */}
+        <div className="bo-tl__fond" aria-hidden="true"><i /><i /><i /></div>
+        <Carte etape={etape} />
+        <span className="bo-tl__pied" aria-hidden="true" />
+      </article>
     </div>
   );
 }
@@ -223,4 +147,149 @@ function Carte({ etape }) {
       {etape.text && <p>{etape.text}</p>}
     </>
   );
+}
+
+// Mise en page (au chargement et quand la largeur ou la hauteur d'une carte change)
+function useMiseEnPage(refCadre, refIntro, nbEtapes, cleCotes) {
+  const [geo, setGeo] = useState(null);
+
+  useEffect(() => {
+    const mettreAJour = () => mesurer(refCadre.current, refIntro.current, nbEtapes, cleCotes.split(','), setGeo);
+    const observateur = new ResizeObserver(mettreAJour);
+
+    mettreAJour();
+    observateur.observe(refCadre.current);
+    // hauteur des cartes (police chargée, texte)
+    refCadre.current.querySelectorAll('.bo-tl__card--banniere').forEach((carte) => observateur.observe(carte));
+    return () => observateur.disconnect();
+  }, [refCadre, refIntro, nbEtapes, cleCotes]);
+  return geo;
+}
+
+// Place entre le bas de la frise et le bas de la page (sans jamais allonger la page).
+// Hauteur du body et pas scrollHeight : scrollHeight compte la tige déjà posée, qui dépasse ; si la frise
+// raccourcit (cartes recalculées en mise en page étroite), la tige gardait son ancienne longueur, sous le footer.
+function mesurer(cadre, intro, nbEtapes, cotes, setGeo) {
+  if (!cadre || !intro) {
+    return; // page quittée (navigation) : rien à recalculer
+  }
+  const cartes = [...cadre.querySelectorAll('.bo-tl__card--banniere')];
+  const args = [cadre.clientWidth, intro.offsetHeight, nbEtapes, cotes, Math.max(0, ...cartes.map((c) => c.offsetHeight))];
+  const finPage = document.body.offsetHeight;
+  const haut = cadre.getBoundingClientRect().top + window.scrollY; // haut de la frise dans la page : mesuré ici, pas à chaque image
+  const basFrise = haut + calculer(...args).hauteur;
+
+  setGeo({ ...calculer(...args, Math.max(0, finPage - basFrise - 2)), haut });
+}
+
+// Mise en page selon la largeur : échelle des dessins, position de la tige, segments par étape.
+// hauteurCarte : la plus haute des cartes (écran étroit : toutes les cartes sont dans la même colonne).
+function calculer(largeur, introPx, nbEtapes, cotes, hauteurCarte = 0, suitePx = 0) {
+  const etroit = largeur < 1100;
+  const k = etroit ? (largeur < 600 ? 0.075 : 0.11) : 0.2;
+  // segments entre deux étapes (téléphone : cartes plus hautes, plus de tige ; davantage si une carte est très longue)
+  const parEtape = etroit ? Math.max(4, Math.ceil((hauteurCarte + 32) / (ART.seg.periode * k))) : 2;
+  const axeX = etroit ? (ART.axe - ART.pot.x) * k + 10 : largeur / 2; // étroit : le pot entier, collé au bord gauche
+  const X = (ax) => axeX + (ax - ART.axe) * k;
+  const Y = (ay) => introPx + (ay - ART.haut) * k;
+  // Après la dernière étape, la tige continue jusqu'en bas de la page (derrière l'arche, la section Communauté et le footer)
+  const nbSuite = Math.ceil(suitePx / (ART.seg.periode * k)) + 1;
+  const { segments, roses, nbSeg } = placerSegments(nbEtapes, parEtape, nbSuite, cotes, X, Y);
+  const basArt = ART.seg.haut + (nbSeg - 1) * ART.seg.periode + ART.seg.h;
+
+  return {
+    k, etroit, X, Y, segments, roses,
+    // pousse : défilement de la sortie du pot, pointe (part de l'écran), vitesse de rattrapage. Téléphone : plus doux
+    arcPx: etroit ? 320 : ARC_PX, pointe: etroit ? 0.8 : 0.95, rattrapage: etroit ? 2 : 3.5,
+    hauteur: Y(basArt) + 80,
+    hauteurTige: Y(basArt) + 80 + suitePx, // la tige déborde de la frise jusqu'en bas de la page
+    xCartes: X(ART.bordDroit) + 12, // mode étroit : début des cartes, à droite des roses
+  };
+}
+
+// Segments : l'étape i fleurit sur le dernier de ses segments ; son côté choisit le dessin (bouton à droite → b, à gauche → a).
+// Après les étapes, nbSuite segments de plus, sans rose.
+function placerSegments(nbEtapes, parEtape, nbSuite, cotes, X, Y) {
+  const nbSeg = Math.max(1, nbEtapes * parEtape);
+  const segments = [];
+  const roses = [];
+
+  for (let s = 0; s < nbSeg + nbSuite; s++) {
+    const etape = s < nbSeg && s % parEtape === parEtape - 1 ? (s - (parEtape - 1)) / parEtape : -1;
+    const type = etape >= 0 ? (cotes[etape] === 'right' ? 'b' : 'a') : (s % 2 ? 'b' : 'a');
+    const haut = ART.seg.haut + s * ART.seg.periode;
+    const bouton = ART.roses[type];
+
+    segments.push({ type, haut });
+    if (etape >= 0) {
+      roses.push({ art: haut + bouton.dy, x: X(bouton.x), y: Y(haut + bouton.dy), img: IMG.roses[type] });
+    }
+  }
+  return { segments, roses, nbSeg };
+}
+
+// Pousse au défilement (valeurs motion : pas de rendu React à chaque image).
+// Chaque tige suit un seul trajet (arc qui sort du pot, puis descente) ; la fine refait le même trajet RETARD_FINE plus tard,
+// pour que ses deux morceaux restent toujours raccordés.
+function usePousse(geo) {
+  const reduit = useReducedMotion();
+  const { scrollY } = useScroll();
+  const retard = geo ? RETARD_FINE * geo.k : 0; // en px de défilement, proportionnel à la taille de la liane
+  const arcPx = geo?.arcPx ?? ARC_PX;
+  const sortie = (y) => (reduit ? 1 : Math.min(1, Math.max(0, y / arcPx))); // 1) arc
+  const descente = (y) => calculerDescente(geo, reduit, arcPx, y);
+  const clipArcGrosse = useTransform(scrollY, (y) => clipArc(sortie(y)));
+  const clipArcFine = useTransform(scrollY, (y) => clipArc(sortie(y - retard)));
+  const bas = useTransform(() => descente(scrollY.get()));
+  const basFine = useTransform(() => descente(scrollY.get() - retard));
+  const H = geo?.hauteurTige ?? 0;
+  const decalages = {
+    grosse: [useTransform(bas, (b) => b - H), useTransform(bas, (b) => H - b)],
+    fine: [useTransform(basFine, (b) => b - H), useTransform(basFine, (b) => H - b)],
+  };
+
+  return { clipArcGrosse, clipArcFine, decalages, basFine };
+}
+
+function clipArc(t) {
+  const u = t / ARC_PHASE;
+  const v = (t - ARC_PHASE) / (1 - ARC_PHASE);
+
+  if (t < ARC_PHASE) {
+    return `inset(0 ${(1 - u) * 100}% ${(1 - ARC_COUPE) * 100}% 0)`;
+  }
+  return `inset(0 0 ${(1 - ARC_COUPE) * (1 - v) * 100}% 0)`;
+}
+
+// 2) descente : part du bas de l'arc et rattrape la pointe (bas de l'écran).
+// y : défilement (moins le retard pour la tige fine)
+function calculerDescente(geo, reduit, arcPx, y) {
+  if (!geo) {
+    return 0;
+  }
+  if (reduit) {
+    return geo.hauteurTige;
+  }
+  if (y < arcPx) {
+    return 0;
+  }
+  const pointe = window.innerHeight * geo.pointe - geo.haut + y;
+
+  return Math.max(0, Math.min(pointe, geo.Y(ART.finDebut) + (y - arcPx) * geo.rattrapage, geo.hauteurTige));
+}
+
+// Roses : elles éclosent sur les boutons, qui sont sur la tige fine : celles que son bout a dépassées
+function useRosesOuvertes(geo, basFine) {
+  const [ouvertes, setOuvertes] = useState(0);
+
+  useEffect(() => {
+    const mettreAJour = (b) => setOuvertes(geo.roses.filter((rose) => rose.art <= ART.haut + (b - geo.Y(ART.haut)) / geo.k).length);
+
+    if (!geo) {
+      return undefined;
+    }
+    mettreAJour(basFine.get());
+    return basFine.on('change', mettreAJour);
+  }, [geo, basFine]);
+  return ouvertes;
 }

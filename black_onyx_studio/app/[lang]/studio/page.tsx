@@ -12,5 +12,5 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/studio">):
 }
 
 export default async function Studio({ params }: PageProps<"/[lang]/studio">) {
-  return <StudioHistoire lang={langue((await params).lang)} />;
+  return <StudioHistoire langue={langue((await params).lang)} />;
 }

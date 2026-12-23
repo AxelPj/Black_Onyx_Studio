@@ -4,35 +4,38 @@ import { useRef } from 'react';
 import Link from 'next/link';
 import './Button.css';
 
-// variant : 'dark' sur fond orangé, 'gold' sur fond noir, 'ghost-…' pour la version contour.
+// variante : 'sombre' sur fond orangé, 'dore' sur fond noir, 'contour-…' pour la version contour (classe bouton--<variante>).
+// taille : 'petit' pour la version réduite.
 // Avec un href qui commence par / ça fait un Link de Next (pas de rechargement, et l'écran de chargement marche).
-// Nom de la variante (prop) → classe CSS
-const VARIANTES = { dark: 'sombre', gold: 'dore', 'ghost-dark': 'contour-sombre', 'ghost-gold': 'contour-dore' };
-
-export default function Button({ variant = 'dark', size = 'md', href, className = '', onClick, children, ...rest }) {
-  const ref = useRef(null);
-
-  const handleClick = (e) => {
-    const el = ref.current;
-    if (el) {
-      el.classList.remove('est-en-pulsation');
-      void el.offsetWidth; // relance l'animation à chaque clic
-      el.classList.add('est-en-pulsation');
-    }
-    onClick?.(e);
+export default function Button({ variante = 'sombre', taille = 'moyen', href, className = '', onClick, children, ...reste }) {
+  const refBouton = useRef(null);
+  const classes = `bouton bouton--${variante} ${taille === 'petit' ? 'bouton--petit' : ''} ${className}`.trim();
+  const proprietes = {
+    ref: refBouton,
+    className: classes,
+    onClick: (e) => {
+      pulser(refBouton.current);
+      onClick?.(e);
+    },
+    onAnimationEnd: () => refBouton.current?.classList.remove('est-en-pulsation'),
+    ...reste,
   };
 
-  const cls = `bouton bouton--${VARIANTES[variant] ?? variant} ${size === 'sm' ? 'bouton--petit' : ''} ${className}`.trim();
-  const props = {
-    ref,
-    className: cls,
-    onClick: handleClick,
-    onAnimationEnd: () => ref.current?.classList.remove('est-en-pulsation'),
-    ...rest,
-  };
+  if (!href) {
+    return <button type="button" {...proprietes}>{children}</button>;
+  }
+  if (href.startsWith('/') && !reste.target) {
+    return <Link href={href} {...proprietes}>{children}</Link>;
+  }
+  return <a href={href} {...proprietes}>{children}</a>;
+}
 
-  if (!href) return <button type="button" {...props}>{children}</button>;
-  return href.startsWith('/') && !rest.target
-    ? <Link href={href} {...props}>{children}</Link>
-    : <a href={href} {...props}>{children}</a>;
+// Pulsation au clic (boutons, flèche des vidéos, liens du header) : relancée à chaque clic
+export function pulser(element) {
+  if (!element) {
+    return;
+  }
+  element.classList.remove('est-en-pulsation');
+  void element.offsetWidth; // relance l'animation
+  element.classList.add('est-en-pulsation');
 }

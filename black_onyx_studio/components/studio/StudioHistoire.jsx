@@ -27,30 +27,38 @@ function masqueDecoupe(ligne, graine) {
   const { fond, chemins } = separateurRonces({ ligne, graine });
   const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 240' preserveAspectRatio='xMidYMin slice'>`
     + [fond, ...chemins].map((d) => `<path d='${d}'/>`).join('') + `</svg>`;
+
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
 
-export default function StudioHistoire({ lang = 'fr' }) {
-  const t = textes(lang).studio;
-  const etapes = t.etapes.map((e, i) => ({ ...e, side: structure[i]?.side }));
+export default function StudioHistoire({ langue = 'fr' }) {
+  const t = textes(langue).studio;
+  const etapes = t.etapes.map((etape, i) => ({ ...etape, cote: structure[i]?.side }));
+
   return (
     <main className="histoire">
       {/* Bannière avant le fond en bandes dans le code : la 1re bande, peinte après, la recouvre avec sa ronce */}
       <StudioHero titre={t.titre} />
-      <div className="histoire__fond" aria-hidden="true">
-        {Array.from({ length: NB_BANDES }, (_, i) => (
-          <div
-            key={i}
-            className={`histoire__bande histoire__bande--${i % 2 ? 'beige' : 'brun'} histoire__bande--${i ? 'decoupee' : 'ronce-brune'}`}
-            style={{ '--masque-ronce': i ? masqueDecoupe(LIGNES[i % 2], i + 4) : MASQUE_HERO }}
-          />
-        ))}
-      </div>
-      <BloomTimeline events={etapes} intro="var(--histoire-intro)" /* espace avant le haut de la tige (BloomTimeline.css) */ />
+      <FondEnBandes />
+      <BloomTimeline etapes={etapes} intro="var(--histoire-intro)" /* espace avant le haut de la tige (BloomTimeline.css) */ />
       {/* Arche noire et section Communauté de l'accueil : coupent la page avant le footer ; tout le bas est noir, sauf le bloc du footer */}
       <RingDivider className="histoire__arche" />
       <CommunauteSection />
       <Apparitions />
     </main>
+  );
+}
+
+function FondEnBandes() {
+  return (
+    <div className="histoire__fond" aria-hidden="true">
+      {Array.from({ length: NB_BANDES }, (_, i) => (
+        <div
+          key={i}
+          className={`histoire__bande histoire__bande--${i % 2 ? 'beige' : 'brun'} histoire__bande--${i ? 'decoupee' : 'ronce-brune'}`}
+          style={{ '--masque-ronce': i ? masqueDecoupe(LIGNES[i % 2], i + 4) : MASQUE_HERO }}
+        />
+      ))}
+    </div>
   );
 }

@@ -24,7 +24,7 @@ export const ORGANISATION = {
   url: SITE,
   logo: `${SITE}/logo/icon.webp`,
   email: 'Team@blackonyxstudio.com',
-  sameAs: RESEAUX.map((r) => r.href),
+  sameAs: RESEAUX.map((r) => r.adresse),
 };
 
 // < échappé : le JSON ne peut pas fermer la balise <script> (recommandation de la doc Next)
