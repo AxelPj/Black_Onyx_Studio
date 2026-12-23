@@ -1,28 +1,28 @@
 {
   "meta": {
     "titre": "Black Onyx Studio",
-    "titreAccueil": "Black Onyx Studio – DawnFall, a Dark Fantasy JRPG",
-    "dawnfallDescription": "DawnFall – Flowers & Thorns, the dark fantasy JRPG by Black Onyx Studio. Discover the story, the characters and the gameplay, coming soon to Kickstarter and Steam.",
-    "studioDescription": "The story of Black Onyx Studio, an independent video game studio founded in France, and of the making of DawnFall, its dark fantasy JRPG.",
-    "description": "Black Onyx Studio, an independent video game studio founded in France, is developing DawnFall, a dark fantasy JRPG.",
+    "titreAccueil": "Black Onyx Studio – Dawnfall, a Grimdark JRPG",
+    "dawnfallDescription": "Dawnfall: Flowers & Thorns, a grimdark JRPG developed by Black Onyx Studio. Discover its world, story, characters and gameplay. Coming soon to Kickstarter and Steam.",
+    "studioDescription": "Discover the story behind Black Onyx Studio and the creation of Dawnfall: Flowers & Thorns.",
+    "description": "Black Onyx Studio is an independent international game studio founded in France, currently developing Dawnfall: Flowers & Thorns, a grimdark JRPG.",
     "studio": "Our Story",
-    "jeux": "DawnFall – Dark Fantasy JRPG",
-    "mentions": "Legal Notices",
-    "mentionsDescription": "Legal notices, intellectual property, personal data, and cookies for the Black Onyx Studio website."
+    "jeux": "Dawnfall – A Grimdark JRPG",
+    "mentions": "Legal Notice",
+    "mentionsDescription": "Legal information, intellectual property, personal data and cookie policies regarding the Black Onyx Studio website."
   },
   "commun": {
-    "accueilAria": "Black Onyx Studio — Home",
-    "remonter": "Back to top",
-    "chargement": "Loading…",
+    "accueilAria": "Black Onyx Studio — Homepage",
+    "remonter": "Ascend to the top of the page",
+    "chargement": "Loading your sins…",
     "videoSuivante": "Next video"
   },
   "entete": {
     "liens": {
-      "accueil": "home",
-      "studio": "our studio",
-      "jeux": "games"
+      "accueil": "Home",
+      "studio": "Our Studio",
+      "jeux": "Our Games"
     },
-    "navAria": "Main Navigation",
+    "navAria": "Main navigation",
     "menu": "Menu",
     "fermer": "Close"
   },
@@ -32,135 +32,130 @@
       "jeux": "Games",
       "studio": "Our Studio"
     },
-    "navAria": "Footer",
-    "reseauxAria": "Social Media",
+    "navAria": "Footer navigation",
+    "reseauxAria": "Social media",
     "droits": "Black Onyx Studio. All rights reserved.",
-    "legalAria": "Legal Information",
-    "mentions": "Legal Disclaimers",
-    "credit": "Site distils by"
+    "legalAria": "Legal information",
+    "mentions": "Legal Notice",
+    "credit": "Website distilled by"
   },
   "accueil": {
     "introAria": "Introduction",
-    "titreAnimeAria": "Black Onyx Studio: the title fades out and the page fills with orange",
-    "decouvrirDawnfall": "Discover DawnFall",
+    "titreAnimeAria": "Black Onyx Studio: the title fades as the page fills with shades of orange",
+    "decouvrirDawnfall": "Discover Dawnfall",
     "leStudio": "The Studio",
     "studioTitre": [
       "The",
       "Studio"
     ],
-    "studioTexte": "Black Onyx is an independent international studio founded in France, bringing together passionate professionals and newcomers alike to create video games with compelling narratives and rich visuals. In an ever-changing industry where generative AI is becoming the norm, we are taking matters into our own hands, crafting video games with utmost love and care. We pour our emotions, creativity, and enthusiasm into every aspect of our work, striving to deliver unique, high-quality experiences at an affordable price for everyone to enjoy.",
+    "studioTexte": "Black Onyx is an independent international studio founded in France, bringing together passionate professionals and newcomers alike to create video games with compelling narratives and rich visuals.\n\nIn an ever-changing industry where generative AI is becoming the norm, we are taking matters into our own hands, crafting video games with love and care. We pour our emotions, creativity and enthusiasm into every aspect of our work, striving to deliver unique, high-quality experiences at an affordable price for everyone to enjoy.",
     "photoAlt": "The Black Onyx Studio team",
     "photoAVenir": "Studio photo coming soon",
-    "decouvrirStudio": "Discover the studio",
-    "reseauxTitre": "Follow us on social media",
-    "dawnfallPitch": "A dark JRPG where divine madness clashes with human resilience. Journey through a dying world and fight for something much greater : Your own humanity.",
-    "ecouterProxima": "Listen to Proxima",
+    "decouvrirStudio": "Discover Our Studio",
+    "reseauxTitre": "Follow Our Journey",
+    "dawnfallPitch": "A grimdark JRPG where divine madness clashes with human resilience. Traverse a dying world and fight for something far greater: your own humanity.",
+    "sonsProxima": "Listen to the one true god, Mortals.",
     "videos": [
-      "DawnFall clip: the hero facing a crowned giant in a rainy forest",
-      "DawnFall: A female warrior enters the scene facing the hero on a mountain path",
-      "DawnFall: A battle between two characters on a mountain path",
-      "DawnFall: The hero, hands on hips, stands on a path facing a valley and mountains",
-      "DawnFall: the main menu, a field of tulips and a windmill under a blue sky"
+      "Dawnfall gameplay: The Demon King showing no mercy",
+      "Dawnfall gameplay: Michael and Alexander combat introduction",
+      "Dawnfall gameplay: Alexander dodging Michael swing",
+      "Dawnfall gameplay: Bertil and Mihail waiting to bring havoc on Michael",
+      "Dawnfall main menu: Marigold’s Vale flower fields and Mihail’s Windmill."
     ]
   },
   "communaute": {
-    "titre": "Follow the adventure with us",
-    "texte": "Join the community to interact with the team and stay up to date on our projects.",
-    "discord": "Join Discord",
-    "artisteTitre": "Are you an artist?",
-    "artisteTexte": "Are you a passionate artist, programmer, or storyteller who relies on your own creativity and hands to craft something straight from your heart? \nDon’t hesitate to contact us. We review every application carefully and with lots of love."
+    "titre": "Be Part of the Adventure as It Unfolds",
+    "texte": "Join our community and keep up with the latest news about the game.",
+    "discord": "Join Our Discord",
+    "artisteTitre": "Are You an Artist?",
+    "artisteTexte": "Are you a passionate artist, programmer or storyteller who relies on your own creativity and hands to craft something that comes straight from the heart? Don't hesitate to get in touch.\n\nWe review every application with great care and attention."
   },
   "studio": {
     "titre": [
       "Our",
-      "story"
+      "Story"
     ],
     "etapes": [
       {
         "date": "EARLY DECEMBER 2025",
-        "text": "Solo development of the first prototype, storyline and game world."
+        "text": "Solo development of the first prototype, alongside the creation of the game's story and universe."
       },
       {
         "date": "JANUARY 2026",
-        "text": "Creation of the GDD, documentation and production guidelines."
+        "text": "Creation of the Game Design Document (GDD), technical documentation and production guidelines."
       },
       {
         "date": "FEBRUARY 2026",
-        "text": "First recruitments and establishment of the project's collaborative workspace."
+        "text": "Recruitment of the first team members and establishment of the project's collaborative workspace."
       },
       {
         "date": "MARCH 2026",
-        "text": "First concept art and pixel art. Team reaches 10 members."
+        "text": "Production of the first concept and pixel art assets. The team grows to 10 members."
       },
       {
         "date": "APRIL 2026",
-        "text": "First investors join. Professional development and asset integration begin."
+        "text": "Arrival of the first investors, transition towards professional development and integration of the first in-game assets."
       },
       {
         "date": "MAY 2026",
-        "text": "Studio incorporation initiated, first public content released and prologue completed."
+        "text": "Initial steps towards studio incorporation, publication of the first public content and completion of the prologue's writing."
       },
       {
         "date": "JUNE 2026",
-        "text": "20 team members, first gameplay systems and official title reveal."
+        "text": "Expansion to 20 team members, development of the first gameplay systems and unveiling of the game's official title."
       },
       {
         "date": "JULY 2026",
-        "text": "World map improvements, new buildings and NPC integration."
+        "text": "Refinement of the world map, creation of new buildings and integration of NPCs."
       },
       {
         "date": "AUGUST 2026",
-        "text": "30 members, first soundtracks, refined combat visuals, Act I written."
+        "text": "Expansion to 30 team members, production of the first musical compositions, refinement of combat visuals and writing of Act I."
       },
       {
         "date": "SEPTEMBER 2026",
-        "text": "Official studio incorporation, publisher pitch deck and first playable professions."
+        "text": "Official incorporation of the studio, preparation of the publisher pitch deck and implementation of the first playable professions."
       },
       {
         "date": "OCTOBER 2026",
-        "text": "New professions, music, environments, interiors and promotional content."
+        "text": "Development of new professions, musical compositions, environments, interiors and promotional content."
       },
       {
         "date": "NOVEMBER 2026",
-        "text": "Major programming advancements, final logo and 40 team members."
+        "text": "Major programming milestones, finalisation of the game's logo and expansion to 40 team members."
       },
       {
         "date": "DECEMBER 2026",
-        "text": "Character art overhaul, official website creation and first internal playtests."
+        "text": "Overhaul of character illustrations, creation of the official website and the first internal playtests."
       }
     ]
   },
   "jeux": {
-    "michaelAlt": "Michael, the hero of DawnFall",
-    "histoireTitre": "Story",
+    "michaelAlt": "Michael, the protagonist of Dawnfall",
+    "histoireTitre": "Michael’s Story",
     "histoireTexte": [
-      "As nations fall to war and famine, mankind’s prayers to the Primordial Gods are met with silence. What’s more, the Heralds of the primordials have forsaken the ideals they once embodied, rallying the masses and steering humanity toward a grim fate.",
-      "Far removed from the turmoil of a dying world lies Marigold’s Vale, a secluded village where a young florist named Michael leads a peaceful existence among his friends and grandparents.",
-      "Yet nowhere lies beyond the reach of a rising sun.",
-      "The dawn of a new age draws ever closer, carrying with it the ruin of all that once seemed eternal. As the years unfold and the familiar gives way to the unthinkable, Michael ventures into a civilization devoured by its own ambitions.",
-      "And as the sun approaches its zenith, one final question remains:",
-      "Amidst flowers and thorns, can salvation bloom once more?"
+      "As nations fall to war and famine, mankind’s prayers to the Primordial Gods are met with silence. Their Heralds have forsaken the ideals they once embodied, rallying the masses behind their twisted visions and steering humanity towards a grim fate.\n\nFar removed from the turmoil of a dying world lies Marigold’s Vale, a secluded village where a young florist named Michael leads a peaceful existence among his friends and grandparents.\n\nYet nowhere lies beyond the reach of a rising sun.\n\nThe dawn of a new age draws ever closer, carrying with it the ruin of all that once seemed eternal. As the years unfold and the familiar gives way to the unthinkable, Michael ventures into a civilisation devoured by its own ambitions.\n\nAnd as the sun approaches its zenith, one final question remains:\n\nAmidst flowers and thorns, can salvation bloom once more?"
     ],
     "infos": {
       "genre": "Genre",
-      "plateforme": "Platform",
-      "sortie": "Release"
+      "plateforme": "Available on:",
+      "sortie": "Release Date"
     },
     "personnagesTitre": "Characters",
-    "carrousel": "carousel",
-    "precedent": "Previous Character",
-    "suivant": "Next Character",
+    "carrousel": "Character carousel",
+    "precedent": "Previous character",
+    "suivant": "Next character",
     "soutiens": [
-      "BACKERS",
+      "SUPPORT",
       "DAWNFALL"
     ],
-    "liensAria": "DawnFall Links",
-    "bientot": "Coming soon",
-    "plateformes": "Kickstarter · Steam"
+    "liensAria": "Dawnfall links",
+    "bientot": "Coming Soon",
+    "plateformes": "Kickstarter - Steam"
   },
   "erreur": {
-    "titre": "Where are you trying to go, you little rascal?",
-    "texte": "This page doesn't exist (or no longer exists). Come on, let's get you back on the right track.",
-    "retour": "Back to Home"
+    "titre": "Lost Your Way, Mortal?",
+    "texte": "Even the Primordials cannot guide you to a page that does not exist.",
+    "retour": "Find Your Way Home"
   }
 }

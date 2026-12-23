@@ -27,7 +27,7 @@ export default function DawnfallSection() {
   return (
     <div id="dawnfall" className="dawnfall" style={{ '--masque-ronces': RONCE }}>
       <FondDawnfall />
-      <button type="button" className="dawnfall__proxima apparition apparition--surgit" onClick={() => jouerSon(sonProxima, VOLUME_PROXIMA).catch(() => {})} aria-label={t.accueil.ecouterProxima}>
+      <button type="button" className="dawnfall__proxima apparition apparition--surgit" onClick={() => jouerSon(sonProxima, VOLUME_PROXIMA).catch(() => {})} aria-label={t.accueil.sonsProxima}>
         <img loading="lazy" className="pixel-net" src={boss} alt="" />
       </button>
       <ContenuDawnfall />
