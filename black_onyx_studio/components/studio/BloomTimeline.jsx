@@ -140,7 +140,7 @@ function Carte({ etape }) {
   return (
     <>
       <div className="bo-tl__date">{etape.date}</div>
-      <h3>{etape.title}</h3>
+      {etape.title && <h3>{etape.title}</h3>}
       {etape.image && <img loading="lazy" src={etape.image} alt="" />}
       {etape.text && <p>{etape.text}</p>}
     </>

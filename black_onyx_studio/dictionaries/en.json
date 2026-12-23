@@ -77,54 +77,56 @@
     ],
     "etapes": [
       {
-        "date": "DECEMBER 2025",
-        "title": "INITIAL IDEAS AND GAME PROTOTYPE",
-        "text": "To bring my 15 years of experience as a game master in Pathfinder and Dungeons & Dragons role-playing games—along with my passion for player enjoyment, storytelling, and the fantasy genre—to life in a studio and a video game.",
-        "author": "Quentin Dominois, studio founder"
+        "date": "EARLY DECEMBER 2025",
+        "text": "Solo development of the first prototype, storyline and game world."
+      },
+      {
+        "date": "JANUARY 2026",
+        "text": "Creation of the GDD, documentation and production guidelines."
       },
       {
         "date": "FEBRUARY 2026",
-        "title": "FIRST TEAM MEMBER",
-        "text": "Klaran"
-      },
-      {
-        "date": "MID-FEBRUARY 2026",
-        "title": "THE TEAM GROWS",
-        "text": "For the first time, the team consists of an artist, a developer, a writer, a community manager, and a musician."
+        "text": "First recruitments and establishment of the project's collaborative workspace."
       },
       {
         "date": "MARCH 2026",
-        "title": "STUDIO BECOMES A PROFESSIONAL ENTERPRISE",
-        "text": "The team now has more than 10 members."
+        "text": "First concept art and pixel art. Team reaches 10 members."
       },
       {
         "date": "APRIL 2026",
-        "title": "FIRST ARTWORKS AND IN-GAME VISUALS"
+        "text": "First investors join. Professional development and asset integration begin."
       },
       {
         "date": "MAY 2026",
-        "title": "OVER 20 TEAM MEMBERS",
-        "text": "Music and first investors."
+        "text": "Studio incorporation initiated, first public content released and prologue completed."
       },
       {
         "date": "JUNE 2026",
-        "title": "SOCIAL MEDIA RECOGNITION",
-        "text": "Interest in the game, pitch deck, and new investors."
+        "text": "20 team members, first gameplay systems and official title reveal."
+      },
+      {
+        "date": "JULY 2026",
+        "text": "World map improvements, new buildings and NPC integration."
       },
       {
         "date": "AUGUST 2026",
-        "title": "GRAPHIC REDESIGN OF CERTAIN ELEMENTS",
-        "text": "Completed writing the prologue, post-prologue, and Act 1."
+        "text": "30 members, first soundtracks, refined combat visuals, Act I written."
       },
       {
         "date": "SEPTEMBER 2026",
-        "title": "TRUST AND BANK LOANS",
-        "text": "Overall improvement in the studio’s quality."
+        "text": "Official studio incorporation, publisher pitch deck and first playable professions."
+      },
+      {
+        "date": "OCTOBER 2026",
+        "text": "New professions, music, environments, interiors and promotional content."
       },
       {
         "date": "NOVEMBER 2026",
-        "title": "OVER 40 TEAM MEMBERS",
-        "text": "Preparation of the demo, Kickstarter, and Steam page."
+        "text": "Major programming advancements, final logo and 40 team members."
+      },
+      {
+        "date": "DECEMBER 2026",
+        "text": "Character art overhaul, official website creation and first internal playtests."
       }
     ]
   },

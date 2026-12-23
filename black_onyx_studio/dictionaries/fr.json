@@ -77,54 +77,56 @@
     ],
     "etapes": [
       {
-        "date": "DÉCEMBRE 2025",
-        "title": "PREMIÈRES IDÉES ET PROTOTYPE DU JEU",
-        "text": "Mettre sur papier mes 15 ans d'expérience en tant que maître du jeu dans les jeux de rôle Pathfinder et Donjons et Dragons, et mon amour pour le plaisir des joueurs, la narration et l'univers fantasy, dans un studio et un jeu vidéo.",
-        "author": "Quentin Dominois, créateur du studio"
+        "date": "DÉBUT DÉCEMBRE 2025",
+        "text": "Développement en solo du premier prototype, de l'histoire et de l'univers du jeu."
+      },
+      {
+        "date": "JANVIER 2026",
+        "text": "Création du GDD, de la documentation et des règles de production."
       },
       {
         "date": "FÉVRIER 2026",
-        "title": "PREMIER MEMBRE DE L'ÉQUIPE",
-        "text": "Klaran"
-      },
-      {
-        "date": "MI-FÉVRIER 2026",
-        "title": "L'ÉQUIPE S'AGRANDIT",
-        "text": "Première fois que l'équipe est composée d'un artiste, un dev, un écrivain, un CM, un musicien."
+        "text": "Premiers recrutements et mise en place de l'espace de travail collaboratif du projet."
       },
       {
         "date": "MARS 2026",
-        "title": "PROFESSIONNALISATION DU STUDIO",
-        "text": "Plus de 10 membres dans l'équipe."
+        "text": "Premiers concept arts et pixel arts. L'équipe atteint 10 membres."
       },
       {
         "date": "AVRIL 2026",
-        "title": "PREMIERS ARTWORKS ET VISUELS EN JEU"
+        "text": "Arrivée des premiers investisseurs. Début du développement professionnel et de l'intégration des assets."
       },
       {
         "date": "MAI 2026",
-        "title": "PLUS DE 20 MEMBRES DANS L'ÉQUIPE",
-        "text": "Musique et premiers investisseurs."
+        "text": "Lancement de la création du studio, premiers contenus publiés et prologue terminé."
       },
       {
         "date": "JUIN 2026",
-        "title": "RECONNAISSANCE SUR LES RÉSEAUX",
-        "text": "Intérêt pour le jeu, pitch deck et nouveaux investisseurs."
+        "text": "20 membres dans l'équipe, premiers systèmes de gameplay et révélation du titre officiel."
+      },
+      {
+        "date": "JUILLET 2026",
+        "text": "Amélioration de la carte du monde, nouveaux bâtiments et intégration des PNJ."
       },
       {
         "date": "AOÛT 2026",
-        "title": "REFONTE GRAPHIQUE DE CERTAINS ÉLÉMENTS",
-        "text": "Fin de l'écriture du prologue, du post-prologue et de l'acte 1."
+        "text": "30 membres, premières musiques, visuels de combat retravaillés, écriture de l'acte I."
       },
       {
         "date": "SEPTEMBRE 2026",
-        "title": "CONFIANCE ET PRÊTS BANCAIRES",
-        "text": "Amélioration globale de la qualité du studio."
+        "text": "Création officielle du studio, pitch deck pour les éditeurs et premiers métiers jouables."
+      },
+      {
+        "date": "OCTOBRE 2026",
+        "text": "Nouveaux métiers, musiques, environnements, intérieurs et contenus promotionnels."
       },
       {
         "date": "NOVEMBRE 2026",
-        "title": "PLUS DE 40 MEMBRES DANS L'ÉQUIPE",
-        "text": "Préparation de la démo, du Kickstarter et de la page Steam."
+        "text": "Grandes avancées en programmation, logo définitif et 40 membres dans l'équipe."
+      },
+      {
+        "date": "DÉCEMBRE 2026",
+        "text": "Refonte des illustrations des personnages, création du site officiel et premiers playtests internes."
       }
     ]
   },

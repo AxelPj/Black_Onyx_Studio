@@ -10,6 +10,15 @@
   "side": "right"
  },
  {
+  "side": "left"
+ },
+ {
+  "side": "right"
+ },
+ {
+  "side": "left"
+ },
+ {
   "side": "right"
  },
  {
@@ -25,6 +34,6 @@
   "side": "right"
  },
  {
-  "side": "right"
+  "side": "left"
  }
 ]
