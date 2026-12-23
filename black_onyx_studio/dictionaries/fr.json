@@ -1,12 +1,12 @@
 {
   "meta": {
     "titre": "Black Onyx Studio",
-    "titreAccueil": "Black Onyx Studio – DawnFall, JRPG de dark fantasy",
-    "dawnfallDescription": "DawnFall – Flowers & Thorns, le JRPG de dark fantasy de Black Onyx Studio. Découvrez l'histoire, les personnages et le gameplay, bientôt sur Kickstarter et Steam.",
-    "studioDescription": "L'histoire de Black Onyx Studio, studio indépendant de jeux vidéo fondé en France, et de la création de DawnFall, son JRPG de dark fantasy.",
-    "description": "Black Onyx Studio, studio indépendant de jeux vidéo fondé en France, crée DawnFall, un JRPG de dark fantasy.",
+    "titreAccueil": "Black Onyx Studio – DawnFall, RPG de dark fantasy",
+    "dawnfallDescription": "DawnFall – Flowers & Thorns, le RPG de dark fantasy de Black Onyx Studio. Découvrez l'histoire, les personnages et le gameplay, bientôt sur Kickstarter et Steam.",
+    "studioDescription": "L'histoire de Black Onyx Studio, studio indépendant de jeux vidéo fondé en France, et de la création de DawnFall, son RPG de dark fantasy.",
+    "description": "Black Onyx Studio, studio indépendant de jeux vidéo fondé en France, crée DawnFall, un RPG de dark fantasy.",
     "studio": "Notre histoire",
-    "jeux": "DawnFall – JRPG de dark fantasy",
+    "jeux": "DawnFall – RPG de dark fantasy",
     "mentions": "Mentions légales",
     "mentionsDescription": "Mentions légales, propriété intellectuelle, données personnelles et cookies du site Black Onyx Studio."
   },
@@ -53,7 +53,7 @@
     "photoAVenir": "Photo du studio à venir",
     "decouvrirStudio": "Découvrir le studio",
     "reseauxTitre": "Suivez-nous sur les réseaux",
-    "dawnfallPitch": "Un JRPG sombre où la folie divine s'oppose à la résilience humaine. Parcourez un monde en voie de disparition et battez-vous pour quelque chose de bien plus grand encore : votre propre humanité.",
+    "dawnfallPitch": "Un RPG sombre où la folie divine s'oppose à la résilience humaine. Parcourez un monde en voie de disparition et battez-vous pour quelque chose de bien plus grand encore : votre propre humanité.",
     "sonsProxima": "Écouter Proxima",
     "videos": [
       "Extrait de DawnFall : le héros face à une géante couronnée dans une forêt sous la pluie",

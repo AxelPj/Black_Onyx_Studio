@@ -21,7 +21,7 @@ export default async function Jeux({ params }: PageProps<"/[lang]/dawnfall">) {
     alternateName: "DawnFall — Flowers & Thorns",
     url: SITE + lien("/dawnfall", l),
     description: textes(l).meta.dawnfallDescription,
-    genre: ["JRPG", "Dark fantasy"],
+    genre: ["RPG", "Dark fantasy"],
     image: `${SITE}/dawnfall/dawnfall-logo.webp`,
     inLanguage: ["fr", "en"],
     author: { "@id": ORGANISATION_ID },

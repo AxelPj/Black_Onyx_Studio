@@ -1,12 +1,12 @@
 {
   "meta": {
     "titre": "Black Onyx Studio",
-    "titreAccueil": "Black Onyx Studio – Dawnfall, a Grimdark JRPG",
-    "dawnfallDescription": "Dawnfall: Flowers & Thorns, a grimdark JRPG developed by Black Onyx Studio. Discover its world, story, characters and gameplay. Coming soon to Kickstarter and Steam.",
+    "titreAccueil": "Black Onyx Studio – Dawnfall, a Grimdark RPG",
+    "dawnfallDescription": "Dawnfall: Flowers & Thorns, a grimdark RPG developed by Black Onyx Studio. Discover its world, story, characters and gameplay. Coming soon to Kickstarter and Steam.",
     "studioDescription": "Discover the story behind Black Onyx Studio and the creation of Dawnfall: Flowers & Thorns.",
-    "description": "Black Onyx Studio is an independent international game studio founded in France, currently developing Dawnfall: Flowers & Thorns, a grimdark JRPG.",
+    "description": "Black Onyx Studio is an independent international game studio founded in France, currently developing Dawnfall: Flowers & Thorns, a grimdark RPG.",
     "studio": "Our Story",
-    "jeux": "Dawnfall – A Grimdark JRPG",
+    "jeux": "Dawnfall – A Grimdark RPG",
     "mentions": "Legal Notice",
     "mentionsDescription": "Legal information, intellectual property, personal data and cookie policies regarding the Black Onyx Studio website."
   },
@@ -53,7 +53,7 @@
     "photoAVenir": "Studio photo coming soon",
     "decouvrirStudio": "Discover Our Studio",
     "reseauxTitre": "Follow Our Journey",
-    "dawnfallPitch": "A grimdark JRPG where divine madness clashes with human resilience. Traverse a dying world and fight for something far greater: your own humanity.",
+    "dawnfallPitch": "A grimdark RPG where divine madness clashes with human resilience. Traverse a dying world and fight for something far greater: your own humanity.",
     "sonsProxima": "Listen to the one true god, Mortals.",
     "videos": [
       "Dawnfall gameplay: The Demon King showing no mercy",

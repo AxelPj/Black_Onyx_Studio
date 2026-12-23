@@ -1,8 +1,7 @@
 'use client';
 
 import Button from '../commun/Button';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { jouerSon } from '../commun/son';
+import { useEffect, useRef, useState } from 'react';
 import { useIntroTimeline } from './useIntroTimeline';
 import HeroBackground from './HeroBackground';
 import { useI18n } from '@/lib/useI18n';
@@ -13,23 +12,14 @@ const ronces = '/accueil/ronces-hero.webp';
 const croissance = '/accueil/ronces-hero-croissance.png';
 const dessin = '/accueil/dessin-hero.webp';
 const dessinCroissance = '/accueil/dessin-hero-croissance.png';
-const sonLogo = '/audio/intro-logo.m4a';
-const EVENEMENTS = ['pointerdown', 'keydown', 'touchstart'];
 
 // Le GIF du titre est joué dans un <canvas>, sur la même horloge que le remplissage (voir useIntroTimeline).
 export default function HeroIntro() {
   const refRacine = useRef(null);
   const refBoiteGif = useRef(null);
   const refCanevas = useRef(null);
-  const [lancerSon, arreterAttente] = useSonLogo();
-  const intro = useIntroTimeline(gifTitre, { rootRef: refRacine, gifBoxRef: refBoiteGif, canvasRef: refCanevas, onStart: lancerSon });
+  const intro = useIntroTimeline(gifTitre, { rootRef: refRacine, gifBoxRef: refBoiteGif, canvasRef: refCanevas });
   const { fill: remplissage, done: fini, staticFinal: imageFinale } = intro;
-
-  useEffect(() => {
-    if (fini) {
-      arreterAttente();
-    }
-  }, [fini, arreterAttente]);
 
   return (
     <div ref={refRacine} className="intro">
@@ -80,37 +70,6 @@ function TitreAnime({ refBoite, refCanevas, imageFinale, fini }) {
       <div className={`intro__lumiere ${fini ? 'est-visible' : ''}`} aria-hidden="true" />
     </div>
   );
-}
-
-// Le navigateur bloque souvent le son avant toute interaction : dans ce cas, le son part
-// au premier clic / toucher / touche, tant que l'animation n'est pas finie.
-function useSonLogo() {
-  const refAttente = useRef(null);
-  const arreterAttente = useCallback(() => {
-    const ecouteur = refAttente.current;
-
-    if (ecouteur) {
-      EVENEMENTS.forEach((evenement) => window.removeEventListener(evenement, ecouteur));
-    }
-    refAttente.current = null;
-  }, []);
-  const lancerSon = useCallback(() => {
-    arreterAttente();
-    jouerSon(sonLogo).catch(() => attendreInteraction(refAttente, arreterAttente));
-  }, [arreterAttente]);
-
-  useEffect(() => arreterAttente, [arreterAttente]);
-  return [lancerSon, arreterAttente];
-}
-
-function attendreInteraction(refAttente, arreterAttente) {
-  const ecouteur = () => {
-    arreterAttente();
-    jouerSon(sonLogo).catch(() => {});
-  };
-
-  refAttente.current = ecouteur;
-  EVENEMENTS.forEach((evenement) => window.addEventListener(evenement, ecouteur, { once: true }));
 }
 
 // Dessin du personnage : pas sur téléphone (≤ 800 px, comme HeroBackground.css), où il n'est même pas téléchargé.

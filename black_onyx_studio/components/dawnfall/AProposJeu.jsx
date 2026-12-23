@@ -28,8 +28,8 @@ export default function AProposJeu() {
 function Infos() {
   const t = useI18n().t.jeux;
   const infos = [
-    { libelle: t.infos.genre, valeur: 'JRPG' },
-    { libelle: t.infos.plateforme, valeur: 'PC' },
+    { libelle: t.infos.genre, valeur: 'RPG' },
+    { libelle: t.infos.plateforme, valeur: 'PC & Console' },
   ];
 
   return (
