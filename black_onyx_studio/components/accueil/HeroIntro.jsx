@@ -10,8 +10,8 @@ const gifTitre = '/intro/intro-titre.gif';
 const imageFinaleTitre = '/intro/intro-final.webp';
 const ronces = '/accueil/ronces-hero.webp';
 const croissance = '/accueil/ronces-hero-croissance.png';
-const dessin = '/accueil/dessin-hero.webp';
-const dessinCroissance = '/accueil/dessin-hero-croissance.png';
+const dessin = '/accueil/dessin-hero.webp?v=2';
+const dessinCroissance = '/accueil/dessin-hero-croissance.png?v=2';
 
 // Le GIF du titre est joué dans un <canvas>, sur la même horloge que le remplissage (voir useIntroTimeline).
 export default function HeroIntro() {
